@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F7F4EE" id="meta-theme-color" />
+  <title>DAILY BRIEF · AI · 科技 · GitHub 私人内参</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    // Prevent light/dark flash before paint
+    (function () {
+      var saved = localStorage.getItem("daily-brief-theme");
+      var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      var theme = saved || (prefersDark ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+</head>
+<body>
+  <div class="paper-grain" aria-hidden="true"></div>
+  <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
+
+  <!-- Top Utility Bar -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top" id="brand-home" aria-label="回到顶部">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">DAILY BRIEF</span>
+        <span class="brand-sub">私人科技内参</span>
+      </a>
+
+      <div class="topbar-controls">
+        <div class="search-wrap" id="search-wrap">
+          <svg class="search-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="9" cy="9" r="5.75" stroke="currentColor" stroke-width="1.6" />
+            <path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="搜索关键词…"
+            autocomplete="off"
+            aria-label="搜索本期简报"
+          />
+          <kbd class="search-kbd" aria-hidden="true">/</kbd>
+        </div>
+
+        <button class="icon-btn archive-trigger" id="archive-btn" type="button" aria-label="切换往期简报" aria-expanded="false" aria-controls="archive-drawer">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <rect x="3" y="4.5" width="14" height="12.5" rx="2.5" stroke="currentColor" stroke-width="1.5" />
+            <path d="M3 8.5H17M7 3V6M13 3V6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+          <span class="archive-btn-label" id="current-date-pill">往期</span>
+        </button>
+
+        <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="切换明暗主题" title="切换明暗主题 (快捷键 T)">
+          <span class="theme-icon-stage" aria-hidden="true">
+            <svg class="theme-icon icon-sun" viewBox="0 0 20 20" fill="none">
+              <circle cx="10" cy="10" r="3.5" stroke="currentColor" stroke-width="1.6" />
+              <path d="M10 2.5V4.2M10 15.8V17.5M2.5 10H4.2M15.8 10H17.5M4.7 4.7L5.9 5.9M14.1 14.1L15.3 15.3M15.3 4.7L14.1 5.9M5.9 14.1L4.7 15.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+            <svg class="theme-icon icon-moon" viewBox="0 0 20 20" fill="none">
+              <path d="M16.2 12.6A6.5 6.5 0 0 1 7.4 3.8a6.7 6.7 0 1 0 8.8 8.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+            </svg>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Archive Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="archive-drawer" id="archive-drawer" aria-label="往期归档" aria-hidden="true">
+    <div class="drawer-head">
+      <div>
+        <div class="drawer-eyebrow">ARCHIVE</div>
+        <h2 class="drawer-title">往期简报归档</h2>
+      </div>
+      <button class="icon-btn" id="drawer-close" type="button" aria-label="关闭归档列表">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M5.5 5.5L14.5 14.5M14.5 5.5L5.5 14.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="archive-list"></div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="page" id="top">
+    <!-- Editorial Masthead -->
+    <section class="masthead" id="masthead">
+      <div class="masthead-meta" id="issue-meta"></div>
+      <h1 class="masthead-title" id="issue-title">正在加载今日内参…</h1>
+      <div class="masthead-lead" id="issue-lead" hidden>
+        <div class="lead-label">今日一句话风向</div>
+        <p class="lead-text" id="issue-lead-text"></p>
+      </div>
+    </section>
+
+    <!-- Part 1: Quick Overview -->
+    <section class="section-block" id="overview-section" aria-labelledby="overview-heading">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="section-num">01</span>
+          <div>
+            <h2 class="section-heading" id="overview-heading">今日速览</h2>
+            <p class="section-desc">浅显直给 · 2 分钟扫清「是什么、解决什么问题、值不值得看」，点击卡片直达下方深度拆解</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-bar" id="filter-bar" role="tablist" aria-label="按分类筛选条目"></div>
+
+      <div class="overview-grid" id="overview-grid"></div>
+      <div class="empty-state" id="empty-state" hidden>
+        <p>没有匹配的简报条目。</p>
+        <button class="pill-btn" id="reset-filters-btn" type="button">重置筛选与搜索</button>
+      </div>
+
+      <!-- Bonus Side Note -->
+      <div class="bonus-banner" id="bonus-banner" hidden>
+        <span class="bonus-tag">彩蛋快讯</span>
+        <p class="bonus-text" id="bonus-text"></p>
+      </div>
+    </section>
+
+    <div class="editorial-rule" aria-hidden="true">
+      <span class="rule-ornament">§</span>
+    </div>
+
+    <!-- Part 2: Deep Dive -->
+    <section class="section-block" id="deep-section" aria-labelledby="deep-heading">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="section-num">02</span>
+          <div>
+            <h2 class="section-heading" id="deep-heading">深度拆解</h2>
+            <p class="section-desc">逐条详解核心亮点、潜在玩法与避坑提醒，编号与上方速览一一对应</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="deep-layout">
+        <div class="deep-stream" id="deep-stream"></div>
+
+        <aside class="sticky-toc" aria-label="本期深度目录">
+          <div class="toc-card">
+            <div class="toc-head">
+              <span class="toc-label">本期目录</span>
+              <a class="toc-top-link" href="#overview-section">↑ 速览</a>
+            </div>
+            <nav class="toc-nav" id="toc-nav"></nav>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Part 3: Action Checklist -->
+    <section class="action-section" id="action-section" hidden aria-labelledby="action-heading">
+      <div class="action-card">
+        <div class="action-head">
+          <span class="section-num small">03</span>
+          <div>
+            <h2 class="action-heading" id="action-heading">今日最建议优先试试的事</h2>
+            <p class="action-sub">勾选状态自动保存在本地浏览器，适合通勤种草、回工位上手打卡</p>
+          </div>
+        </div>
+        <div class="action-list" id="action-list"></div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p class="footer-note" id="footer-note"></p>
+      <p class="footer-credit">DAILY BRIEF · 个人定制 AI · 科技 · GitHub 内参 · 每日 09:00 自动归档</p>
+    </footer>
+  </main>
+
+  <!-- Floating Quick Return Button -->
+  <button class="fab-return" id="fab-return" type="button" aria-label="返回今日速览" title="返回今日速览">
+    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <path d="M10 15.5V4.5M10 4.5L5.5 9M10 4.5L14.5 9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+    <span>速览</span>
+  </button>
+
+  <script src="data/briefs.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

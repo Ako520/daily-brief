@@ -1,0 +1,102 @@
+{
+  "lookback_hours": 48,
+  "github_search_days": 7,
+  "github_min_stars": 60,
+  "readme_enrich_top_n": 10,
+  "hacker_news": {
+    "enabled": true,
+    "front_page_limit": 25,
+    "recent_high_points_min": 90,
+    "recent_limit": 20
+  },
+  "github_trending": {
+    "enabled": true,
+    "urls": [
+      "https://github.com/trending?since=daily"
+    ],
+    "limit": 15
+  },
+  "github_rising": {
+    "enabled": true,
+    "queries": [
+      "stars:>=80",
+      "topic:ai stars:>=50",
+      "topic:agent stars:>=35"
+    ],
+    "per_query_limit": 10
+  },
+  "rss_feeds": [
+    {
+      "name": "smol.ai AI News",
+      "category": "AI聚合",
+      "url": "https://news.smol.ai/rss.xml",
+      "limit": 6
+    },
+    {
+      "name": "Simon Willison",
+      "category": "AI工程",
+      "url": "https://simonwillison.net/atom/everything/",
+      "limit": 8
+    },
+    {
+      "name": "OpenAI News",
+      "category": "大厂一手",
+      "url": "https://openai.com/news/rss.xml",
+      "limit": 5
+    },
+    {
+      "name": "Google AI Blog",
+      "category": "大厂一手",
+      "url": "https://blog.google/technology/ai/rss/",
+      "limit": 8
+    },
+    {
+      "name": "Hugging Face Blog",
+      "category": "AI开源",
+      "url": "https://huggingface.co/blog/feed.xml",
+      "limit": 5
+    },
+    {
+      "name": "NVIDIA Blog",
+      "category": "大厂一手",
+      "url": "https://blogs.nvidia.com/feed/",
+      "limit": 4
+    },
+    {
+      "name": "Techmeme",
+      "category": "科技聚合",
+      "url": "https://www.techmeme.com/feed.xml",
+      "limit": 12
+    },
+    {
+      "name": "The Verge",
+      "category": "科技媒体",
+      "url": "https://www.theverge.com/rss/index.xml",
+      "limit": 10
+    },
+    {
+      "name": "Ars Technica",
+      "category": "科技媒体",
+      "url": "https://feeds.arstechnica.com/arstechnica/technology-lab",
+      "limit": 8
+    },
+    {
+      "name": "Product Hunt",
+      "category": "新产品",
+      "url": "https://www.producthunt.com/feed",
+      "limit": 10
+    },
+    {
+      "name": "BestBlogs",
+      "category": "中英聚合",
+      "url": "https://www.bestblogs.dev/feeds/rss",
+      "limit": 6
+    },
+    {
+      "name": "少数派",
+      "category": "中文科技效率",
+      "url": "https://sspai.com/feed",
+      "limit": 6
+    }
+  ]
+}
