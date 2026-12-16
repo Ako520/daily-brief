@@ -1,0 +1,579 @@
+/* ==========================================================================
+   Theme: Super Normal — Jasper Morrison (supernormal)
+   Aesthetic: Radical restraint, anti-decoration, honest everyday utility.
+   The interface recedes gracefully so the stories speak without fatigue.
+   Light — Honest Stone-White (#F5F5F4) + Graphite Ink (#1E1E1D) + Slate (#3F5568)
+   Dark  — Quiet Matte Charcoal (#151514) + Warm Ash (#E8E8E5) + Soft Slate (#91ACC2)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   LIGHT MODE: Honest Stone-White & Unadorned Utility
+   -------------------------------------------------------------------------- */
+html[data-style="supernormal"] {
+  --bg: #F5F5F4;
+  --bg-elevated: #FFFFFF;
+  --bg-muted: #EAEAE7;
+  --bg-subtle: #F2F2EF;
+  --ink: #1E1E1D;
+  --ink-2: #4A4A47;
+  --ink-3: #5D5D59;
+  --line: rgba(30, 30, 29, 0.09);
+  --line-strong: rgba(30, 30, 29, 0.16);
+  --accent: #3F5568;
+  --accent-soft: rgba(63, 85, 104, 0.085);
+  --accent-ring: rgba(63, 85, 104, 0.32);
+
+  /* Whisper-quiet elevation: flat honesty with minimal surface separation */
+  --shadow-card: 0 1px 2px rgba(30, 30, 29, 0.03),
+    0 0 0 1px rgba(30, 30, 29, 0.085);
+  --shadow-card-hover: 0 2px 6px rgba(30, 30, 29, 0.055),
+    0 0 0 1px rgba(30, 30, 29, 0.2);
+  --shadow-float: 0 6px 20px -6px rgba(30, 30, 29, 0.14),
+    0 0 0 1px rgba(30, 30, 29, 0.12);
+
+  /* Muted, neutral-tinted semantic badges — inform without shouting (all AA >= 4.5:1) */
+  --badge-hot-bg: #F0EAE8;
+  --badge-hot-fg: #6E3A32;
+  --badge-try-bg: #E8EFEA;
+  --badge-try-fg: #2E5641;
+  --badge-trend-bg: #F1EFE6;
+  --badge-trend-fg: #665122;
+  --badge-warn-bg: #F2ECE6;
+  --badge-warn-fg: #764724;
+  --badge-fun-bg: #E9EEF2;
+  --badge-fun-fg: #395063;
+
+  --play-bg: rgba(46, 86, 65, 0.05);
+  --play-bar: #35604A;
+  --caveat-bg: rgba(118, 71, 36, 0.055);
+  --caveat-bar: #764724;
+
+  /* Clean, unadorned sans-serif hierarchy throughout */
+  --font-serif: "Plus Jakarta Sans", "Noto Sans SC", "PingFang SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans SC", "PingFang SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Remove decorative paper noise */
+html[data-style="supernormal"] .paper-grain {
+  opacity: 0;
+}
+
+html[data-style="supernormal"] .reading-progress {
+  height: 2px;
+  background: var(--accent);
+}
+
+/* Topbar — Calm, Unobtrusive Utility Bar */
+html[data-style="supernormal"] .topbar {
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+
+/* Tone down brand mark from decorative rotated diamond to a quiet neutral dot */
+html[data-style="supernormal"] .brand-mark {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--ink-2);
+  transform: none;
+}
+
+html[data-style="supernormal"] .brand-name {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 16.5px;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}
+
+html[data-style="supernormal"] .brand-sub {
+  font-size: 12px;
+  color: var(--ink-3);
+  border-left-color: var(--line-strong);
+}
+
+html[data-style="supernormal"] .search-input {
+  border-radius: 8px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-elevated);
+}
+
+html[data-style="supernormal"] .search-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+html[data-style="supernormal"] .search-kbd {
+  border-radius: 4px;
+  background: var(--bg-muted);
+  color: var(--ink-3);
+}
+
+html[data-style="supernormal"] .icon-btn {
+  border-radius: 8px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-elevated);
+  color: var(--ink-2);
+  transition: transform 0.14s var(--ease-out), color 0.16s var(--ease-out), border-color 0.16s var(--ease-out), background-color 0.16s var(--ease-out);
+}
+
+html[data-style="supernormal"] .icon-btn:hover {
+  color: var(--ink);
+  border-color: rgba(30, 30, 29, 0.3);
+  background: var(--bg-elevated);
+}
+
+/* Masthead — Calm Proportions, Zero Heavy Ink Theatrics */
+html[data-style="supernormal"] .masthead {
+  padding-bottom: 26px;
+  border-bottom: 1px solid var(--line-strong);
+  margin-bottom: 36px;
+}
+
+html[data-style="supernormal"] .masthead-meta {
+  font-size: 12px;
+  color: var(--ink-3);
+  margin-bottom: 12px;
+}
+
+html[data-style="supernormal"] .meta-issue {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+html[data-style="supernormal"] .masthead-title {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: clamp(26px, 3.6vw, 38px);
+  line-height: 1.24;
+  letter-spacing: -0.02em;
+  margin-bottom: 18px;
+}
+
+html[data-style="supernormal"] .masthead-lead {
+  padding: 16px 20px;
+  border-radius: 8px;
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-card);
+  border-left: 2px solid var(--accent);
+}
+
+html[data-style="supernormal"] .lead-label {
+  color: var(--accent);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+html[data-style="supernormal"] .lead-text {
+  font-family: var(--font-sans);
+  font-size: clamp(15.5px, 1.8vw, 17.5px);
+  line-height: 1.68;
+  color: var(--ink);
+}
+
+/* Section Headers — Quiet Catalog Indexing */
+html[data-style="supernormal"] .section-header {
+  margin-bottom: 20px;
+}
+
+html[data-style="supernormal"] .section-num {
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--ink-3);
+  background: var(--bg-muted);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 6px 8px;
+  margin-top: 3px;
+}
+
+html[data-style="supernormal"] .section-num.small {
+  font-size: 12px;
+  padding: 5px 7px;
+}
+
+html[data-style="supernormal"] .section-heading,
+html[data-style="supernormal"] .action-heading,
+html[data-style="supernormal"] .drawer-title {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+html[data-style="supernormal"] .section-desc {
+  color: var(--ink-3);
+  font-size: 13.5px;
+}
+
+/* Filter Bar — Honest Rounded-Square Functional Tabs */
+html[data-style="supernormal"] .filter-pill {
+  min-height: 40px;
+  border-radius: 8px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-elevated);
+  color: var(--ink-2);
+  font-weight: 500;
+  transition: transform 0.14s var(--ease-out), background-color 0.16s var(--ease-out), color 0.16s var(--ease-out), border-color 0.16s var(--ease-out);
+}
+
+html[data-style="supernormal"] .filter-pill:hover {
+  color: var(--ink);
+  border-color: rgba(30, 30, 29, 0.28);
+}
+
+html[data-style="supernormal"] .filter-pill.is-active {
+  background: var(--ink);
+  color: var(--bg-elevated);
+  border-color: var(--ink);
+}
+
+html[data-style="supernormal"] .filter-pill.is-active .filter-count {
+  opacity: 0.85;
+}
+
+/* Overview Cards — Unfussy, Balanced 8px Geometry */
+html[data-style="supernormal"] .overview-grid {
+  gap: 16px;
+}
+
+html[data-style="supernormal"] .overview-card {
+  border-radius: 8px;
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-card);
+  transition: box-shadow 0.18s var(--ease-out), transform 0.18s var(--ease-out);
+}
+
+html[data-style="supernormal"] .overview-card:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+html[data-style="supernormal"] .card-num {
+  color: var(--ink-3);
+  font-weight: 500;
+}
+
+html[data-style="supernormal"] .cat-tag,
+html[data-style="supernormal"] .rec-badge {
+  border-radius: 5px;
+  font-weight: 500;
+}
+
+html[data-style="supernormal"] .cat-tag {
+  background: var(--bg-muted);
+  color: var(--ink-2);
+}
+
+html[data-style="supernormal"] .star-btn {
+  border-radius: 6px;
+}
+
+html[data-style="supernormal"] .star-btn.is-starred {
+  color: var(--accent);
+}
+
+html[data-style="supernormal"] .card-title {
+  font-family: var(--font-sans);
+  font-size: 17.5px;
+  font-weight: 600;
+  line-height: 1.42;
+  letter-spacing: -0.01em;
+}
+
+html[data-style="supernormal"] .card-take {
+  border-radius: 6px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--line);
+}
+
+html[data-style="supernormal"] .card-take-k {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+html[data-style="supernormal"] .card-foot {
+  border-top: 1px solid var(--line);
+  color: var(--ink-3);
+}
+
+html[data-style="supernormal"] .card-jump {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+/* Bonus Banner & Quiet Divider */
+html[data-style="supernormal"] .bonus-banner {
+  border-radius: 8px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--line);
+}
+
+html[data-style="supernormal"] .bonus-tag {
+  border-radius: 5px;
+  background: var(--bg-muted);
+  color: var(--accent);
+}
+
+html[data-style="supernormal"] .editorial-rule {
+  margin: 44px 0 38px;
+}
+
+html[data-style="supernormal"] .editorial-rule::before,
+html[data-style="supernormal"] .editorial-rule::after {
+  background: var(--line);
+}
+
+html[data-style="supernormal"] .rule-ornament {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-3);
+  opacity: 0.72;
+}
+
+/* Deep Dive Articles — Effortless Long-Form Readability */
+html[data-style="supernormal"] .deep-stream {
+  gap: 22px;
+}
+
+html[data-style="supernormal"] .deep-article {
+  border-radius: 8px;
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-card);
+}
+
+html[data-style="supernormal"] .deep-article.is-highlighted {
+  box-shadow: 0 0 0 2px var(--accent), 0 8px 24px -10px var(--accent-ring);
+}
+
+html[data-style="supernormal"] .deep-head {
+  border-bottom: 1px solid var(--line);
+}
+
+html[data-style="supernormal"] .deep-index {
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-3);
+}
+
+html[data-style="supernormal"] .deep-title {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+html[data-style="supernormal"] .deep-block {
+  border-radius: 6px;
+}
+
+html[data-style="supernormal"] .deep-block.kind-play {
+  background: var(--play-bg);
+  border-left: 2px solid var(--play-bar);
+  border-radius: 2px 6px 6px 2px;
+}
+
+html[data-style="supernormal"] .deep-block.kind-caveat {
+  background: var(--caveat-bg);
+  border-left: 2px solid var(--caveat-bar);
+  border-radius: 2px 6px 6px 2px;
+}
+
+html[data-style="supernormal"] code {
+  border-radius: 4px;
+  background: var(--bg-muted);
+  color: var(--ink);
+}
+
+html[data-style="supernormal"] .ext-link {
+  border-radius: 8px;
+  border-color: var(--line-strong);
+  background: var(--bg-subtle);
+  color: var(--ink);
+}
+
+html[data-style="supernormal"] .ext-link:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--bg-elevated);
+}
+
+/* Sticky TOC & Action Checklist */
+html[data-style="supernormal"] .toc-card {
+  border-radius: 8px;
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-card);
+}
+
+html[data-style="supernormal"] .toc-link {
+  border-radius: 6px;
+}
+
+html[data-style="supernormal"] .toc-link.is-active {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+html[data-style="supernormal"] .action-card {
+  border-radius: 8px;
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-card);
+  border-top: 2px solid var(--accent);
+}
+
+html[data-style="supernormal"] .action-item {
+  border-radius: 6px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--line);
+}
+
+/* Archive Drawer, Empty State, Buttons, Footer & FAB */
+html[data-style="supernormal"] .archive-drawer {
+  border-left: 1px solid var(--line);
+}
+
+html[data-style="supernormal"] .archive-item {
+  border-radius: 8px;
+}
+
+html[data-style="supernormal"] .empty-state {
+  border-radius: 8px;
+}
+
+html[data-style="supernormal"] .pill-btn,
+html[data-style="supernormal"] .fab-return {
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--bg-elevated);
+}
+
+html[data-style="supernormal"] .site-footer {
+  border-top: 1px solid var(--line);
+}
+
+/* Style Gallery & Toast — Quiet Functional Cohesion */
+html[data-style="supernormal"] .style-gallery {
+  border-radius: 10px;
+  border-color: var(--line-strong);
+}
+
+html[data-style="supernormal"] .style-gallery-title {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+html[data-style="supernormal"] .style-auto-toggle {
+  border-radius: 8px;
+}
+
+html[data-style="supernormal"] .style-group-title {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  color: var(--ink-2);
+  letter-spacing: 0.02em;
+}
+
+html[data-style="supernormal"] .style-card {
+  border-radius: 8px;
+  border-color: var(--line);
+  background: var(--bg-subtle);
+}
+
+html[data-style="supernormal"] .style-card.is-active {
+  border-color: var(--accent);
+  background: var(--bg-elevated);
+}
+
+html[data-style="supernormal"] .style-theme-pill {
+  border-radius: 5px;
+}
+
+html[data-style="supernormal"] .style-toast {
+  border-radius: 8px;
+}
+
+/* --------------------------------------------------------------------------
+   DARK MODE: Quiet Matte Charcoal (#151514) — Zero Glow, Zero Visual Noise
+   -------------------------------------------------------------------------- */
+html[data-style="supernormal"][data-theme="dark"] {
+  --bg: #151514;
+  --bg-elevated: #1E1E1D;
+  --bg-muted: #282826;
+  --bg-subtle: #232321;
+  --ink: #E8E8E5;
+  --ink-2: #B8B8B2;
+  --ink-3: #989891;
+  --line: rgba(232, 232, 229, 0.085);
+  --line-strong: rgba(232, 232, 229, 0.16);
+  --accent: #91ACC2;
+  --accent-soft: rgba(145, 172, 194, 0.13);
+  --accent-ring: rgba(145, 172, 194, 0.36);
+
+  --shadow-card: 0 0 0 1px rgba(232, 232, 229, 0.08);
+  --shadow-card-hover: 0 0 0 1px rgba(232, 232, 229, 0.2);
+  --shadow-float: 0 10px 26px -8px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(232, 232, 229, 0.14);
+
+  --badge-hot-bg: rgba(209, 146, 134, 0.14);
+  --badge-hot-fg: #E2B3AA;
+  --badge-try-bg: rgba(142, 184, 159, 0.14);
+  --badge-try-fg: #AED2BC;
+  --badge-trend-bg: rgba(204, 185, 134, 0.14);
+  --badge-trend-fg: #DDD0A6;
+  --badge-warn-bg: rgba(212, 162, 126, 0.14);
+  --badge-warn-fg: #E2BC9F;
+  --badge-fun-bg: rgba(145, 172, 194, 0.15);
+  --badge-fun-fg: #B8CCD9;
+
+  --play-bg: rgba(142, 184, 159, 0.075);
+  --play-bar: #98C1A8;
+  --caveat-bg: rgba(212, 162, 126, 0.08);
+  --caveat-bar: #D6AD8D;
+}
+
+html[data-style="supernormal"][data-theme="dark"] .icon-btn:hover,
+html[data-style="supernormal"][data-theme="dark"] .filter-pill:hover {
+  border-color: rgba(232, 232, 229, 0.28);
+}
+
+html[data-style="supernormal"][data-theme="dark"] .filter-pill.is-active,
+html[data-style="supernormal"][data-theme="dark"] .pill-btn,
+html[data-style="supernormal"][data-theme="dark"] .fab-return {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+
+html[data-style="supernormal"][data-theme="dark"] .style-card-check {
+  background: var(--accent);
+  color: #151514;
+}
+
+/* Mobile Safety (<= 720px / 390px) */
+@media (max-width: 720px) {
+  html[data-style="supernormal"] .brand-name {
+    font-size: 14px;
+    letter-spacing: 0.03em;
+  }
+
+  html[data-style="supernormal"] .filter-pill {
+    min-height: 40px;
+    height: auto;
+    padding: 0 12px;
+  }
+
+  html[data-style="supernormal"] .deep-article {
+    border-radius: 8px;
+  }
+
+  html[data-style="supernormal"] .style-gallery {
+    border-radius: 12px 12px 0 0;
+  }
+}

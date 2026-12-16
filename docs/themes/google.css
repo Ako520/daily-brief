@@ -1,0 +1,653 @@
+/* ==========================================================================
+   Theme: Google Material Design 3 / Google News (google)
+   Light: Tonal #F8FAFD / #F0F4F9 surface architecture, #FFFFFF cards with
+          #E8F0FE tonal hover, Google Blue #1A73E8, 3px 4-color accent bar,
+          full-pill chips, 20-24px M3 cards, geometric sans headings.
+   Dark:  Material 3 dark #131314 canvas, #1E1F20 surface container,
+          #282A2C high container, #8AB4F8 tonal blue, #A8C7FA active pills.
+   ========================================================================== */
+
+html[data-style="google"] {
+  --g-blue: #4285F4;
+  --g-red: #EA4335;
+  --g-yellow: #FBBC04;
+  --g-green: #34A853;
+  --g-spectrum: linear-gradient(
+    90deg,
+    #4285F4 0%,
+    #4285F4 26%,
+    #EA4335 26%,
+    #EA4335 52%,
+    #FBBC04 52%,
+    #FBBC04 76%,
+    #34A853 76%,
+    #34A853 100%
+  );
+  --g-spectrum-smooth: linear-gradient(
+    90deg,
+    #4285F4 0%,
+    #EA4335 35%,
+    #FBBC04 68%,
+    #34A853 100%
+  );
+
+  --bg: #F8FAFD;
+  --bg-elevated: #FFFFFF;
+  --bg-muted: #F0F4F9;
+  --bg-subtle: #F3F6FC;
+  --ink: #1F1F1F;
+  --ink-2: #444746;
+  --ink-3: #5F6368;
+  --line: rgba(68, 71, 70, 0.11);
+  --line-strong: #C4C7C5;
+
+  --accent: #1A73E8;
+  --accent-text: #1558D6;
+  --accent-soft: #E8F0FE;
+  --accent-ring: rgba(26, 115, 232, 0.30);
+
+  --m3-chip-active-bg: #D3E3FD;
+  --m3-chip-active-fg: #041E49;
+  --m3-card-hover-bg: #F2F7FF;
+
+  /* Material 3 Elevation 1 & 2 */
+  --shadow-card: 0 1px 2px rgba(60, 64, 67, 0.08),
+    0 1px 3px 1px rgba(60, 64, 67, 0.05),
+    0 0 0 1px rgba(60, 64, 67, 0.06);
+  --shadow-card-hover: 0 2px 6px rgba(60, 64, 67, 0.10),
+    0 10px 26px -6px rgba(26, 115, 232, 0.16),
+    0 0 0 1px rgba(26, 115, 232, 0.28);
+  --shadow-float: 0 4px 16px rgba(60, 64, 67, 0.22),
+    0 1px 3px rgba(60, 64, 67, 0.14);
+
+  /* Google 4-color tonal badges (WCAG AA+ verified) */
+  --badge-hot-bg: #FCE8E6;
+  --badge-hot-fg: #B3261E;
+  --badge-try-bg: #E6F4EA;
+  --badge-try-fg: #137333;
+  --badge-trend-bg: #E8F0FE;
+  --badge-trend-fg: #174EA6;
+  --badge-warn-bg: #FEF7E0;
+  --badge-warn-fg: #945700;
+  --badge-fun-bg: #F3E8FD;
+  --badge-fun-fg: #7627BB;
+
+  --play-bg: #E6F4EA;
+  --play-bar: #137333;
+  --caveat-bg: #FEF7E0;
+  --caveat-bar: #945700;
+
+  /* Friendly geometric sans for headings & body */
+  --font-serif: "Plus Jakarta Sans", "Noto Sans SC", "PingFang SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans SC", "PingFang SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+}
+
+html[data-style="google"][data-theme="dark"] {
+  --bg: #131314;
+  --bg-elevated: #1E1F20;
+  --bg-muted: #282A2C;
+  --bg-subtle: #242628;
+  --ink: #E3E3E3;
+  --ink-2: #C4C7C5;
+  --ink-3: #9AA0A6;
+  --line: rgba(227, 227, 227, 0.10);
+  --line-strong: #444746;
+
+  --accent: #8AB4F8;
+  --accent-text: #8AB4F8;
+  --accent-soft: rgba(138, 180, 248, 0.16);
+  --accent-ring: rgba(138, 180, 248, 0.38);
+
+  --m3-chip-active-bg: #A8C7FA;
+  --m3-chip-active-fg: #062E6F;
+  --m3-card-hover-bg: #25282D;
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.34),
+    0 0 0 1px rgba(255, 255, 255, 0.07);
+  --shadow-card-hover: 0 6px 20px -4px rgba(0, 0, 0, 0.52),
+    0 0 0 1px rgba(138, 180, 248, 0.36);
+  --shadow-float: 0 8px 24px rgba(0, 0, 0, 0.58),
+    0 0 0 1px rgba(255, 255, 255, 0.10);
+
+  --badge-hot-bg: rgba(242, 139, 130, 0.16);
+  --badge-hot-fg: #F6AEA9;
+  --badge-try-bg: rgba(129, 201, 149, 0.16);
+  --badge-try-fg: #81C995;
+  --badge-trend-bg: rgba(138, 180, 248, 0.18);
+  --badge-trend-fg: #A8C7FA;
+  --badge-warn-bg: rgba(253, 214, 99, 0.16);
+  --badge-warn-fg: #FDD663;
+  --badge-fun-bg: rgba(215, 174, 251, 0.16);
+  --badge-fun-fg: #D7AEFB;
+
+  --play-bg: rgba(129, 201, 149, 0.10);
+  --play-bar: #81C995;
+  --caveat-bg: rgba(253, 214, 99, 0.10);
+  --caveat-bar: #FDD663;
+}
+
+/* Hide paper grain */
+html[data-style="google"] .paper-grain,
+html[data-style="google"][data-theme="dark"] .paper-grain {
+  opacity: 0;
+}
+
+/* Selection */
+html[data-style="google"] ::selection {
+  background: #D3E3FD;
+  color: #041E49;
+}
+
+html[data-style="google"][data-theme="dark"] ::selection {
+  background: rgba(138, 180, 248, 0.32);
+  color: #FFFFFF;
+}
+
+/* Reading Progress: Signature Google 4-color bar */
+html[data-style="google"] .reading-progress {
+  height: 3px;
+  background: var(--g-spectrum-smooth);
+}
+
+/* Top App Bar: Clean M3 tonal bar */
+html[data-style="google"] .topbar {
+  background: rgba(248, 250, 253, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+
+html[data-style="google"][data-theme="dark"] .topbar {
+  background: rgba(19, 19, 20, 0.92);
+  border-bottom: 1px solid var(--line);
+}
+
+/* Google 4-color brand dot */
+html[data-style="google"] .brand-mark {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  transform: none;
+  background: conic-gradient(
+    #4285F4 0deg 90deg,
+    #34A853 90deg 180deg,
+    #FBBC04 180deg 270deg,
+    #EA4335 270deg 360deg
+  );
+}
+
+html[data-style="google"] .brand-name {
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+/* Google Pill Search Bar */
+html[data-style="google"] .search-input {
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: var(--bg-muted);
+  transition: border-color 0.18s var(--ease-out),
+    box-shadow 0.18s var(--ease-out),
+    background-color 0.18s var(--ease-out);
+}
+
+html[data-style="google"] .search-input:hover {
+  background: #E8EEF7;
+}
+
+html[data-style="google"][data-theme="dark"] .search-input:hover {
+  background: #303336;
+}
+
+html[data-style="google"] .search-input:focus {
+  background: var(--bg-elevated);
+  border-color: var(--accent);
+  box-shadow: 0 2px 8px rgba(26, 115, 232, 0.16), 0 0 0 2px var(--accent-soft);
+}
+
+html[data-style="google"] .search-kbd {
+  border-radius: 999px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--line);
+}
+
+/* Full-pill M3 Icon Buttons (preserve responsive sizing & 40x40 hit areas) */
+html[data-style="google"] .icon-btn {
+  border-radius: 999px;
+  border-color: var(--line-strong);
+  background: var(--bg-elevated);
+  transition: transform 0.14s var(--ease-out),
+    color 0.18s var(--ease-out),
+    border-color 0.18s var(--ease-out),
+    background-color 0.18s var(--ease-out);
+}
+
+html[data-style="google"] .icon-btn:hover {
+  background: var(--accent-soft);
+  border-color: transparent;
+  color: var(--accent-text);
+}
+
+/* Masthead with subtle 3px Google 4-color top accent bar */
+html[data-style="google"] .masthead {
+  position: relative;
+  padding-top: 18px;
+  padding-bottom: 30px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 38px;
+}
+
+html[data-style="google"] .masthead::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 112px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--g-spectrum);
+}
+
+html[data-style="google"] .meta-issue {
+  color: var(--accent-text);
+}
+
+html[data-style="google"] .masthead-title {
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+html[data-style="google"] .masthead-lead {
+  position: relative;
+  overflow: hidden;
+  padding: 20px 24px;
+  border-radius: 22px;
+  border-left: none;
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-card);
+}
+
+html[data-style="google"] .masthead-lead::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--g-spectrum-smooth);
+}
+
+html[data-style="google"] .lead-label {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--accent-text);
+}
+
+html[data-style="google"] .lead-text {
+  font-weight: 500;
+  line-height: 1.64;
+}
+
+/* Section Headers: Material 3 Tonal Number Pill */
+html[data-style="google"] .section-title-group {
+  align-items: center;
+  gap: 14px;
+}
+
+html[data-style="google"] .section-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding-top: 0;
+  border-radius: 14px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-size: 17px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+html[data-style="google"] .section-num.small {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  font-size: 15px;
+}
+
+html[data-style="google"] .section-heading {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* Material 3 Full-Pill Filter Chips */
+html[data-style="google"] .filter-pill {
+  min-height: 40px;
+  border-radius: 999px;
+  border-color: var(--line-strong);
+  background: var(--bg-elevated);
+  color: var(--ink-2);
+  font-weight: 500;
+}
+
+html[data-style="google"] .filter-pill:hover {
+  background: var(--accent-soft);
+  border-color: transparent;
+  color: var(--accent-text);
+}
+
+html[data-style="google"] .filter-pill.is-active {
+  background: var(--m3-chip-active-bg);
+  color: var(--m3-chip-active-fg);
+  border-color: transparent;
+  font-weight: 600;
+}
+
+html[data-style="google"] .filter-pill.is-active .filter-count {
+  opacity: 0.85;
+}
+
+/* M3 Overview Cards with Tonal Hover (#E8F0FE family tint) */
+html[data-style="google"] .overview-card {
+  padding: 20px 22px 18px;
+  border-radius: 22px;
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.2s var(--ease-out),
+    box-shadow 0.2s var(--ease-out),
+    background-color 0.2s var(--ease-out);
+}
+
+html[data-style="google"] .overview-card:hover {
+  background: var(--m3-card-hover-bg);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+html[data-style="google"] .card-num {
+  color: var(--accent-text);
+}
+
+html[data-style="google"] .cat-tag,
+html[data-style="google"] .rec-badge {
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+
+html[data-style="google"] .star-btn {
+  border-radius: 999px;
+}
+
+html[data-style="google"] .star-btn:hover {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+html[data-style="google"] .card-title {
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.38;
+}
+
+html[data-style="google"] .card-take {
+  padding: 11px 14px;
+  border-radius: 14px;
+  background: var(--bg-muted);
+  transition: background-color 0.2s var(--ease-out);
+}
+
+html[data-style="google"] .overview-card:hover .card-take {
+  background: var(--accent-soft);
+}
+
+html[data-style="google"] .card-take-k,
+html[data-style="google"] .card-jump {
+  color: var(--accent-text);
+}
+
+/* Bonus Banner */
+html[data-style="google"] .bonus-banner {
+  border-radius: 20px;
+  background: var(--bg-muted);
+  border: 1px solid var(--line);
+}
+
+html[data-style="google"] .bonus-tag {
+  border-radius: 999px;
+  padding: 3px 10px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-family: var(--font-sans);
+}
+
+/* Divider */
+html[data-style="google"] .editorial-rule::before,
+html[data-style="google"] .editorial-rule::after {
+  background: var(--line);
+}
+
+html[data-style="google"] .rule-ornament {
+  font-size: 14px;
+  color: var(--accent-text);
+  opacity: 0.6;
+}
+
+/* Deep Dive Articles: 24px M3 Container */
+html[data-style="google"] .deep-article {
+  padding: 28px 30px 24px;
+  border-radius: 24px;
+}
+
+html[data-style="google"] .deep-article.is-highlighted {
+  box-shadow: 0 0 0 2.5px var(--accent), 0 14px 36px -10px var(--accent-ring);
+}
+
+html[data-style="google"] .deep-index {
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+html[data-style="google"] .deep-title {
+  font-weight: 600;
+  letter-spacing: -0.018em;
+}
+
+html[data-style="google"] .deep-block {
+  border-radius: 16px;
+}
+
+html[data-style="google"] .deep-block.kind-play {
+  border-left: 4px solid var(--play-bar);
+  border-radius: 6px 16px 16px 6px;
+}
+
+html[data-style="google"] .deep-block.kind-caveat {
+  border-left: 4px solid var(--caveat-bar);
+  border-radius: 6px 16px 16px 6px;
+}
+
+html[data-style="google"] code {
+  border-radius: 6px;
+  background: var(--bg-muted);
+}
+
+/* Full-pill M3 Action Links */
+html[data-style="google"] .ext-link {
+  border-radius: 999px;
+  border-color: var(--line-strong);
+  background: var(--bg-elevated);
+  color: var(--ink);
+  transition: transform 0.14s var(--ease-out),
+    background-color 0.18s var(--ease-out),
+    border-color 0.18s var(--ease-out),
+    color 0.18s var(--ease-out);
+}
+
+html[data-style="google"] .ext-link:hover {
+  background: var(--accent-soft);
+  border-color: transparent;
+  color: var(--accent-text);
+}
+
+/* Sticky TOC: M3 Navigation Drawer Pill Active Indicator */
+html[data-style="google"] .toc-card {
+  border-radius: 22px;
+}
+
+html[data-style="google"] .toc-top-link {
+  color: var(--accent-text);
+}
+
+html[data-style="google"] .toc-link {
+  border-radius: 999px;
+  padding: 8px 12px;
+}
+
+html[data-style="google"] .toc-link:hover {
+  background: var(--bg-muted);
+}
+
+html[data-style="google"] .toc-link.is-active {
+  background: var(--m3-chip-active-bg);
+  color: var(--m3-chip-active-fg);
+  font-weight: 600;
+}
+
+/* Action Checklist Card with 3px Google 4-color accent bar */
+html[data-style="google"] .action-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  border-top: none;
+}
+
+html[data-style="google"] .action-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--g-spectrum);
+}
+
+html[data-style="google"] .action-heading {
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+html[data-style="google"] .action-item {
+  border-radius: 14px;
+  background: var(--bg-muted);
+}
+
+html[data-style="google"] .action-item:hover {
+  background: var(--accent-soft);
+}
+
+/* Archive Drawer */
+html[data-style="google"] .archive-drawer {
+  border-radius: 24px 0 0 24px;
+}
+
+html[data-style="google"] .drawer-eyebrow {
+  color: var(--accent-text);
+}
+
+html[data-style="google"] .drawer-title {
+  font-weight: 700;
+}
+
+html[data-style="google"] .archive-item {
+  border-radius: 16px;
+}
+
+html[data-style="google"] .archive-item.is-current {
+  border-color: transparent;
+  background: var(--m3-chip-active-bg);
+  color: var(--m3-chip-active-fg);
+}
+
+html[data-style="google"] .archive-item-top {
+  color: var(--accent-text);
+}
+
+html[data-style="google"] .archive-item.is-current .archive-item-top,
+html[data-style="google"] .archive-item.is-current .archive-item-lead {
+  color: var(--m3-chip-active-fg);
+}
+
+/* Empty State, Pill Buttons & M3 FAB */
+html[data-style="google"] .empty-state {
+  border-radius: 22px;
+}
+
+html[data-style="google"] .pill-btn,
+html[data-style="google"] .fab-return {
+  background: #1A73E8;
+  color: #FFFFFF;
+}
+
+html[data-style="google"] .pill-btn:hover,
+html[data-style="google"] .fab-return:hover {
+  background: #1558D6;
+}
+
+html[data-style="google"][data-theme="dark"] .pill-btn,
+html[data-style="google"][data-theme="dark"] .fab-return {
+  background: #A8C7FA;
+  color: #062E6F;
+}
+
+html[data-style="google"][data-theme="dark"] .pill-btn:hover,
+html[data-style="google"][data-theme="dark"] .fab-return:hover {
+  background: #C2E7FF;
+}
+
+html[data-style="google"] .site-footer {
+  border-top-color: var(--line);
+}
+
+/* Mobile 390px responsiveness */
+@media (max-width: 720px) {
+  html[data-style="google"] .masthead-lead {
+    padding: 18px 18px;
+    border-radius: 18px;
+  }
+
+  html[data-style="google"] .overview-card {
+    padding: 18px 18px 16px;
+    border-radius: 20px;
+  }
+
+  html[data-style="google"] .deep-article {
+    padding: 20px 18px 18px;
+    border-radius: 20px;
+  }
+
+  html[data-style="google"] .action-card {
+    padding: 20px 18px;
+    border-radius: 20px;
+  }
+
+  html[data-style="google"] .filter-pill {
+    height: 40px;
+    min-height: 40px;
+    padding: 0 13px;
+  }
+}

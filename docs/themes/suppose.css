@@ -1,0 +1,717 @@
+/* ==========================================================================
+   Theme: Matsumoto Jujo Bookstore Curation (html[data-style="suppose"])
+   SUPPOSE DESIGN OFFICE × artless — Tactile Book Paper & Curatorial Editorial
+   Signature Light: Book-paper #F4F0E8, unbound page #FCFBF7, forest spine
+                    #234236, terracotta bookmark #963B25, curator obi slips
+   Late-Night Dark: Walnut library #141311, dark book-page #1D1B18,
+                    forest-jade #74B49A & warm rust bookmark #DF886C
+   ========================================================================== */
+
+html[data-style="suppose"] {
+  --bg: #F4F0E8;
+  --bg-elevated: #FCFBF7;
+  --bg-subtle: #EFEAE0;
+  --bg-muted: #E6DFD2;
+  --ink: #1F211E;
+  --ink-2: #464A45;
+  --ink-3: #585B55;
+  --line: rgba(35, 66, 54, 0.12);
+  --line-strong: rgba(35, 66, 54, 0.25);
+
+  --accent: #234236;
+  --accent-soft: rgba(35, 66, 54, 0.085);
+  --accent-ring: rgba(35, 66, 54, 0.3);
+
+  --suppose-bookmark: #963B25;
+  --suppose-bookmark-soft: rgba(150, 59, 37, 0.085);
+  --suppose-bookmark-ring: rgba(150, 59, 37, 0.34);
+
+  /* Crisp book-page elevation & hairline ruling */
+  --shadow-card: 0 1px 2px rgba(31, 33, 30, 0.05),
+    0 6px 18px -8px rgba(35, 66, 54, 0.08),
+    0 0 0 1px rgba(35, 66, 54, 0.12);
+  --shadow-card-hover: 0 3px 10px rgba(31, 33, 30, 0.07),
+    0 14px 28px -10px rgba(35, 66, 54, 0.14),
+    0 0 0 1px rgba(150, 59, 37, 0.34);
+  --shadow-float: 0 10px 28px -6px rgba(31, 33, 30, 0.2),
+    0 0 0 1px rgba(35, 66, 54, 0.16);
+
+  /* Independent Bookstore Catalog & Bookmark Badge Palette (AA >= 4.5:1) */
+  --badge-hot-bg: #F7E4DE;
+  --badge-hot-fg: #8A2F1B;
+  --badge-try-bg: #E1ECE6;
+  --badge-try-fg: #1E4234;
+  --badge-trend-bg: #F4EBD6;
+  --badge-trend-fg: #734D0E;
+  --badge-warn-bg: #F6E5D4;
+  --badge-warn-fg: #86400E;
+  --badge-fun-bg: #E4EBF0;
+  --badge-fun-fg: #2B4961;
+
+  --play-bg: rgba(35, 66, 54, 0.06);
+  --play-bar: #234236;
+  --caveat-bg: rgba(150, 59, 37, 0.065);
+  --caveat-bar: #963B25;
+
+  --font-serif: "Newsreader", "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans SC", "PingFang SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --suppose-obi-bg: #F7F3EA;
+  --suppose-obi-border: rgba(35, 66, 54, 0.22);
+}
+
+html[data-style="suppose"][data-theme="dark"] {
+  --bg: #141311;
+  --bg-elevated: #1D1B18;
+  --bg-subtle: #24211D;
+  --bg-muted: #2D2924;
+  --ink: #EEEAE1;
+  --ink-2: #C0B9AE;
+  --ink-3: #A19A8E;
+  --line: rgba(238, 234, 225, 0.1);
+  --line-strong: rgba(238, 234, 225, 0.22);
+
+  --accent: #74B49A;
+  --accent-soft: rgba(116, 180, 154, 0.14);
+  --accent-ring: rgba(116, 180, 154, 0.36);
+
+  --suppose-bookmark: #DF886C;
+  --suppose-bookmark-soft: rgba(223, 136, 108, 0.14);
+  --suppose-bookmark-ring: rgba(223, 136, 108, 0.38);
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3),
+    0 8px 22px -8px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(238, 234, 225, 0.1);
+  --shadow-card-hover: 0 4px 12px rgba(0, 0, 0, 0.4),
+    0 16px 32px -10px rgba(0, 0, 0, 0.62),
+    0 0 0 1px rgba(223, 136, 108, 0.4);
+  --shadow-float: 0 12px 32px -6px rgba(0, 0, 0, 0.68),
+    0 0 0 1px rgba(238, 234, 225, 0.16);
+
+  --badge-hot-bg: rgba(223, 136, 108, 0.16);
+  --badge-hot-fg: #F0A68E;
+  --badge-try-bg: rgba(116, 180, 154, 0.15);
+  --badge-try-fg: #95D0B8;
+  --badge-trend-bg: rgba(218, 178, 102, 0.15);
+  --badge-trend-fg: #EBC988;
+  --badge-warn-bg: rgba(228, 152, 92, 0.16);
+  --badge-warn-fg: #F2B27D;
+  --badge-fun-bg: rgba(136, 174, 206, 0.16);
+  --badge-fun-fg: #ACCEE8;
+
+  --play-bg: rgba(116, 180, 154, 0.085);
+  --play-bar: #74B49A;
+  --caveat-bg: rgba(223, 136, 108, 0.095);
+  --caveat-bar: #DF886C;
+
+  --suppose-obi-bg: #26231E;
+  --suppose-obi-border: rgba(238, 234, 225, 0.18);
+}
+
+/* Tactile Uncoated Book Paper Canvas */
+html[data-style="suppose"] body {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-size: 15.5px;
+  line-height: 1.74;
+}
+
+html[data-style="suppose"] .paper-grain {
+  opacity: 0.032;
+}
+
+html[data-style="suppose"][data-theme="dark"] .paper-grain {
+  opacity: 0.036;
+}
+
+/* Bookmark Ribbon Progress Bar */
+html[data-style="suppose"] .reading-progress {
+  height: 2.5px;
+  background: var(--suppose-bookmark);
+}
+
+/* Editorial Topbar */
+html[data-style="suppose"] .topbar {
+  background: rgba(244, 240, 232, 0.9);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+html[data-style="suppose"][data-theme="dark"] .topbar {
+  background: rgba(20, 19, 17, 0.9);
+}
+
+/* Terracotta Vertical Bookmark Ribbon Mark */
+html[data-style="suppose"] .brand-mark {
+  width: 6px;
+  height: 15px;
+  border-radius: 1px 1px 2px 2px;
+  transform: none;
+  background: var(--suppose-bookmark);
+}
+
+html[data-style="suppose"] .brand-name {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 18px;
+  letter-spacing: 0.09em;
+}
+
+html[data-style="suppose"] .brand-sub {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  color: var(--ink-3);
+  border-left-color: var(--line-strong);
+}
+
+/* Crisp Editorial Controls */
+html[data-style="suppose"] .search-input {
+  border-radius: 6px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-elevated);
+  font-size: 13.5px;
+}
+
+html[data-style="suppose"] .search-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+html[data-style="suppose"] .search-kbd {
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  background: var(--bg-subtle);
+}
+
+html[data-style="suppose"] .icon-btn {
+  border-radius: 6px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-elevated);
+  color: var(--ink-2);
+}
+
+html[data-style="suppose"] .icon-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* artless Editorial Masthead */
+html[data-style="suppose"] .masthead {
+  position: relative;
+  padding-top: 18px;
+  padding-bottom: 30px;
+  border-top: 1px solid var(--line-strong);
+  border-bottom: 2px solid var(--accent);
+  margin-bottom: 40px;
+}
+
+html[data-style="suppose"] .masthead::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 3px;
+  height: 1px;
+  background: var(--line-strong);
+  pointer-events: none;
+}
+
+html[data-style="suppose"] .masthead-meta {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin-bottom: 16px;
+}
+
+html[data-style="suppose"] .meta-issue {
+  padding: 2px 8px;
+  border-radius: 3px;
+  border: 1px solid var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+html[data-style="suppose"] .masthead-title {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: clamp(29px, 4.3vw, 44px);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  margin-bottom: 22px;
+}
+
+/* Book Jacket Prefatory Note */
+html[data-style="suppose"] .masthead-lead {
+  padding: 18px 22px;
+  border-radius: 6px;
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-card);
+  border-left: 3px solid var(--suppose-bookmark);
+}
+
+html[data-style="suppose"] .lead-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--suppose-bookmark);
+}
+
+html[data-style="suppose"] .lead-text {
+  font-family: var(--font-serif);
+  font-size: clamp(16.5px, 2vw, 19px);
+  line-height: 1.68;
+}
+
+/* Section Headers — Shelf Catalog Typography */
+html[data-style="suppose"] .section-header {
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 22px;
+}
+
+html[data-style="suppose"] .section-title-group {
+  align-items: center;
+  gap: 14px;
+}
+
+html[data-style="suppose"] .section-num {
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  background: var(--bg-elevated);
+  border: 1px solid var(--accent);
+  padding: 8px 10px;
+  border-radius: 4px;
+}
+
+html[data-style="suppose"] .section-num.small {
+  font-size: 12.5px;
+  padding: 6px 8px;
+}
+
+html[data-style="suppose"] .section-heading {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: clamp(22px, 2.6vw, 27px);
+  letter-spacing: -0.005em;
+}
+
+/* Bookshelf Category Filters */
+html[data-style="suppose"] .filter-pill {
+  border-radius: 4px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-elevated);
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+html[data-style="suppose"] .filter-pill:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+html[data-style="suppose"] .filter-pill.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #FCFBF7;
+}
+
+html[data-style="suppose"][data-theme="dark"] .filter-pill.is-active {
+  color: #141311;
+}
+
+/* Book-Page Overview Cards with Forest Spine Accent */
+html[data-style="suppose"] .overview-grid {
+  gap: 18px;
+}
+
+html[data-style="suppose"] .overview-card {
+  border-radius: 6px;
+  background: var(--bg-elevated);
+  border-left: 3px solid var(--accent);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out), border-left-color 0.2s var(--ease-out);
+}
+
+html[data-style="suppose"] .overview-card:hover {
+  transform: translateY(-2px);
+  border-left-color: var(--suppose-bookmark);
+  box-shadow: var(--shadow-card-hover);
+}
+
+html[data-style="suppose"] .card-num {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--suppose-bookmark);
+}
+
+html[data-style="suppose"] .cat-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  color: var(--ink-2);
+  background: var(--bg-subtle);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 2px 7px;
+}
+
+html[data-style="suppose"] .rec-badge {
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 3px;
+  padding: 2px 8px;
+}
+
+html[data-style="suppose"] .star-btn {
+  border-radius: 6px;
+}
+
+html[data-style="suppose"] .star-btn.is-starred {
+  color: var(--suppose-bookmark);
+}
+
+html[data-style="suppose"] .card-title {
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.38;
+}
+
+/* Bookstore Curator's Recommendation Slip / Obi Strip (腰封 · 荐书签) */
+html[data-style="suppose"] .card-take {
+  margin-top: 14px;
+  padding: 11px 14px;
+  border-radius: 4px;
+  background: var(--suppose-obi-bg);
+  border: 1px solid var(--suppose-obi-border);
+  border-left: 2.5px solid var(--suppose-bookmark);
+  font-family: var(--font-serif);
+  font-size: 13.8px;
+  line-height: 1.62;
+  color: var(--ink);
+}
+
+html[data-style="suppose"] .card-take-k {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--suppose-bookmark);
+}
+
+html[data-style="suppose"] .card-foot {
+  border-top: 1px dashed var(--line-strong);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.03em;
+}
+
+html[data-style="suppose"] .card-jump {
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  color: var(--accent);
+}
+
+/* Bonus Curatorial Shelf Note */
+html[data-style="suppose"] .bonus-banner {
+  border-radius: 6px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--line-strong);
+  border-left: 3px solid var(--suppose-bookmark);
+}
+
+html[data-style="suppose"] .bonus-tag {
+  border-radius: 3px;
+  background: var(--suppose-bookmark-soft);
+  color: var(--suppose-bookmark);
+  letter-spacing: 0.06em;
+}
+
+/* Editorial Chapter Rule */
+html[data-style="suppose"] .editorial-rule::before,
+html[data-style="suppose"] .editorial-rule::after {
+  background: var(--line-strong);
+}
+
+html[data-style="suppose"] .rule-ornament {
+  color: var(--suppose-bookmark);
+  opacity: 0.9;
+}
+
+/* Deep Dive Book Pages */
+html[data-style="suppose"] .deep-article {
+  border-radius: 6px;
+  background: var(--bg-elevated);
+  border-left: 3px solid var(--accent);
+  box-shadow: var(--shadow-card);
+}
+
+html[data-style="suppose"] .deep-article.is-highlighted {
+  border-left-color: var(--suppose-bookmark);
+  box-shadow: 0 0 0 2px var(--suppose-bookmark), 0 16px 36px -12px var(--suppose-bookmark-ring);
+}
+
+html[data-style="suppose"] .deep-head {
+  border-bottom: 1px solid var(--line);
+}
+
+html[data-style="suppose"] .deep-index {
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--suppose-bookmark);
+  background: var(--suppose-bookmark-soft);
+  border: 1px solid var(--suppose-bookmark-ring);
+  padding: 2px 7px;
+  border-radius: 3px;
+}
+
+html[data-style="suppose"] .deep-title {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: clamp(20px, 2.3vw, 24px);
+  line-height: 1.34;
+}
+
+html[data-style="suppose"] .deep-block {
+  border-radius: 4px;
+  background: var(--bg-subtle);
+}
+
+html[data-style="suppose"] .deep-block.kind-detail {
+  background: transparent;
+}
+
+html[data-style="suppose"] .deep-block.kind-play {
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--play-bar);
+  background: var(--play-bg);
+}
+
+html[data-style="suppose"] .deep-block.kind-caveat {
+  border-radius: 4px;
+  border: 1px solid var(--suppose-bookmark-ring);
+  border-left: 3px solid var(--caveat-bar);
+  background: var(--caveat-bg);
+}
+
+html[data-style="suppose"] .deep-block-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+}
+
+html[data-style="suppose"] code {
+  border-radius: 3px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 0.85em;
+}
+
+html[data-style="suppose"] .deep-points li a,
+html[data-style="suppose"] .card-row a,
+html[data-style="suppose"] .card-take a,
+html[data-style="suppose"] .lead-text a,
+html[data-style="suppose"] .bonus-text a,
+html[data-style="suppose"] .action-detail a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--accent-ring);
+}
+
+html[data-style="suppose"] .deep-points li a:hover,
+html[data-style="suppose"] .card-row a:hover,
+html[data-style="suppose"] .card-take a:hover,
+html[data-style="suppose"] .lead-text a:hover,
+html[data-style="suppose"] .bonus-text a:hover,
+html[data-style="suppose"] .action-detail a:hover {
+  color: var(--suppose-bookmark);
+  text-decoration-color: var(--suppose-bookmark);
+}
+
+html[data-style="suppose"] .ext-link {
+  border-radius: 4px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+html[data-style="suppose"] .ext-link:hover {
+  border-color: var(--suppose-bookmark);
+  color: var(--suppose-bookmark);
+}
+
+/* Sticky Table of Contents — Catalog Index Card */
+html[data-style="suppose"] .toc-card {
+  border-radius: 6px;
+  background: var(--bg-elevated);
+  border-top: 2px solid var(--accent);
+  box-shadow: var(--shadow-card);
+}
+
+html[data-style="suppose"] .toc-label {
+  letter-spacing: 0.1em;
+}
+
+html[data-style="suppose"] .toc-top-link {
+  color: var(--suppose-bookmark);
+}
+
+html[data-style="suppose"] .toc-link {
+  border-radius: 4px;
+}
+
+html[data-style="suppose"] .toc-link.is-active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  box-shadow: inset 2px 0 0 var(--suppose-bookmark);
+}
+
+/* Action Checklist — Reading List Card */
+html[data-style="suppose"] .action-card {
+  border-radius: 6px;
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-card);
+  border-top: 3px solid var(--accent);
+}
+
+html[data-style="suppose"] .action-heading {
+  font-family: var(--font-serif);
+  font-weight: 700;
+}
+
+html[data-style="suppose"] .action-item {
+  border-radius: 4px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--line);
+}
+
+html[data-style="suppose"] .action-item:hover {
+  border-color: var(--line-strong);
+  background: var(--bg-muted);
+}
+
+/* Archive Drawer */
+html[data-style="suppose"] .archive-drawer {
+  background: var(--bg-elevated);
+  border-left: 1px solid var(--line-strong);
+}
+
+html[data-style="suppose"] .drawer-eyebrow {
+  color: var(--suppose-bookmark);
+}
+
+html[data-style="suppose"] .archive-item {
+  border-radius: 4px;
+  border-color: var(--line);
+  background: var(--bg-subtle);
+}
+
+html[data-style="suppose"] .archive-item:hover {
+  border-color: var(--accent-ring);
+}
+
+html[data-style="suppose"] .archive-item.is-current {
+  border-color: var(--accent);
+  border-left: 3px solid var(--suppose-bookmark);
+  background: var(--accent-soft);
+}
+
+/* Empty State, Buttons & FAB */
+html[data-style="suppose"] .empty-state {
+  border-radius: 6px;
+  box-shadow: var(--shadow-card);
+}
+
+html[data-style="suppose"] .pill-btn,
+html[data-style="suppose"] .fab-return {
+  border-radius: 4px;
+  background: var(--accent);
+  color: #FCFBF7;
+}
+
+html[data-style="suppose"][data-theme="dark"] .pill-btn,
+html[data-style="suppose"][data-theme="dark"] .fab-return {
+  color: #141311;
+}
+
+html[data-style="suppose"] .site-footer {
+  border-top: 1px solid var(--line-strong);
+}
+
+/* Style Gallery, Grouped Sections & Toast Harmony */
+html[data-style="suppose"] .style-gallery {
+  border-radius: 8px;
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow-float);
+}
+
+html[data-style="suppose"] .style-gallery-eyebrow {
+  color: var(--suppose-bookmark);
+}
+
+html[data-style="suppose"] .style-group-title {
+  color: var(--accent);
+}
+
+html[data-style="suppose"] .style-card {
+  border-radius: 5px;
+  border-color: var(--line);
+}
+
+html[data-style="suppose"] .style-card.is-active {
+  border-color: var(--accent);
+  border-left: 3px solid var(--suppose-bookmark);
+  box-shadow: 0 0 0 1px var(--accent), var(--shadow-card);
+}
+
+html[data-style="suppose"] .style-theme-pill,
+html[data-style="suppose"] .style-toast {
+  border-radius: 4px;
+}
+
+html[data-style="suppose"] .style-toast {
+  border-left: 3px solid var(--suppose-bookmark);
+}
+
+@media (max-width: 720px) {
+  html[data-style="suppose"] .brand-name {
+    font-size: 14px;
+    letter-spacing: 0.04em;
+  }
+  html[data-style="suppose"] .deep-article {
+    border-radius: 6px;
+  }
+  html[data-style="suppose"] .style-gallery {
+    border-radius: 10px 10px 0 0;
+  }
+}
+
+@media (max-width: 400px) {
+  html[data-style="suppose"] .brand-name {
+    font-size: 13px;
+    letter-spacing: 0.025em;
+  }
+}

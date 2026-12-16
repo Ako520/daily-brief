@@ -1,0 +1,745 @@
+/* ==========================================================================
+   Theme: Swiss Grid / Dieter Rams (html[data-style="swiss"])
+   Signature Light: Warm off-white #F3F3EE, stark #FFFFFF modules, 1px #1A1A18
+                    architectural rules, Signal Orange #FF4D00 sole accent
+   Industrial Dark: Matte #0E0E0D chassis, #161614 modules, Electric #FF5A1F
+   ========================================================================== */
+
+html[data-style="swiss"] {
+  --bg: #F3F3EE;
+  --bg-elevated: #FFFFFF;
+  --bg-muted: #E3E3DC;
+  --bg-subtle: #ECECE5;
+  --ink: #111111;
+  --ink-2: #3A3A36;
+  --ink-3: #5C5C56;
+  --line: rgba(26, 26, 24, 0.22);
+  --line-strong: #1A1A18;
+  --accent: #FF4D00;
+  --accent-ink: #B83400;
+  --accent-on-solid: #111111;
+  --accent-soft: rgba(255, 77, 0, 0.09);
+  --accent-ring: rgba(255, 77, 0, 0.45);
+
+  /* Zero fluffy drop shadows — pure architectural 1px grid rules */
+  --shadow-card: 0 0 0 1px #1A1A18;
+  --shadow-card-hover: 0 0 0 1px #111111, inset 0 3px 0 0 #FF4D00;
+  --shadow-float: 0 0 0 1px #111111;
+
+  /* Restrained Braun/Swiss badge palette: Signal Orange is the sole vivid hue */
+  --badge-hot-bg: #FF4D00;
+  --badge-hot-fg: #111111;
+  --badge-try-bg: #111111;
+  --badge-try-fg: #F3F3EE;
+  --badge-trend-bg: #ECECE5;
+  --badge-trend-fg: #111111;
+  --badge-warn-bg: #FFFFFF;
+  --badge-warn-fg: #B83400;
+  --badge-fun-bg: #ECECE5;
+  --badge-fun-fg: #3A3A36;
+
+  --play-bg: #F6F6F1;
+  --play-bar: #111111;
+  --caveat-bg: rgba(255, 77, 0, 0.06);
+  --caveat-bar: #B83400;
+  --caveat-rule: #FF4D00;
+
+  --font-serif: "Helvetica Neue", Helvetica, "Plus Jakarta Sans", "Noto Sans SC", "PingFang SC", Arial, sans-serif;
+  --font-sans: "Helvetica Neue", Helvetica, "Plus Jakarta Sans", "Noto Sans SC", "PingFang SC", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+html[data-style="swiss"][data-theme="dark"] {
+  --bg: #0E0E0D;
+  --bg-elevated: #161614;
+  --bg-muted: #262622;
+  --bg-subtle: #1D1D1A;
+  --ink: #F2F2EC;
+  --ink-2: #BDBDB4;
+  --ink-3: #8E8E85;
+  --line: rgba(255, 255, 255, 0.16);
+  --line-strong: rgba(255, 255, 255, 0.28);
+  --accent: #FF5A1F;
+  --accent-ink: #FF7B4C;
+  --accent-on-solid: #0E0E0D;
+  --accent-soft: rgba(255, 90, 31, 0.14);
+  --accent-ring: rgba(255, 90, 31, 0.45);
+
+  --shadow-card: 0 0 0 1px rgba(255, 255, 255, 0.16);
+  --shadow-card-hover: 0 0 0 1px rgba(255, 255, 255, 0.34), inset 0 3px 0 0 #FF5A1F;
+  --shadow-float: 0 0 0 1px rgba(255, 255, 255, 0.28);
+
+  --badge-hot-bg: #FF5A1F;
+  --badge-hot-fg: #0E0E0D;
+  --badge-try-bg: #F2F2EC;
+  --badge-try-fg: #0E0E0D;
+  --badge-trend-bg: #262622;
+  --badge-trend-fg: #F2F2EC;
+  --badge-warn-bg: #161614;
+  --badge-warn-fg: #FF7B4C;
+  --badge-fun-bg: #262622;
+  --badge-fun-fg: #BDBDB4;
+
+  --play-bg: #1D1D1A;
+  --play-bar: #F2F2EC;
+  --caveat-bg: rgba(255, 90, 31, 0.09);
+  --caveat-bar: #FF7B4C;
+  --caveat-rule: #FF5A1F;
+}
+
+/* Canvas & Subtle Print Paper Grain */
+html[data-style="swiss"] body {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.66;
+}
+
+html[data-style="swiss"] .paper-grain {
+  opacity: 0.022;
+}
+
+html[data-style="swiss"][data-theme="dark"] .paper-grain {
+  opacity: 0.028;
+}
+
+/* Signal Orange Progress Gauge */
+html[data-style="swiss"] .reading-progress {
+  height: 3px;
+  background: var(--accent);
+}
+
+/* Architectural Topbar */
+html[data-style="swiss"] .topbar {
+  background: rgba(243, 243, 238, 0.96);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+html[data-style="swiss"][data-theme="dark"] .topbar {
+  background: rgba(14, 14, 13, 0.96);
+  border-bottom: 1px solid var(--line);
+}
+
+/* Braun Indicator Dot */
+html[data-style="swiss"] .brand-mark {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  transform: none;
+  background: var(--accent);
+}
+
+html[data-style="swiss"] .brand-name {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+html[data-style="swiss"] .brand-sub {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-left: 1px solid var(--line-strong);
+}
+
+/* Precision Rectangular Controls */
+html[data-style="swiss"] .search-input {
+  border-radius: 2px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-elevated);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+}
+
+html[data-style="swiss"] .search-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+html[data-style="swiss"] .search-kbd {
+  border-radius: 2px;
+  border: 1px solid var(--line);
+  background: var(--bg-subtle);
+}
+
+html[data-style="swiss"] .icon-btn {
+  border-radius: 2px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-elevated);
+  color: var(--ink);
+}
+
+html[data-style="swiss"] .icon-btn:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+
+/* Swiss Masthead with Bold 3px Double-Rule */
+html[data-style="swiss"] .masthead {
+  position: relative;
+  padding-top: 20px;
+  padding-bottom: 28px;
+  border-top: 3px solid var(--ink);
+  border-bottom: 3px solid var(--ink);
+  margin-bottom: 38px;
+}
+
+html[data-style="swiss"] .masthead::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 4px;
+  height: 1px;
+  background: var(--ink);
+  pointer-events: none;
+}
+
+html[data-style="swiss"] .masthead-meta {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin-bottom: 16px;
+}
+
+html[data-style="swiss"] .meta-issue {
+  background: var(--accent);
+  color: var(--accent-on-solid);
+  padding: 2px 7px;
+  border-radius: 2px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+html[data-style="swiss"] .masthead-title {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(30px, 4.6vw, 48px);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+  margin-bottom: 22px;
+}
+
+html[data-style="swiss"] .masthead-lead {
+  padding: 16px 20px;
+  border-radius: 2px;
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-card);
+  border-left: 4px solid var(--accent);
+}
+
+html[data-style="swiss"] .lead-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+  margin-bottom: 6px;
+}
+
+html[data-style="swiss"] .lead-text {
+  font-family: var(--font-sans);
+  font-size: clamp(16px, 1.9vw, 18px);
+  font-weight: 500;
+  line-height: 1.58;
+  letter-spacing: -0.01em;
+}
+
+/* Section Headers — Uppercase Mono Markers & Tight Display Sans */
+html[data-style="swiss"] .section-header {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line-strong);
+  margin-bottom: 20px;
+}
+
+html[data-style="swiss"] .section-title-group {
+  align-items: center;
+  gap: 14px;
+}
+
+html[data-style="swiss"] .section-num {
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--bg);
+  background: var(--ink);
+  padding: 8px 10px;
+  border-radius: 2px;
+  border-left: 3px solid var(--accent);
+}
+
+html[data-style="swiss"] .section-num.small {
+  font-size: 14px;
+  padding: 6px 8px;
+}
+
+html[data-style="swiss"] .section-heading {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(21px, 2.5vw, 26px);
+  letter-spacing: -0.025em;
+  line-height: 1.18;
+}
+
+html[data-style="swiss"] .section-desc {
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+/* Filter Bar — Architectural Mechanical Keys */
+html[data-style="swiss"] .filter-pill {
+  border-radius: 2px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-elevated);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+html[data-style="swiss"] .filter-pill:hover {
+  border-color: var(--ink);
+  background: var(--bg-subtle);
+}
+
+html[data-style="swiss"] .filter-pill.is-active {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+/* Overview Grid & Modules */
+html[data-style="swiss"] .overview-grid {
+  gap: 16px;
+}
+
+html[data-style="swiss"] .overview-card {
+  border-radius: 2px;
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-card);
+  transition: box-shadow 0.16s var(--ease-out), transform 0.16s var(--ease-out);
+}
+
+html[data-style="swiss"] .overview-card:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+html[data-style="swiss"] .card-num {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent-ink);
+  letter-spacing: 0.06em;
+}
+
+html[data-style="swiss"] .cat-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  background: var(--bg-subtle);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  padding: 2px 7px;
+}
+
+html[data-style="swiss"] .rec-badge {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  border-radius: 2px;
+  padding: 2px 7px;
+  border: 1px solid transparent;
+}
+
+html[data-style="swiss"] .rec-badge.tone-trend {
+  border-color: var(--line-strong);
+}
+
+html[data-style="swiss"] .rec-badge.tone-warn {
+  border-color: var(--accent);
+}
+
+html[data-style="swiss"] .rec-badge.tone-fun {
+  border-color: var(--line);
+}
+
+html[data-style="swiss"] .star-btn {
+  border-radius: 2px;
+}
+
+html[data-style="swiss"] .star-btn.is-starred {
+  color: var(--accent);
+}
+
+html[data-style="swiss"] .card-title {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+}
+
+html[data-style="swiss"] .card-take {
+  border-radius: 2px;
+  background: var(--bg-subtle);
+  border-left: 3px solid var(--ink);
+  font-size: 13.2px;
+}
+
+html[data-style="swiss"] .card-take-k {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  color: var(--accent-ink);
+}
+
+html[data-style="swiss"] .card-foot {
+  border-top: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+html[data-style="swiss"] .card-jump {
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+
+/* Bonus Banner */
+html[data-style="swiss"] .bonus-banner {
+  border-radius: 2px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--line-strong);
+  border-left: 4px solid var(--accent);
+}
+
+html[data-style="swiss"] .bonus-tag {
+  border-radius: 2px;
+  background: var(--ink);
+  color: var(--bg);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Architectural Rule Divider */
+html[data-style="swiss"] .editorial-rule {
+  margin: 48px 0 40px;
+}
+
+html[data-style="swiss"] .editorial-rule::before,
+html[data-style="swiss"] .editorial-rule::after {
+  height: 2px;
+  background: var(--ink);
+}
+
+html[data-style="swiss"] .rule-ornament {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent-ink);
+  opacity: 1;
+}
+
+/* Deep Dive Stream */
+html[data-style="swiss"] .deep-article {
+  border-radius: 2px;
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-card);
+}
+
+html[data-style="swiss"] .deep-article.is-highlighted {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+html[data-style="swiss"] .deep-head {
+  border-bottom: 1px solid var(--line-strong);
+}
+
+html[data-style="swiss"] .deep-index {
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent-on-solid);
+  background: var(--accent);
+  padding: 2px 7px;
+  border-radius: 2px;
+}
+
+html[data-style="swiss"] .deep-title {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(20px, 2.3vw, 24px);
+  line-height: 1.24;
+  letter-spacing: -0.028em;
+}
+
+html[data-style="swiss"] .deep-block {
+  border-radius: 2px;
+  background: var(--bg-subtle);
+}
+
+html[data-style="swiss"] .deep-block.kind-detail {
+  background: transparent;
+}
+
+html[data-style="swiss"] .deep-block.kind-play {
+  border-radius: 2px;
+  background: var(--play-bg);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--play-bar);
+}
+
+html[data-style="swiss"] .deep-block.kind-caveat {
+  border-radius: 2px;
+  background: var(--caveat-bg);
+  border: 1px solid var(--accent-ring);
+  border-left: 3px solid var(--caveat-rule);
+}
+
+html[data-style="swiss"] .deep-block-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+html[data-style="swiss"] code {
+  border-radius: 2px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 0.85em;
+}
+
+html[data-style="swiss"] .deep-points li a,
+html[data-style="swiss"] .card-row a,
+html[data-style="swiss"] .card-take a,
+html[data-style="swiss"] .lead-text a,
+html[data-style="swiss"] .bonus-text a,
+html[data-style="swiss"] .action-detail a {
+  color: var(--accent-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+html[data-style="swiss"] .deep-links {
+  border-top-color: var(--line);
+}
+
+html[data-style="swiss"] .ext-link {
+  border-radius: 2px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+html[data-style="swiss"] .ext-link:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+
+/* Sticky TOC */
+html[data-style="swiss"] .toc-card {
+  border-radius: 2px;
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-card);
+  border-top: 3px solid var(--ink);
+}
+
+html[data-style="swiss"] .toc-head {
+  border-bottom-color: var(--line-strong);
+}
+
+html[data-style="swiss"] .toc-label {
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink);
+}
+
+html[data-style="swiss"] .toc-top-link {
+  font-family: var(--font-mono);
+  color: var(--accent-ink);
+}
+
+html[data-style="swiss"] .toc-link {
+  border-radius: 2px;
+}
+
+html[data-style="swiss"] .toc-link.is-active {
+  background: var(--ink);
+  color: var(--bg);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+/* Action Checklist */
+html[data-style="swiss"] .action-card {
+  border-radius: 2px;
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-card);
+  border-top: 4px solid var(--accent);
+}
+
+html[data-style="swiss"] .action-heading {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+html[data-style="swiss"] .action-item {
+  border-radius: 2px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--line);
+}
+
+html[data-style="swiss"] .action-item:hover {
+  border-color: var(--line-strong);
+  background: var(--bg-muted);
+}
+
+/* Archive Drawer */
+html[data-style="swiss"] .archive-drawer {
+  background: var(--bg);
+  border-left: 2px solid var(--ink);
+  box-shadow: none;
+}
+
+html[data-style="swiss"] .drawer-head {
+  border-bottom: 1px solid var(--line-strong);
+}
+
+html[data-style="swiss"] .drawer-eyebrow {
+  color: var(--accent-ink);
+  letter-spacing: 0.14em;
+}
+
+html[data-style="swiss"] .drawer-title {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+html[data-style="swiss"] .archive-item {
+  border-radius: 2px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-elevated);
+}
+
+html[data-style="swiss"] .archive-item:hover {
+  border-color: var(--ink);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+html[data-style="swiss"] .archive-item.is-current {
+  border-color: var(--ink);
+  background: var(--accent-soft);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+html[data-style="swiss"] .archive-item-top {
+  color: var(--accent-ink);
+}
+
+/* Empty State, Buttons & FAB */
+html[data-style="swiss"] .empty-state {
+  border-radius: 2px;
+  box-shadow: var(--shadow-card);
+}
+
+html[data-style="swiss"] .pill-btn,
+html[data-style="swiss"] .fab-return {
+  border-radius: 2px;
+  background: var(--ink);
+  color: var(--bg);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: var(--shadow-float);
+  border-left: 3px solid var(--accent);
+}
+
+html[data-style="swiss"] .site-footer {
+  border-top: 2px solid var(--ink);
+}
+
+/* Style Gallery & Toast Harmony */
+html[data-style="swiss"] .style-gallery {
+  border-radius: 2px;
+  border: 2px solid var(--ink);
+  box-shadow: none;
+}
+
+html[data-style="swiss"] .style-gallery-eyebrow {
+  color: var(--accent-ink);
+}
+
+html[data-style="swiss"] .style-auto-toggle {
+  border-radius: 2px;
+  border-color: var(--line-strong);
+}
+
+html[data-style="swiss"] .style-card {
+  border-radius: 2px;
+  border-color: var(--line-strong);
+}
+
+html[data-style="swiss"] .style-card.is-active {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 1px var(--ink), inset 3px 0 0 var(--accent);
+}
+
+html[data-style="swiss"] .style-theme-pill,
+html[data-style="swiss"] .style-toast {
+  border-radius: 2px;
+}
+
+html[data-style="swiss"] .style-toast {
+  border-color: var(--ink);
+  border-left: 3px solid var(--accent);
+}
+
+/* Keep sharp architectural radius and 390px topbar fit on mobile */
+@media (max-width: 720px) {
+  html[data-style="swiss"] .brand-name {
+    font-size: 14px;
+    letter-spacing: 0.04em;
+  }
+  html[data-style="swiss"] .deep-article {
+    border-radius: 2px;
+  }
+  html[data-style="swiss"] .style-gallery {
+    border-radius: 2px 2px 0 0;
+  }
+}
+
+@media (max-width: 400px) {
+  html[data-style="swiss"] .brand-name {
+    font-size: 13px;
+    letter-spacing: 0.025em;
+  }
+}

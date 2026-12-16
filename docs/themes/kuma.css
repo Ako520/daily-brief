@@ -1,0 +1,627 @@
+/* ==========================================================================
+   Theme: Negative Architecture — Kengo Kuma × Hiroshi Nakamura (kuma)
+   Light: Warm washi-plaster #F6F2EA canvas, translucent receding #FBF8F2
+          surfaces, delicate vertical cedar louver rhythm, warm cedar #744D2B
+          & moss green #3B5B44 accents, natural mineral pigment micro-tones.
+   Dark:  Charred cedar (Shou Sugi Ban) #171512 canvas, #211E1A timber-char
+          panels, hinoki gold-brown #CFA276 & night-moss #86B091 accents.
+   ========================================================================== */
+
+html[data-style="kuma"] {
+  --bg: #F6F2EA;
+  --bg-elevated: #FBF8F2;
+  --bg-muted: #ECE5D8;
+  --bg-subtle: #F2ECE0;
+  --ink: #26211B;
+  --ink-2: #4E453B;
+  --ink-3: #5B5246;
+  --line: rgba(116, 77, 43, 0.13);
+  --line-strong: rgba(116, 77, 43, 0.25);
+
+  --accent: #744D2B;
+  --accent-moss: #3B5B44;
+  --accent-soft: rgba(116, 77, 43, 0.095);
+  --accent-ring: rgba(116, 77, 43, 0.34);
+
+  --kuma-louver: rgba(116, 77, 43, 0.032);
+  --kuma-louver-bar: rgba(116, 77, 43, 0.22);
+  --kuma-veil: rgba(251, 248, 242, 0.86);
+
+  /* Regional micro-variation subtle hairline accents */
+  --kuma-region-1: rgba(116, 77, 43, 0.42);
+  --kuma-region-2: rgba(59, 91, 68, 0.40);
+  --kuma-region-3: rgba(142, 78, 44, 0.38);
+  --kuma-region-4: rgba(66, 94, 110, 0.36);
+
+  /* Light, receding timber shadows instead of heavy drop shadows */
+  --shadow-card: 0 1px 2px rgba(48, 36, 22, 0.035),
+    0 6px 18px -10px rgba(48, 36, 22, 0.075),
+    0 0 0 1px rgba(116, 77, 43, 0.12);
+  --shadow-card-hover: 0 2px 6px rgba(48, 36, 22, 0.05),
+    0 12px 28px -12px rgba(48, 36, 22, 0.12),
+    0 0 0 1px rgba(116, 77, 43, 0.30);
+  --shadow-float: 0 10px 28px -8px rgba(48, 36, 22, 0.18),
+    0 0 0 1px rgba(116, 77, 43, 0.18);
+
+  /* Natural mineral pigment badges (WCAG AA+ >= 5.9:1 verified) */
+  --badge-hot-bg: #F5E5DF;
+  --badge-hot-fg: #8E3422;
+  --badge-try-bg: #E6EFE8;
+  --badge-try-fg: #2E5238;
+  --badge-trend-bg: #F4EBD9;
+  --badge-trend-fg: #734B24;
+  --badge-warn-bg: #F6E9D7;
+  --badge-warn-fg: #844914;
+  --badge-fun-bg: #E7ECEF;
+  --badge-fun-fg: #385060;
+
+  /* Moss & clay natural callout surfaces */
+  --play-bg: rgba(59, 91, 68, 0.085);
+  --play-bar: #2E5238;
+  --caveat-bg: rgba(158, 91, 34, 0.085);
+  --caveat-bar: #844914;
+
+  --font-serif: "Newsreader", "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans SC", "PingFang SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html[data-style="kuma"][data-theme="dark"] {
+  --bg: #171512;
+  --bg-elevated: #211E1A;
+  --bg-muted: #2B2722;
+  --bg-subtle: #26221D;
+  --ink: #EEE8DD;
+  --ink-2: #C5BCB0;
+  --ink-3: #A2988B;
+  --line: rgba(207, 162, 118, 0.14);
+  --line-strong: rgba(207, 162, 118, 0.26);
+
+  --accent: #CFA276;
+  --accent-moss: #86B091;
+  --accent-soft: rgba(207, 162, 118, 0.14);
+  --accent-ring: rgba(207, 162, 118, 0.42);
+
+  --kuma-louver: rgba(207, 162, 118, 0.032);
+  --kuma-louver-bar: rgba(207, 162, 118, 0.24);
+  --kuma-veil: rgba(23, 21, 18, 0.86);
+
+  --kuma-region-1: rgba(207, 162, 118, 0.42);
+  --kuma-region-2: rgba(134, 176, 145, 0.42);
+  --kuma-region-3: rgba(218, 138, 110, 0.40);
+  --kuma-region-4: rgba(144, 174, 192, 0.38);
+
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.34),
+    0 0 0 1px rgba(207, 162, 118, 0.14),
+    inset 0 1px 0 rgba(255, 244, 230, 0.035);
+  --shadow-card-hover: 0 10px 28px -10px rgba(0, 0, 0, 0.62),
+    0 0 0 1px rgba(207, 162, 118, 0.36),
+    inset 0 1px 0 rgba(255, 244, 230, 0.06);
+  --shadow-float: 0 14px 36px -6px rgba(0, 0, 0, 0.72),
+    0 0 0 1px rgba(207, 162, 118, 0.22);
+
+  /* Charred timber dark mineral badges (WCAG AA+ >= 6.4:1 verified) */
+  --badge-hot-bg: rgba(218, 128, 108, 0.16);
+  --badge-hot-fg: #F0A594;
+  --badge-try-bg: rgba(134, 176, 145, 0.16);
+  --badge-try-fg: #9BC7A6;
+  --badge-trend-bg: rgba(207, 162, 118, 0.17);
+  --badge-trend-fg: #DFB992;
+  --badge-warn-bg: rgba(222, 166, 98, 0.16);
+  --badge-warn-fg: #EDC084;
+  --badge-fun-bg: rgba(144, 174, 192, 0.16);
+  --badge-fun-fg: #B0CDE0;
+
+  --play-bg: rgba(134, 176, 145, 0.10);
+  --play-bar: #90BE9B;
+  --caveat-bg: rgba(207, 162, 118, 0.11);
+  --caveat-bar: #E3B278;
+}
+
+/* Tactile handmade washi paper + ultra-subtle vertical cedar louver rhythm */
+html[data-style="kuma"] .paper-grain {
+  opacity: 1;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      var(--kuma-louver) 0px,
+      var(--kuma-louver) 1px,
+      transparent 1px,
+      transparent 22px
+    ),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' fill='%23744d2b' opacity='0.032' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+html[data-style="kuma"][data-theme="dark"] .paper-grain {
+  opacity: 1;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      var(--kuma-louver) 0px,
+      var(--kuma-louver) 1px,
+      transparent 1px,
+      transparent 22px
+    ),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' fill='%23cfa276' opacity='0.035' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Selection */
+html[data-style="kuma"] ::selection {
+  background: rgba(116, 77, 43, 0.20);
+  color: var(--ink);
+}
+
+html[data-style="kuma"][data-theme="dark"] ::selection {
+  background: rgba(207, 162, 118, 0.30);
+  color: #FFFFFF;
+}
+
+/* Reading progress: gentle cedar-to-moss gradient */
+html[data-style="kuma"] .reading-progress {
+  height: 2.5px;
+  background: linear-gradient(90deg, var(--accent) 0%, var(--accent-moss) 100%);
+}
+
+/* Soft translucent receding topbar */
+html[data-style="kuma"] .topbar {
+  background: var(--kuma-veil);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+
+/* Miniature vertical cedar louvers as brand mark */
+html[data-style="kuma"] .brand-mark {
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+  transform: none;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--accent) 0px,
+    var(--accent) 2px,
+    transparent 2px,
+    transparent 5px
+  );
+}
+
+html[data-style="kuma"] .brand-name {
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+html[data-style="kuma"] .brand-sub {
+  letter-spacing: 0.06em;
+  border-left-color: var(--line-strong);
+}
+
+/* Organic timber-edged controls */
+html[data-style="kuma"] .search-input {
+  border-radius: 8px;
+  border-color: var(--line-strong);
+  background: color-mix(in srgb, var(--bg-elevated) 84%, transparent);
+}
+
+html[data-style="kuma"] .search-input:focus {
+  background: var(--bg-elevated);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+html[data-style="kuma"] .icon-btn {
+  border-radius: 8px;
+  border-color: var(--line-strong);
+  background: color-mix(in srgb, var(--bg-elevated) 84%, transparent);
+}
+
+html[data-style="kuma"] .icon-btn:hover {
+  background: var(--bg-elevated);
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+/* Masthead: light architectural louver frieze instead of heavy black line */
+html[data-style="kuma"] .masthead {
+  position: relative;
+  padding-bottom: 34px;
+  border-bottom: none;
+  margin-bottom: 38px;
+}
+
+html[data-style="kuma"] .masthead::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 7px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: repeating-linear-gradient(
+    90deg,
+    var(--kuma-louver-bar) 0px,
+    var(--kuma-louver-bar) 1.5px,
+    transparent 1.5px,
+    transparent 11px
+  );
+}
+
+html[data-style="kuma"] .masthead-title {
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.24;
+}
+
+/* Receding washi lead card with delicate wooden vertical grain edge */
+html[data-style="kuma"] .masthead-lead {
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--bg-elevated) 90%, transparent);
+  border-left: 3px solid var(--accent);
+  box-shadow: var(--shadow-card);
+  background-image: linear-gradient(
+    90deg,
+    var(--accent-soft) 0px,
+    transparent 120px
+  );
+}
+
+html[data-style="kuma"] .lead-label {
+  letter-spacing: 0.12em;
+}
+
+html[data-style="kuma"] .lead-text {
+  line-height: 1.72;
+}
+
+/* Section Headers: understated organic timber numerals */
+html[data-style="kuma"] .section-num {
+  font-style: normal;
+  font-weight: 500;
+  font-size: 34px;
+  color: var(--accent);
+  letter-spacing: -0.02em;
+}
+
+html[data-style="kuma"] .section-num.small {
+  font-size: 28px;
+}
+
+html[data-style="kuma"] .section-heading {
+  font-weight: 600;
+  letter-spacing: 0.015em;
+}
+
+/* Filter Pills: soft timber tabs, moss-green active pill in light / hinoki in dark */
+html[data-style="kuma"] .filter-pill {
+  min-height: 40px;
+  border-radius: 8px;
+  border-color: var(--line-strong);
+  background: color-mix(in srgb, var(--bg-elevated) 86%, transparent);
+  color: var(--ink-2);
+}
+
+html[data-style="kuma"] .filter-pill:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+  background: var(--bg-elevated);
+}
+
+html[data-style="kuma"] .filter-pill.is-active {
+  background: var(--accent-moss);
+  color: #FBF8F2;
+  border-color: var(--accent-moss);
+}
+
+html[data-style="kuma"][data-theme="dark"] .filter-pill.is-active {
+  background: #CFA276;
+  color: #171512;
+  border-color: #CFA276;
+}
+
+html[data-style="kuma"] .filter-pill.is-active .filter-count {
+  opacity: 0.86;
+}
+
+/* Overview Cards: lightweight receding washi panels with subtle regional micro-variation */
+html[data-style="kuma"] .overview-card {
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--bg-elevated) 92%, transparent);
+  box-shadow: var(--shadow-card);
+  border-top: 2px solid var(--kuma-region-1);
+  transition: transform 0.22s var(--ease-out),
+    box-shadow 0.22s var(--ease-out),
+    background-color 0.22s var(--ease-out),
+    border-top-color 0.22s var(--ease-out);
+}
+
+html[data-style="kuma"] .overview-card:nth-child(4n + 2) {
+  border-top-color: var(--kuma-region-2);
+}
+
+html[data-style="kuma"] .overview-card:nth-child(4n + 3) {
+  border-top-color: var(--kuma-region-3);
+}
+
+html[data-style="kuma"] .overview-card:nth-child(4n + 4) {
+  border-top-color: var(--kuma-region-4);
+}
+
+html[data-style="kuma"] .overview-card:hover {
+  background: var(--bg-elevated);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+html[data-style="kuma"] .cat-tag,
+html[data-style="kuma"] .rec-badge {
+  border-radius: 5px;
+}
+
+html[data-style="kuma"] .star-btn {
+  border-radius: 8px;
+}
+
+html[data-style="kuma"] .star-btn.is-starred {
+  color: #9A6420;
+}
+
+html[data-style="kuma"][data-theme="dark"] .star-btn.is-starred {
+  color: #E3B577;
+}
+
+html[data-style="kuma"] .card-title {
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.44;
+}
+
+html[data-style="kuma"] .card-take {
+  border-radius: 6px;
+  background: var(--bg-subtle);
+  border-left: 2px solid var(--line-strong);
+}
+
+/* Bonus Banner */
+html[data-style="kuma"] .bonus-banner {
+  border-radius: 8px;
+  background: var(--bg-muted);
+  border: 1px solid var(--line);
+}
+
+html[data-style="kuma"] .bonus-tag {
+  border-radius: 5px;
+  border: 1px solid var(--line);
+}
+
+/* Subtle louver divider */
+html[data-style="kuma"] .editorial-rule::before,
+html[data-style="kuma"] .editorial-rule::after {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--line-strong), transparent);
+}
+
+html[data-style="kuma"] .rule-ornament {
+  color: var(--accent);
+  opacity: 0.72;
+}
+
+/* Deep Dive Articles */
+html[data-style="kuma"] .deep-article {
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--bg-elevated) 94%, transparent);
+  box-shadow: var(--shadow-card);
+}
+
+html[data-style="kuma"] .deep-article.is-highlighted {
+  box-shadow: 0 0 0 2px var(--accent), 0 14px 36px -12px var(--accent-ring);
+}
+
+html[data-style="kuma"] .deep-index {
+  font-style: normal;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 5px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+html[data-style="kuma"] .deep-title {
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+html[data-style="kuma"] .deep-block {
+  border-radius: 7px;
+  background: var(--bg-subtle);
+}
+
+html[data-style="kuma"] .deep-block.kind-detail {
+  background: transparent;
+}
+
+html[data-style="kuma"] .deep-block.kind-play {
+  border-left: 3px solid var(--play-bar);
+  border-radius: 2px 7px 7px 2px;
+}
+
+html[data-style="kuma"] .deep-block.kind-caveat {
+  border-left: 3px solid var(--caveat-bar);
+  border-radius: 2px 7px 7px 2px;
+}
+
+html[data-style="kuma"] code {
+  border-radius: 5px;
+  border: 1px solid var(--line);
+}
+
+html[data-style="kuma"] .ext-link {
+  border-radius: 8px;
+  border-color: var(--line-strong);
+  background: var(--bg);
+}
+
+html[data-style="kuma"] .ext-link:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* Sticky TOC */
+html[data-style="kuma"] .toc-card {
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--bg-elevated) 92%, transparent);
+}
+
+html[data-style="kuma"] .toc-link {
+  border-radius: 6px;
+}
+
+/* Action Checklist */
+html[data-style="kuma"] .action-card {
+  border-radius: 10px;
+  border-top: 3px solid var(--accent);
+  background: color-mix(in srgb, var(--bg-elevated) 94%, transparent);
+}
+
+html[data-style="kuma"] .action-heading {
+  font-weight: 600;
+}
+
+html[data-style="kuma"] .action-item {
+  border-radius: 7px;
+  border: 1px solid var(--line);
+}
+
+/* Archive Drawer */
+html[data-style="kuma"] .archive-drawer {
+  border-left: 1px solid var(--line-strong);
+}
+
+html[data-style="kuma"] .archive-item {
+  border-radius: 8px;
+}
+
+/* Style Gallery & Toast harmonization */
+html[data-style="kuma"] .style-gallery {
+  border-radius: 12px;
+  border-color: var(--line-strong);
+  background: var(--bg-elevated);
+}
+
+html[data-style="kuma"] .style-gallery-head {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--bg-subtle) 65%, transparent) 0%,
+    transparent 100%
+  );
+  border-bottom-color: var(--line);
+}
+
+html[data-style="kuma"] .style-gallery-title {
+  font-weight: 600;
+  letter-spacing: 0.015em;
+}
+
+html[data-style="kuma"] .style-group-title {
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  border-bottom-color: var(--line);
+}
+
+html[data-style="kuma"] .style-auto-toggle {
+  border-radius: 8px;
+  border-color: var(--line-strong);
+  background: var(--bg-subtle);
+}
+
+html[data-style="kuma"] .style-card {
+  border-radius: 8px;
+  border-color: var(--line);
+  background: var(--bg-subtle);
+}
+
+html[data-style="kuma"] .style-card:hover {
+  border-color: var(--accent-ring);
+  background: var(--bg-elevated);
+}
+
+html[data-style="kuma"] .style-card.is-active {
+  border-color: var(--accent);
+  background: var(--bg-elevated);
+  box-shadow: 0 0 0 1px var(--accent), var(--shadow-card);
+}
+
+html[data-style="kuma"] .style-card-check {
+  background: var(--accent-moss);
+  color: #FBF8F2;
+}
+
+html[data-style="kuma"][data-theme="dark"] .style-card-check {
+  background: #CFA276;
+  color: #171512;
+}
+
+html[data-style="kuma"] .style-theme-pill {
+  border-radius: 5px;
+}
+
+html[data-style="kuma"] .style-toast {
+  border-radius: 8px;
+  border-color: var(--line-strong);
+  background: var(--bg-elevated);
+  color: var(--ink);
+}
+
+/* Primary Buttons & FAB */
+html[data-style="kuma"] .empty-state {
+  border-radius: 10px;
+}
+
+html[data-style="kuma"] .pill-btn,
+html[data-style="kuma"] .fab-return {
+  border-radius: 8px;
+  background: var(--accent);
+  color: #FBF8F2;
+}
+
+html[data-style="kuma"][data-theme="dark"] .pill-btn,
+html[data-style="kuma"][data-theme="dark"] .fab-return {
+  background: #CFA276;
+  color: #171512;
+}
+
+html[data-style="kuma"] .site-footer {
+  border-top-color: var(--line);
+}
+
+/* Mobile 390px responsiveness — preserve 40x40 hit targets & zero overflow */
+@media (max-width: 720px) {
+  html[data-style="kuma"] .overview-card {
+    padding: 18px 18px 16px;
+    border-radius: 9px;
+  }
+
+  html[data-style="kuma"] .deep-article {
+    padding: 20px 18px 18px;
+    border-radius: 9px;
+  }
+
+  html[data-style="kuma"] .action-card {
+    padding: 20px 18px;
+    border-radius: 9px;
+  }
+
+  html[data-style="kuma"] .filter-pill {
+    height: 40px;
+    min-height: 40px;
+    padding: 0 12px;
+  }
+
+  html[data-style="kuma"] .style-gallery {
+    border-radius: 14px 14px 0 0;
+  }
+}

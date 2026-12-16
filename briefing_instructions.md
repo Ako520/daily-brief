@@ -2,10 +2,10 @@
 
 每次生成每日简报时，严格按以下步骤执行：
 
-1. **阅读偏好**：先读取 `/Users/ako520/Documents/coding/daily-brief/profile.md`，确保选题、视角、忌口、双层结构完全贴合用户最新偏好。
+1. **阅读偏好**：先读取 `profile.md`，确保选题、视角、忌口、双层结构完全贴合用户最新偏好。
 2. **采集最新素材**：运行：
    ```bash
-   python3 /Users/ako520/Documents/coding/daily-brief/fetch.py
+   python3 ./fetch.py
    ```
    然后读取脚本生成的当日候选池文件 `data/candidates_YYYY-MM-DD.md`（若需进一步确认重点条目细节与口碑，可用 `search_web` 针对性核实 2–4 条最值得深挖的内容）。
 3. **严格筛选（宁缺毋滥）**：
@@ -24,14 +24,14 @@
      - 每条包含：`* **到底怎么样（核心细节）**`、`* **潜在玩法 & 能解决什么问题**`、`* **务实看法 & 避坑点**`、`* **直达链接**`（用标准 Markdown `[文本](https://...)`）。
    - 结尾：`## 三、今日最建议优先试试的 2 件事`（有序列表）与底部斜体采集统计。
 5. **归档、去重与编译网页**：
-   - 将完整简报写入 `/Users/ako520/Documents/coding/daily-brief/briefs/YYYY-MM-DD.md`。
+   - 将完整简报写入 `briefs/YYYY-MM-DD.md`。
    - 记录去重链接：
      ```bash
-     python3 /Users/ako520/Documents/coding/daily-brief/fetch.py --mark-from-brief /Users/ako520/Documents/coding/daily-brief/briefs/YYYY-MM-DD.md
+     python3 ./fetch.py --mark-from-brief briefs/YYYY-MM-DD.md
      ```
    - 编译更新静态网页数据：
      ```bash
-     python3 /Users/ako520/Documents/coding/daily-brief/build_site.py
+     python3 ./build_site.py
      ```
    - 若仓库已配置远端 `origin` 且用户已授权自动发布，可执行 `git add briefs/ docs/data/ state/seen.json && git commit -m "brief: YYYY-MM-DD" && git push` 触发 GitHub Pages 自动更新。
 6. **对话展示**：

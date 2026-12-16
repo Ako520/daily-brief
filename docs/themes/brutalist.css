@@ -1,0 +1,1211 @@
+/* ==========================================================================
+   Theme: Neo-Brutalism (brutalist)
+   Light — Gumroad / Pop Neo-Brutalist (#FFFDF2 + 2px #141414 + Hard Shadows)
+   Dark  — Dark Acid Neo-Brutalist (#141418 + 2px #F4F0E6 + Acid Yellow #FACC15)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   LIGHT MODE: Gumroad / Pop Neo-Brutalist
+   -------------------------------------------------------------------------- */
+html[data-style="brutalist"] {
+  --bg: #FFFDF2;
+  --bg-elevated: #FFFFFF;
+  --bg-muted: #F3ECD8;
+  --bg-subtle: #FFF7D1;
+  --ink: #141414;
+  --ink-2: #2B2B2B;
+  --ink-3: #525252;
+  --line: #141414;
+  --line-strong: #141414;
+
+  /* High-contrast accent for text/focus/progress on light backgrounds */
+  --accent: #C81E45;
+  --accent-soft: rgba(200, 30, 69, 0.12);
+  --accent-ring: #141414;
+
+  /* Neo-Brutalist structural tokens */
+  --brut-border: #141414;
+  --brut-shadow: #141414;
+  --pop-yellow: #FFE135;
+  --pop-coral: #FF6B6B;
+  --pop-mint: #4ADE80;
+  --pop-sky: #60A5FA;
+
+  --shadow-card: 4px 4px 0 #141414;
+  --shadow-card-hover: 6px 6px 0 #141414;
+  --shadow-float: 4px 4px 0 #141414;
+
+  /* Pop high-contrast badges (always paired with #141414 ink) */
+  --badge-hot-bg: #FF6B6B;
+  --badge-hot-fg: #141414;
+  --badge-try-bg: #4ADE80;
+  --badge-try-fg: #141414;
+  --badge-trend-bg: #FFE135;
+  --badge-trend-fg: #141414;
+  --badge-warn-bg: #FDBA74;
+  --badge-warn-fg: #141414;
+  --badge-fun-bg: #60A5FA;
+  --badge-fun-fg: #141414;
+
+  --play-bg: #DCFCE7;
+  --play-bar: #15803D;
+  --caveat-bg: #FFE4E6;
+  --caveat-bar: #BE123C;
+
+  --font-serif: "Plus Jakarta Sans", "Noto Sans SC", "PingFang SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans SC", "PingFang SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Hide paper grain for crisp flat pop surfaces */
+html[data-style="brutalist"] .paper-grain {
+  opacity: 0;
+}
+
+html[data-style="brutalist"] .reading-progress {
+  height: 4px;
+  background: linear-gradient(90deg, #FFE135 0%, #FF6B6B 52%, #60A5FA 100%);
+}
+
+/* Topbar — Solid Pop Header */
+html[data-style="brutalist"] .topbar {
+  background: var(--bg);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom: 2px solid var(--brut-border);
+}
+
+html[data-style="brutalist"] .brand-mark {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--pop-yellow);
+  border: 2px solid var(--brut-border);
+  transform: none;
+  box-shadow: 2px 2px 0 var(--brut-shadow);
+}
+
+html[data-style="brutalist"] .brand-name {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+html[data-style="brutalist"] .brand-sub {
+  font-weight: 600;
+  color: var(--ink-2);
+  border-left: 2px solid var(--brut-border);
+}
+
+html[data-style="brutalist"] .search-input {
+  border-radius: 8px;
+  border: 2px solid var(--brut-border);
+  background: var(--bg-elevated);
+  box-shadow: 3px 3px 0 var(--brut-shadow);
+  font-weight: 500;
+  transition: transform 0.14s var(--ease-out), box-shadow 0.14s var(--ease-out), background-color 0.14s var(--ease-out);
+}
+
+html[data-style="brutalist"] .search-input:focus {
+  border-color: var(--brut-border);
+  background: var(--bg-subtle);
+  box-shadow: 4px 4px 0 var(--brut-shadow);
+}
+
+html[data-style="brutalist"] .search-kbd {
+  border-radius: 5px;
+  border: 1.5px solid var(--brut-border);
+  background: var(--pop-yellow);
+  color: #141414;
+  font-weight: 700;
+}
+
+html[data-style="brutalist"] .icon-btn {
+  border-radius: 8px;
+  border: 2px solid var(--brut-border);
+  background: var(--bg-elevated);
+  color: var(--ink);
+  font-weight: 700;
+  box-shadow: 3px 3px 0 var(--brut-shadow);
+  transition: transform 0.14s var(--ease-out), box-shadow 0.14s var(--ease-out), background-color 0.16s var(--ease-out), color 0.16s var(--ease-out);
+}
+
+html[data-style="brutalist"] .icon-btn:hover {
+  background: var(--pop-yellow);
+  color: #141414;
+  border-color: var(--brut-border);
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--brut-shadow);
+}
+
+html[data-style="brutalist"] .icon-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--brut-shadow);
+}
+
+/* Masthead — Chunky Bold Pop Display */
+html[data-style="brutalist"] .masthead {
+  padding-bottom: 28px;
+  border-bottom: 3px solid var(--brut-border);
+  margin-bottom: 38px;
+}
+
+html[data-style="brutalist"] .masthead-meta {
+  gap: 8px 12px;
+  color: var(--ink-2);
+  font-weight: 600;
+}
+
+html[data-style="brutalist"] .meta-issue {
+  background: var(--pop-yellow);
+  color: #141414;
+  border: 2px solid var(--brut-border);
+  border-radius: 6px;
+  padding: 2px 9px;
+  box-shadow: 2px 2px 0 var(--brut-shadow);
+}
+
+html[data-style="brutalist"] .meta-sep {
+  opacity: 0.55;
+  font-weight: 700;
+}
+
+html[data-style="brutalist"] .masthead-title {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+html[data-style="brutalist"] .masthead-lead {
+  border-radius: 10px;
+  background: var(--bg-elevated);
+  border: 2px solid var(--brut-border);
+  border-left: 8px solid var(--pop-yellow);
+  box-shadow: 5px 5px 0 var(--brut-shadow);
+}
+
+html[data-style="brutalist"] .lead-label {
+  display: inline-block;
+  background: var(--pop-yellow);
+  color: #141414;
+  border: 1.5px solid var(--brut-border);
+  border-radius: 5px;
+  padding: 2px 8px;
+  margin-bottom: 10px;
+  letter-spacing: 0.06em;
+}
+
+html[data-style="brutalist"] .lead-text {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  line-height: 1.62;
+  color: var(--ink);
+}
+
+/* Section Headers — Sticker Number Blocks */
+html[data-style="brutalist"] .section-num {
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+  color: #141414;
+  background: var(--pop-yellow);
+  border: 2px solid var(--brut-border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  box-shadow: 3px 3px 0 var(--brut-shadow);
+  margin-top: 2px;
+}
+
+html[data-style="brutalist"] .section-num.small {
+  font-size: 16px;
+  padding: 7px 9px;
+  background: var(--pop-mint);
+}
+
+html[data-style="brutalist"] .section-heading,
+html[data-style="brutalist"] .action-heading,
+html[data-style="brutalist"] .drawer-title {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+html[data-style="brutalist"] .section-desc {
+  color: var(--ink-3);
+  font-weight: 500;
+}
+
+/* Filter Bar — Tactile Chunky Pills */
+html[data-style="brutalist"] .filter-bar {
+  gap: 10px;
+  padding: 4px 4px 10px;
+}
+
+html[data-style="brutalist"] .filter-pill {
+  min-height: 40px;
+  border-radius: 10px;
+  border: 2px solid var(--brut-border);
+  background: var(--bg-elevated);
+  color: var(--ink);
+  font-weight: 700;
+  box-shadow: 3px 3px 0 var(--brut-shadow);
+  transition: transform 0.14s var(--ease-out), box-shadow 0.14s var(--ease-out), background-color 0.14s var(--ease-out), color 0.14s var(--ease-out);
+}
+
+html[data-style="brutalist"] .filter-pill:hover {
+  background: var(--pop-sky);
+  color: #141414;
+  border-color: var(--brut-border);
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--brut-shadow);
+}
+
+html[data-style="brutalist"] .filter-pill:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--brut-shadow);
+}
+
+html[data-style="brutalist"] .filter-pill.is-active {
+  background: var(--pop-yellow);
+  color: #141414;
+  border-color: var(--brut-border);
+  box-shadow: 3px 3px 0 var(--brut-shadow);
+}
+
+html[data-style="brutalist"] .filter-count {
+  opacity: 0.9;
+  font-weight: 700;
+}
+
+/* Overview Cards — Signature Zero-Blur Offset Shadow & Lift/Press */
+html[data-style="brutalist"] .overview-grid {
+  gap: 20px;
+}
+
+html[data-style="brutalist"] .overview-card {
+  border-radius: 10px;
+  background: var(--bg-elevated);
+  border: 2px solid var(--brut-border);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.14s var(--ease-out), box-shadow 0.14s var(--ease-out), background-color 0.16s var(--ease-out);
+}
+
+html[data-style="brutalist"] .overview-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+html[data-style="brutalist"] .overview-card:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 var(--brut-shadow);
+}
+
+html[data-style="brutalist"] .overview-card:focus-visible {
+  outline: 3px solid var(--pop-coral);
+  outline-offset: 3px;
+}
+
+html[data-style="brutalist"] .card-num {
+  background: var(--pop-yellow);
+  color: #141414;
+  border: 1.5px solid var(--brut-border);
+  border-radius: 6px;
+  padding: 2px 7px;
+  font-weight: 700;
+}
+
+html[data-style="brutalist"] .cat-tag {
+  background: var(--bg-muted);
+  color: var(--ink);
+  border: 1.5px solid var(--brut-border);
+  border-radius: 6px;
+  font-weight: 700;
+}
+
+html[data-style="brutalist"] .rec-badge {
+  border: 1.5px solid var(--brut-border);
+  border-radius: 6px;
+  font-weight: 700;
+}
+
+/* Keep >= 40x40 hit area on star button */
+html[data-style="brutalist"] .star-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  border: 2px solid transparent;
+  color: var(--ink-2);
+  transition: transform 0.14s var(--ease-out), box-shadow 0.14s var(--ease-out), background-color 0.14s var(--ease-out), border-color 0.14s var(--ease-out), color 0.14s var(--ease-out);
+}
+
+html[data-style="brutalist"] .star-btn:hover {
+  background: var(--bg-subtle);
+  border-color: var(--brut-border);
+  color: var(--ink);
+  box-shadow: 2px 2px 0 var(--brut-shadow);
+}
+
+html[data-style="brutalist"] .star-btn:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--brut-shadow);
+}
+
+html[data-style="brutalist"] .star-btn.is-starred {
+  background: var(--pop-yellow);
+  color: #141414;
+  border-color: var(--brut-border);
+  box-shadow: 2px 2px 0 var(--brut-shadow);
+}
+
+html[data-style="brutalist"] .card-title {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.32;
+}
+
+html[data-style="brutalist"] .row-k {
+  font-weight: 700;
+}
+
+html[data-style="brutalist"] .card-take {
+  border-radius: 8px;
+  background: var(--bg-subtle);
+  border: 2px solid var(--brut-border);
+}
+
+html[data-style="brutalist"] .card-take-k {
+  color: var(--accent);
+  font-weight: 800;
+}
+
+html[data-style="brutalist"] .card-foot {
+  border-top: 2px solid var(--brut-border);
+  color: var(--ink-2);
+  font-weight: 600;
+}
+
+html[data-style="brutalist"] .card-jump {
+  color: var(--ink);
+  font-weight: 800;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+/* Bonus Banner & Divider */
+html[data-style="brutalist"] .bonus-banner {
+  border-radius: 10px;
+  background: #EFF6FF;
+  border: 2px solid var(--brut-border);
+  box-shadow: var(--shadow-card);
+}
+
+html[data-style="brutalist"] .bonus-tag {
+  border-radius: 6px;
+  background: var(--pop-sky);
+  color: #141414;
+  border: 1.5px solid var(--brut-border);
+  font-weight: 700;
+}
+
+html[data-style="brutalist"] .bonus-text {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+html[data-style="brutalist"] .editorial-rule::before,
+html[data-style="brutalist"] .editorial-rule::after {
+  height: 2px;
+  background: var(--brut-border);
+}
+
+html[data-style="brutalist"] .rule-ornament {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 14px;
+  color: #141414;
+  background: var(--pop-yellow);
+  border: 2px solid var(--brut-border);
+  border-radius: 6px;
+  padding: 2px 9px;
+  opacity: 1;
+  box-shadow: 2px 2px 0 var(--brut-shadow);
+}
+
+/* Deep Dive Articles */
+html[data-style="brutalist"] .deep-article {
+  border-radius: 10px;
+  background: var(--bg-elevated);
+  border: 2px solid var(--brut-border);
+  box-shadow: var(--shadow-card);
+  transition: box-shadow 0.2s var(--ease-out);
+}
+
+html[data-style="brutalist"] .deep-article.is-highlighted {
+  box-shadow: 0 0 0 3px var(--pop-yellow), 6px 6px 0 var(--brut-shadow);
+}
+
+html[data-style="brutalist"] .deep-head {
+  border-bottom: 2px solid var(--brut-border);
+}
+
+html[data-style="brutalist"] .deep-index {
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-size: 14px;
+  font-weight: 700;
+  color: #141414;
+  background: var(--pop-yellow);
+  border: 1.5px solid var(--brut-border);
+  border-radius: 6px;
+  padding: 2px 8px;
+}
+
+html[data-style="brutalist"] .deep-title {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+html[data-style="brutalist"] .deep-block {
+  border-radius: 8px;
+}
+
+html[data-style="brutalist"] .deep-block.kind-play {
+  background: var(--play-bg);
+  border: 2px solid var(--brut-border);
+  border-left: 6px solid var(--brut-border);
+  border-radius: 8px;
+  box-shadow: 3px 3px 0 var(--brut-shadow);
+}
+
+html[data-style="brutalist"] .deep-block.kind-caveat {
+  background: var(--caveat-bg);
+  border: 2px solid var(--brut-border);
+  border-left: 6px solid var(--pop-coral);
+  border-radius: 8px;
+  box-shadow: 3px 3px 0 var(--brut-shadow);
+}
+
+html[data-style="brutalist"] .deep-block-label {
+  font-weight: 800;
+}
+
+html[data-style="brutalist"] .deep-block.kind-play .deep-block-label {
+  color: #14532D;
+}
+
+html[data-style="brutalist"] .deep-block.kind-caveat .deep-block-label {
+  color: #9F1239;
+}
+
+html[data-style="brutalist"] code {
+  border-radius: 5px;
+  background: var(--bg-subtle);
+  color: var(--ink);
+  border: 1.5px solid var(--brut-border);
+  font-weight: 600;
+}
+
+html[data-style="brutalist"] .deep-links {
+  border-top: 2px solid var(--brut-border);
+}
+
+html[data-style="brutalist"] .ext-link {
+  min-height: 40px;
+  border-radius: 8px;
+  border: 2px solid var(--brut-border);
+  background: var(--bg-elevated);
+  color: var(--ink);
+  font-weight: 700;
+  box-shadow: 3px 3px 0 var(--brut-shadow);
+  transition: transform 0.14s var(--ease-out), box-shadow 0.14s var(--ease-out), background-color 0.14s var(--ease-out), color 0.14s var(--ease-out);
+}
+
+html[data-style="brutalist"] .ext-link:hover {
+  background: var(--pop-mint);
+  color: #141414;
+  border-color: var(--brut-border);
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--brut-shadow);
+}
+
+html[data-style="brutalist"] .ext-link:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--brut-shadow);
+}
+
+/* Sticky TOC */
+html[data-style="brutalist"] .toc-card {
+  border-radius: 10px;
+  background: var(--bg-elevated);
+  border: 2px solid var(--brut-border);
+  box-shadow: var(--shadow-card);
+}
+
+html[data-style="brutalist"] .toc-head {
+  border-bottom: 2px solid var(--brut-border);
+}
+
+html[data-style="brutalist"] .toc-label {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+html[data-style="brutalist"] .toc-top-link {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+html[data-style="brutalist"] .toc-link {
+  border-radius: 7px;
+  border: 1.5px solid transparent;
+  font-weight: 600;
+  transition: background-color 0.14s var(--ease-out), color 0.14s var(--ease-out), border-color 0.14s var(--ease-out);
+}
+
+html[data-style="brutalist"] .toc-link:hover {
+  background: var(--bg-subtle);
+  border-color: var(--brut-border);
+}
+
+html[data-style="brutalist"] .toc-link.is-active {
+  background: var(--pop-yellow);
+  color: #141414;
+  border-color: var(--brut-border);
+  font-weight: 700;
+}
+
+/* Action Checklist */
+html[data-style="brutalist"] .action-card {
+  border-radius: 10px;
+  background: var(--bg-elevated);
+  border: 2px solid var(--brut-border);
+  box-shadow: 5px 5px 0 var(--brut-shadow);
+}
+
+html[data-style="brutalist"] .action-item {
+  border-radius: 8px;
+  background: var(--bg-subtle);
+  border: 2px solid var(--brut-border);
+  transition: transform 0.14s var(--ease-out), box-shadow 0.14s var(--ease-out), background-color 0.14s var(--ease-out), opacity 0.18s var(--ease-out);
+}
+
+html[data-style="brutalist"] .action-item:hover {
+  background: var(--pop-yellow);
+  box-shadow: 3px 3px 0 var(--brut-shadow);
+  transform: translate(-1px, -1px);
+}
+
+html[data-style="brutalist"] .action-item input[type="checkbox"] {
+  accent-color: #141414;
+}
+
+/* Archive Drawer */
+html[data-style="brutalist"] .archive-drawer {
+  border-left: 3px solid var(--brut-border);
+  box-shadow: -6px 0 0 var(--brut-shadow);
+}
+
+html[data-style="brutalist"] .drawer-head {
+  border-bottom: 2px solid var(--brut-border);
+}
+
+html[data-style="brutalist"] .archive-item {
+  border-radius: 8px;
+  border: 2px solid var(--brut-border);
+  background: var(--bg-elevated);
+  box-shadow: 3px 3px 0 var(--brut-shadow);
+  transition: transform 0.14s var(--ease-out), box-shadow 0.14s var(--ease-out), background-color 0.14s var(--ease-out);
+}
+
+html[data-style="brutalist"] .archive-item:hover {
+  background: var(--bg-subtle);
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--brut-shadow);
+}
+
+html[data-style="brutalist"] .archive-item:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--brut-shadow);
+}
+
+html[data-style="brutalist"] .archive-item.is-current {
+  background: var(--pop-yellow);
+  color: #141414;
+}
+
+html[data-style="brutalist"] .archive-item.is-current .archive-item-top,
+html[data-style="brutalist"] .archive-item.is-current .archive-item-lead {
+  color: #141414;
+}
+
+/* Empty State, Buttons, Footer & FAB */
+html[data-style="brutalist"] .empty-state {
+  border-radius: 10px;
+  border: 2px solid var(--brut-border);
+  box-shadow: var(--shadow-card);
+}
+
+html[data-style="brutalist"] .pill-btn {
+  border-radius: 8px;
+  border: 2px solid var(--brut-border);
+  background: var(--pop-yellow);
+  color: #141414;
+  font-weight: 800;
+  box-shadow: 3px 3px 0 var(--brut-shadow);
+  transition: transform 0.14s var(--ease-out), box-shadow 0.14s var(--ease-out);
+}
+
+html[data-style="brutalist"] .pill-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--brut-shadow);
+}
+
+html[data-style="brutalist"] .pill-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--brut-shadow);
+}
+
+html[data-style="brutalist"] .site-footer {
+  border-top: 2px solid var(--brut-border);
+  color: var(--ink-2);
+}
+
+html[data-style="brutalist"] .fab-return {
+  border-radius: 10px;
+  border: 2px solid var(--brut-border);
+  background: var(--pop-yellow);
+  color: #141414;
+  font-weight: 800;
+  box-shadow: var(--shadow-float);
+  transition: opacity 0.2s var(--ease-out), transform 0.16s var(--ease-out), box-shadow 0.16s var(--ease-out);
+}
+
+html[data-style="brutalist"] .fab-return.is-visible:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--brut-shadow);
+}
+
+html[data-style="brutalist"] .fab-return.is-visible:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--brut-shadow);
+}
+
+/* Style Gallery & Toast — Pop Neo-Brutalist Chrome */
+html[data-style="brutalist"] .style-gallery {
+  border-radius: 12px;
+  border: 2px solid var(--brut-border);
+  box-shadow: 6px 6px 0 var(--brut-shadow);
+}
+
+html[data-style="brutalist"] .style-gallery-head {
+  border-bottom: 2px solid var(--brut-border);
+}
+
+html[data-style="brutalist"] .style-gallery-title {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+html[data-style="brutalist"] .style-auto-toggle {
+  border-radius: 8px;
+  border: 2px solid var(--brut-border);
+  background: var(--bg-elevated);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+html[data-style="brutalist"] .style-switch-track {
+  background: #D9D2C0;
+  border: 1.5px solid var(--brut-border);
+}
+
+html[data-style="brutalist"] .style-switch-thumb {
+  top: 1px;
+  left: 1px;
+  width: 15px;
+  height: 15px;
+  background: #141414;
+  box-shadow: none;
+}
+
+html[data-style="brutalist"] .style-auto-toggle input:checked + .style-switch-track {
+  background: var(--pop-mint);
+}
+
+html[data-style="brutalist"] .style-card {
+  border-radius: 10px;
+  border: 2px solid var(--brut-border);
+  background: var(--bg-elevated);
+  box-shadow: 2px 2px 0 var(--brut-shadow);
+}
+
+html[data-style="brutalist"] .style-card:hover {
+  background: var(--bg-subtle);
+  border-color: var(--brut-border);
+  box-shadow: 4px 4px 0 var(--brut-shadow);
+}
+
+html[data-style="brutalist"] .style-card.is-active {
+  background: var(--pop-yellow);
+  border-color: var(--brut-border);
+  box-shadow: 3px 3px 0 var(--brut-shadow);
+}
+
+html[data-style="brutalist"] .style-card.is-active .style-card-name,
+html[data-style="brutalist"] .style-card.is-active .style-card-tag,
+html[data-style="brutalist"] .style-card.is-active .style-card-desc {
+  color: #141414;
+}
+
+html[data-style="brutalist"] .style-theme-pill {
+  border-radius: 6px;
+  border: 1.5px solid var(--brut-border);
+  background: var(--bg-elevated);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+html[data-style="brutalist"] .style-gallery-foot {
+  border-top: 2px solid var(--brut-border);
+}
+
+html[data-style="brutalist"] .style-toast {
+  border-radius: 10px;
+  border: 2px solid var(--brut-border);
+  background: var(--pop-yellow);
+  color: #141414;
+  box-shadow: 4px 4px 0 var(--brut-shadow);
+  font-weight: 800;
+}
+
+/* --------------------------------------------------------------------------
+   DARK MODE: Dark Neo-Brutalist (#141418 + #F4F0E6 + Acid Yellow #FACC15)
+   -------------------------------------------------------------------------- */
+html[data-style="brutalist"][data-theme="dark"] {
+  --bg: #141418;
+  --bg-elevated: #1F1F26;
+  --bg-muted: #2B2B36;
+  --bg-subtle: #262632;
+  --ink: #F4F0E6;
+  --ink-2: #D4CFC4;
+  --ink-3: #A49F96;
+  --line: #F4F0E6;
+  --line-strong: #F4F0E6;
+  --accent: #FACC15;
+  --accent-soft: rgba(250, 204, 21, 0.16);
+  --accent-ring: rgba(250, 204, 21, 0.72);
+
+  --brut-border: #F4F0E6;
+  --brut-shadow: rgba(250, 204, 21, 0.85);
+  --pop-yellow: #FACC15;
+  --pop-coral: #FB7185;
+  --pop-mint: #4ADE80;
+  --pop-sky: #60A5FA;
+
+  --shadow-card: 3px 3px 0 rgba(250, 204, 21, 0.85);
+  --shadow-card-hover: 5px 5px 0 #FACC15;
+  --shadow-float: 4px 4px 0 #FACC15;
+
+  /* Vibrant dark-mode pop badges with crisp #141418 dark ink for high WCAG contrast */
+  --badge-hot-bg: #FB7185;
+  --badge-hot-fg: #141418;
+  --badge-try-bg: #4ADE80;
+  --badge-try-fg: #141418;
+  --badge-trend-bg: #FACC15;
+  --badge-trend-fg: #141418;
+  --badge-warn-bg: #FDBA74;
+  --badge-warn-fg: #141418;
+  --badge-fun-bg: #60A5FA;
+  --badge-fun-fg: #141418;
+
+  --play-bg: rgba(74, 222, 128, 0.11);
+  --play-bar: #4ADE80;
+  --caveat-bg: rgba(251, 113, 133, 0.12);
+  --caveat-bar: #FB7185;
+}
+
+html[data-style="brutalist"][data-theme="dark"] .reading-progress {
+  background: var(--accent);
+}
+
+html[data-style="brutalist"][data-theme="dark"] .brand-mark {
+  background: var(--accent);
+  border-color: var(--brut-border);
+  box-shadow: 2px 2px 0 var(--brut-border);
+}
+
+html[data-style="brutalist"][data-theme="dark"] .search-input {
+  background: var(--bg-elevated);
+  box-shadow: 2px 2px 0 var(--brut-shadow);
+}
+
+html[data-style="brutalist"][data-theme="dark"] .search-input:focus {
+  background: #272733;
+  box-shadow: 3px 3px 0 #FACC15;
+}
+
+html[data-style="brutalist"][data-theme="dark"] .search-kbd {
+  background: var(--accent);
+  color: #141418;
+  border-color: var(--brut-border);
+}
+
+html[data-style="brutalist"][data-theme="dark"] .icon-btn {
+  background: var(--bg-elevated);
+  color: var(--ink);
+  box-shadow: 2px 2px 0 var(--brut-shadow);
+}
+
+html[data-style="brutalist"][data-theme="dark"] .icon-btn:hover {
+  background: var(--accent);
+  color: #141418;
+  box-shadow: 4px 4px 0 var(--brut-border);
+}
+
+html[data-style="brutalist"][data-theme="dark"] .icon-btn:active {
+  box-shadow: 1px 1px 0 var(--brut-border);
+}
+
+html[data-style="brutalist"][data-theme="dark"] .meta-issue {
+  background: var(--accent);
+  color: #141418;
+  box-shadow: 2px 2px 0 var(--brut-border);
+}
+
+html[data-style="brutalist"][data-theme="dark"] .masthead-lead {
+  background: var(--bg-elevated);
+  border-left-color: var(--accent);
+  box-shadow: 4px 4px 0 var(--brut-shadow);
+}
+
+html[data-style="brutalist"][data-theme="dark"] .lead-label {
+  background: var(--accent);
+  color: #141418;
+}
+
+html[data-style="brutalist"][data-theme="dark"] .section-num {
+  background: var(--accent);
+  color: #141418;
+  box-shadow: 3px 3px 0 var(--brut-border);
+}
+
+html[data-style="brutalist"][data-theme="dark"] .section-num.small {
+  background: var(--pop-mint);
+  color: #141418;
+}
+
+html[data-style="brutalist"][data-theme="dark"] .filter-pill {
+  background: var(--bg-elevated);
+  color: var(--ink);
+  box-shadow: 2px 2px 0 var(--brut-shadow);
+}
+
+html[data-style="brutalist"][data-theme="dark"] .filter-pill:hover {
+  background: var(--pop-sky);
+  color: #141418;
+  box-shadow: 4px 4px 0 var(--brut-border);
+}
+
+html[data-style="brutalist"][data-theme="dark"] .filter-pill.is-active {
+  background: var(--accent);
+  color: #141418;
+  border-color: var(--brut-border);
+  box-shadow: 3px 3px 0 var(--brut-border);
+}
+
+html[data-style="brutalist"][data-theme="dark"] .overview-card:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 #FACC15;
+}
+
+html[data-style="brutalist"][data-theme="dark"] .card-num,
+html[data-style="brutalist"][data-theme="dark"] .deep-index,
+html[data-style="brutalist"][data-theme="dark"] .rule-ornament {
+  background: var(--accent);
+  color: #141418;
+}
+
+html[data-style="brutalist"][data-theme="dark"] .star-btn:hover {
+  background: var(--bg-muted);
+  color: var(--accent);
+}
+
+html[data-style="brutalist"][data-theme="dark"] .star-btn.is-starred {
+  background: var(--accent);
+  color: #141418;
+  box-shadow: 2px 2px 0 var(--brut-border);
+}
+
+html[data-style="brutalist"][data-theme="dark"] .card-take-k,
+html[data-style="brutalist"][data-theme="dark"] .card-jump {
+  color: var(--accent);
+}
+
+html[data-style="brutalist"][data-theme="dark"] .bonus-banner {
+  background: #1C2230;
+  border-color: var(--brut-border);
+  box-shadow: var(--shadow-card);
+}
+
+html[data-style="brutalist"][data-theme="dark"] .bonus-tag {
+  background: var(--pop-sky);
+  color: #141418;
+}
+
+html[data-style="brutalist"][data-theme="dark"] .deep-article.is-highlighted {
+  box-shadow: 0 0 0 3px var(--accent), 5px 5px 0 var(--brut-border);
+}
+
+html[data-style="brutalist"][data-theme="dark"] .deep-block.kind-play {
+  background: var(--play-bg);
+  border: 2px solid rgba(244, 240, 230, 0.55);
+  border-left: 6px solid var(--pop-mint);
+  box-shadow: 3px 3px 0 rgba(74, 222, 128, 0.55);
+}
+
+html[data-style="brutalist"][data-theme="dark"] .deep-block.kind-play .deep-block-label {
+  color: var(--pop-mint);
+}
+
+html[data-style="brutalist"][data-theme="dark"] .deep-block.kind-caveat {
+  background: var(--caveat-bg);
+  border: 2px solid rgba(244, 240, 230, 0.55);
+  border-left: 6px solid var(--pop-coral);
+  box-shadow: 3px 3px 0 rgba(251, 113, 133, 0.55);
+}
+
+html[data-style="brutalist"][data-theme="dark"] .deep-block.kind-caveat .deep-block-label {
+  color: var(--pop-coral);
+}
+
+html[data-style="brutalist"][data-theme="dark"] code {
+  background: #2B2B36;
+  color: var(--accent);
+  border-color: rgba(244, 240, 230, 0.45);
+}
+
+html[data-style="brutalist"][data-theme="dark"] .ext-link {
+  background: var(--bg-muted);
+  color: var(--ink);
+  box-shadow: 2px 2px 0 var(--brut-shadow);
+}
+
+html[data-style="brutalist"][data-theme="dark"] .ext-link:hover {
+  background: var(--pop-mint);
+  color: #141418;
+  box-shadow: 4px 4px 0 var(--brut-border);
+}
+
+html[data-style="brutalist"][data-theme="dark"] .toc-link:hover {
+  background: var(--bg-muted);
+  color: var(--ink);
+}
+
+html[data-style="brutalist"][data-theme="dark"] .toc-link.is-active {
+  background: var(--accent);
+  color: #141418;
+}
+
+html[data-style="brutalist"][data-theme="dark"] .action-card {
+  box-shadow: 4px 4px 0 var(--brut-shadow);
+}
+
+html[data-style="brutalist"][data-theme="dark"] .action-item {
+  background: var(--bg-subtle);
+}
+
+html[data-style="brutalist"][data-theme="dark"] .action-item:hover {
+  background: #2E2E3B;
+  box-shadow: 3px 3px 0 var(--brut-shadow);
+}
+
+html[data-style="brutalist"][data-theme="dark"] .action-item input[type="checkbox"] {
+  accent-color: var(--accent);
+}
+
+html[data-style="brutalist"][data-theme="dark"] .archive-drawer {
+  box-shadow: -5px 0 0 var(--brut-shadow);
+}
+
+html[data-style="brutalist"][data-theme="dark"] .archive-item {
+  box-shadow: 2px 2px 0 var(--brut-shadow);
+}
+
+html[data-style="brutalist"][data-theme="dark"] .archive-item:hover {
+  background: var(--bg-muted);
+  box-shadow: 3px 3px 0 #FACC15;
+}
+
+html[data-style="brutalist"][data-theme="dark"] .archive-item.is-current {
+  background: var(--accent);
+  color: #141418;
+}
+
+html[data-style="brutalist"][data-theme="dark"] .archive-item.is-current .archive-item-top,
+html[data-style="brutalist"][data-theme="dark"] .archive-item.is-current .archive-item-lead {
+  color: #141418;
+}
+
+html[data-style="brutalist"][data-theme="dark"] .pill-btn,
+html[data-style="brutalist"][data-theme="dark"] .fab-return {
+  background: var(--accent);
+  color: #141418;
+  border-color: var(--brut-border);
+  box-shadow: 3px 3px 0 var(--brut-border);
+}
+
+html[data-style="brutalist"][data-theme="dark"] .fab-return.is-visible:hover {
+  box-shadow: 5px 5px 0 var(--brut-border);
+}
+
+/* Style Gallery & Toast — Dark Neo-Brutalist Chrome */
+html[data-style="brutalist"][data-theme="dark"] .style-gallery {
+  box-shadow: 5px 5px 0 var(--brut-shadow);
+}
+
+html[data-style="brutalist"][data-theme="dark"] .style-switch-track {
+  background: #3A3A48;
+  border-color: var(--brut-border);
+}
+
+html[data-style="brutalist"][data-theme="dark"] .style-switch-thumb {
+  background: #F4F0E6;
+}
+
+html[data-style="brutalist"][data-theme="dark"] .style-auto-toggle input:checked + .style-switch-track {
+  background: var(--accent);
+}
+
+html[data-style="brutalist"][data-theme="dark"] .style-auto-toggle input:checked + .style-switch-track .style-switch-thumb {
+  background: #141418;
+}
+
+html[data-style="brutalist"][data-theme="dark"] .style-card {
+  background: var(--bg-subtle);
+  box-shadow: 2px 2px 0 var(--brut-shadow);
+}
+
+html[data-style="brutalist"][data-theme="dark"] .style-card:hover {
+  background: var(--bg-muted);
+  box-shadow: 3px 3px 0 #FACC15;
+}
+
+html[data-style="brutalist"][data-theme="dark"] .style-card.is-active {
+  background: var(--accent);
+  border-color: var(--brut-border);
+  box-shadow: 3px 3px 0 var(--brut-border);
+}
+
+html[data-style="brutalist"][data-theme="dark"] .style-card.is-active .style-card-name,
+html[data-style="brutalist"][data-theme="dark"] .style-card.is-active .style-card-tag,
+html[data-style="brutalist"][data-theme="dark"] .style-card.is-active .style-card-desc {
+  color: #141418;
+}
+
+html[data-style="brutalist"][data-theme="dark"] .style-card.is-active .style-card-check {
+  background: #141418;
+  color: var(--accent);
+}
+
+html[data-style="brutalist"][data-theme="dark"] .style-theme-pill {
+  background: var(--bg-elevated);
+  color: var(--ink);
+}
+
+html[data-style="brutalist"][data-theme="dark"] .style-card.is-active .style-theme-pill {
+  background: #141418;
+  color: #F4F0E6;
+  border-color: #141418;
+}
+
+html[data-style="brutalist"][data-theme="dark"] .style-toast {
+  background: var(--accent);
+  color: #141418;
+  border-color: var(--brut-border);
+  box-shadow: 4px 4px 0 var(--brut-border);
+}
+
+/* --------------------------------------------------------------------------
+   MOBILE SAFETY (<= 720px / 390px): Zero Horizontal Overflow + 40x40 Targets
+   -------------------------------------------------------------------------- */
+@media (max-width: 720px) {
+  html[data-style="brutalist"] .style-gallery {
+    border-radius: 14px 14px 0 0;
+    border-left: none;
+    border-right: none;
+    border-bottom: none;
+    box-shadow: 0 -4px 0 var(--brut-shadow);
+  }
+
+  html[data-style="brutalist"] body {
+    overflow-x: clip;
+  }
+
+  html[data-style="brutalist"] .brand-mark {
+    width: 10px;
+    height: 10px;
+    box-shadow: 1.5px 1.5px 0 var(--brut-shadow);
+  }
+
+  html[data-style="brutalist"] .brand-name {
+    letter-spacing: -0.01em;
+  }
+
+  html[data-style="brutalist"] .search-input,
+  html[data-style="brutalist"] .icon-btn {
+    box-shadow: 2px 2px 0 var(--brut-shadow);
+  }
+
+  html[data-style="brutalist"] .icon-btn:hover {
+    transform: none;
+    box-shadow: 2px 2px 0 var(--brut-shadow);
+  }
+
+  html[data-style="brutalist"] .filter-bar {
+    gap: 8px;
+    padding: 4px 4px 8px;
+  }
+
+  html[data-style="brutalist"] .filter-pill {
+    min-height: 40px;
+    height: auto;
+    padding: 0 12px;
+    box-shadow: 2px 2px 0 var(--brut-shadow);
+  }
+
+  html[data-style="brutalist"] .masthead-lead,
+  html[data-style="brutalist"] .overview-card,
+  html[data-style="brutalist"] .deep-article,
+  html[data-style="brutalist"] .action-card,
+  html[data-style="brutalist"] .bonus-banner,
+  html[data-style="brutalist"] .empty-state {
+    border-radius: 10px;
+    box-shadow: 3px 3px 0 var(--brut-shadow);
+  }
+
+  html[data-style="brutalist"] .overview-card:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 var(--brut-shadow);
+  }
+
+  html[data-style="brutalist"] .overview-card:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--brut-shadow);
+  }
+
+  html[data-style="brutalist"] .deep-block.kind-play,
+  html[data-style="brutalist"] .deep-block.kind-caveat {
+    box-shadow: 2px 2px 0 var(--brut-shadow);
+  }
+
+  html[data-style="brutalist"] .ext-link {
+    box-shadow: 2px 2px 0 var(--brut-shadow);
+  }
+}

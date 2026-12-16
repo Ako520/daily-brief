@@ -1,0 +1,624 @@
+/* ==========================================================================
+   Theme: Binance Pro Terminal (binance)
+   Dark (Signature): #0B0E11 canvas, #181A20 cards, #1E2329 controls,
+          #F0B90B Binance Gold, #2B3139 crisp 1px terminal borders,
+          market green #0ECB81 & market red #F6465D, tabular mono data.
+   Light (Day Mode): #FAFAFA canvas, #FFFFFF cards, #EAECEF borders,
+          readable deep gold text accents + #F0B90B solid gold pills
+          with #181A20 dark ink for WCAG AAA button contrast.
+   ========================================================================== */
+
+html[data-style="binance"] {
+  --bn-gold: #F0B90B;
+  --bn-gold-bright: #FCD535;
+  --bn-gold-border: #C99400;
+  --bn-gold-ink: #181A20;
+
+  /* Light Day Mode tokens (WCAG AA+ verified) */
+  --bg: #FAFAFA;
+  --bg-elevated: #FFFFFF;
+  --bg-muted: #F5F5F5;
+  --bg-subtle: #F8F9FA;
+  --ink: #1E2329;
+  --ink-2: #474D57;
+  --ink-3: #5E6673;
+  --line: #EAECEF;
+  --line-strong: #D8DCE1;
+
+  /* Deep gold for small text readability on light surfaces (5.2:1 on #FFF) */
+  --accent: #8F6500;
+  --accent-soft: rgba(240, 185, 11, 0.14);
+  --accent-ring: rgba(201, 148, 0, 0.42);
+
+  /* Crisp 1px terminal grid borders instead of soft editorial drop shadows */
+  --shadow-card: 0 0 0 1px #EAECEF;
+  --shadow-card-hover: 0 0 0 1px #C99400,
+    0 8px 22px -10px rgba(30, 35, 41, 0.12);
+  --shadow-float: 0 10px 28px -6px rgba(30, 35, 41, 0.18),
+    0 0 0 1px #EAECEF;
+
+  /* Market-coded semantic badges (Day Mode AA+) */
+  --badge-hot-bg: #FDECEE;
+  --badge-hot-fg: #B8233C;
+  --badge-try-bg: #E6F9F1;
+  --badge-try-fg: #027349;
+  --badge-trend-bg: #FEF6D8;
+  --badge-trend-fg: #855D00;
+  --badge-warn-bg: #FDECEE;
+  --badge-warn-fg: #B8233C;
+  --badge-fun-bg: #EFF1F4;
+  --badge-fun-fg: #474D57;
+
+  /* Play (market green) & Caveat (market red) */
+  --play-bg: rgba(14, 203, 129, 0.08);
+  --play-bar: #027349;
+  --play-accent: #0ECB81;
+  --caveat-bg: rgba(246, 70, 93, 0.08);
+  --caveat-bar: #B8233C;
+  --caveat-accent: #F6465D;
+
+  /* High-density geometric sans + tabular mono */
+  --font-serif: "Plus Jakarta Sans", "Noto Sans SC", "PingFang SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans SC", "PingFang SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+}
+
+html[data-style="binance"][data-theme="dark"] {
+  --bg: #0B0E11;
+  --bg-elevated: #181A20;
+  --bg-muted: #1E2329;
+  --bg-subtle: #1E2329;
+  --ink: #EAECEF;
+  --ink-2: #B7BDC6;
+  --ink-3: #848E9C;
+  --line: #2B3139;
+  --line-strong: #363C46;
+
+  /* Unmistakable Binance Gold on deep terminal dark (10.1:1 on #181A20) */
+  --accent: #F0B90B;
+  --accent-soft: rgba(240, 185, 11, 0.13);
+  --accent-ring: rgba(240, 185, 11, 0.44);
+
+  --shadow-card: 0 0 0 1px #2B3139;
+  --shadow-card-hover: 0 0 0 1px #F0B90B,
+    0 12px 28px -10px rgba(0, 0, 0, 0.72);
+  --shadow-float: 0 10px 30px rgba(0, 0, 0, 0.74),
+    0 0 0 1px #363C46;
+
+  /* Market-coded terminal badges (Dark Mode AA+) */
+  --badge-hot-bg: rgba(246, 70, 93, 0.16);
+  --badge-hot-fg: #FF6B7E;
+  --badge-try-bg: rgba(14, 203, 129, 0.15);
+  --badge-try-fg: #0ECB81;
+  --badge-trend-bg: rgba(240, 185, 11, 0.15);
+  --badge-trend-fg: #FCD535;
+  --badge-warn-bg: rgba(246, 70, 93, 0.16);
+  --badge-warn-fg: #FF7B8C;
+  --badge-fun-bg: rgba(132, 142, 156, 0.18);
+  --badge-fun-fg: #CFD5DE;
+
+  --play-bg: rgba(14, 203, 129, 0.085);
+  --play-bar: #0ECB81;
+  --play-accent: #0ECB81;
+  --caveat-bg: rgba(246, 70, 93, 0.095);
+  --caveat-bar: #FF6B7E;
+  --caveat-accent: #F6465D;
+}
+
+/* Hide paper grain for crisp terminal canvas */
+html[data-style="binance"] .paper-grain,
+html[data-style="binance"][data-theme="dark"] .paper-grain {
+  opacity: 0;
+}
+
+/* Selection */
+html[data-style="binance"] ::selection {
+  background: rgba(240, 185, 11, 0.34);
+  color: #181A20;
+}
+
+html[data-style="binance"][data-theme="dark"] ::selection {
+  background: rgba(240, 185, 11, 0.32);
+  color: #FFFFFF;
+}
+
+/* Reading Progress: Signature Binance Gold bar */
+html[data-style="binance"] .reading-progress {
+  height: 3px;
+  background: linear-gradient(90deg, #F0B90B 0%, #FCD535 100%);
+}
+
+/* Pro Terminal Topbar */
+html[data-style="binance"] .topbar {
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+
+html[data-style="binance"][data-theme="dark"] .topbar {
+  background: rgba(24, 26, 32, 0.96);
+  border-bottom: 1px solid #2B3139;
+}
+
+/* Iconic Binance Gold Diamond Brand Mark */
+html[data-style="binance"] .brand-mark {
+  width: 11px;
+  height: 11px;
+  border-radius: 2px;
+  transform: rotate(45deg);
+  background: var(--bn-gold);
+  box-shadow: 0 0 0 2px rgba(240, 185, 11, 0.22);
+}
+
+html[data-style="binance"] .brand-name {
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+html[data-style="binance"] .brand-sub {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.02em;
+}
+
+/* Crisp 6px Terminal Controls */
+html[data-style="binance"] .search-input {
+  border-radius: 6px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-muted);
+  font-size: 13px;
+  transition: border-color 0.16s var(--ease-out),
+    box-shadow 0.16s var(--ease-out),
+    background-color 0.16s var(--ease-out);
+}
+
+html[data-style="binance"] .search-input:hover {
+  border-color: var(--bn-gold-border);
+}
+
+html[data-style="binance"] .search-input:focus {
+  background: var(--bg-elevated);
+  border-color: var(--bn-gold);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+html[data-style="binance"] .search-kbd {
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  background: var(--bg-elevated);
+}
+
+html[data-style="binance"] .icon-btn {
+  border-radius: 6px;
+  border-color: var(--line-strong);
+  background: var(--bg-muted);
+}
+
+html[data-style="binance"] .icon-btn:hover {
+  border-color: var(--bn-gold);
+  color: var(--ink);
+  background: var(--bg-elevated);
+}
+
+/* Masthead: crisp terminal header */
+html[data-style="binance"] .masthead {
+  padding-bottom: 26px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 34px;
+}
+
+html[data-style="binance"] .masthead-meta {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}
+
+html[data-style="binance"] .meta-issue {
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--accent-ring);
+}
+
+html[data-style="binance"] .masthead-title {
+  font-weight: 700;
+  letter-spacing: -0.022em;
+  line-height: 1.22;
+  margin-bottom: 20px;
+}
+
+html[data-style="binance"] .masthead-lead {
+  padding: 16px 20px;
+  border-radius: 8px;
+  border-left: 3px solid var(--bn-gold);
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-card);
+}
+
+html[data-style="binance"] .lead-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+html[data-style="binance"] .lead-text {
+  font-weight: 500;
+  line-height: 1.62;
+}
+
+/* Section Headers: Monospace gold badge numbers */
+html[data-style="binance"] .section-title-group {
+  align-items: center;
+  gap: 14px;
+}
+
+html[data-style="binance"] .section-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 40px;
+  padding: 0 10px;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-ring);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+  font-size: 16px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+html[data-style="binance"] .section-num.small {
+  min-width: 38px;
+  height: 36px;
+  font-size: 14px;
+}
+
+html[data-style="binance"] .section-heading {
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+/* Filter Bar: Technical 6px Tabs + Solid Gold Active Pill */
+html[data-style="binance"] .filter-pill {
+  min-height: 40px;
+  border-radius: 6px;
+  border-color: var(--line-strong);
+  background: var(--bg-elevated);
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+html[data-style="binance"] .filter-pill:hover {
+  border-color: var(--bn-gold);
+  color: var(--ink);
+}
+
+html[data-style="binance"] .filter-pill.is-active {
+  background: var(--bn-gold);
+  color: var(--bn-gold-ink);
+  border-color: var(--bn-gold);
+  font-weight: 700;
+}
+
+html[data-style="binance"] .filter-pill.is-active .filter-count {
+  color: var(--bn-gold-ink);
+  opacity: 0.84;
+}
+
+/* Overview Cards: Tight 10px technical panel geometry */
+html[data-style="binance"] .overview-grid {
+  gap: 14px;
+}
+
+html[data-style="binance"] .overview-card {
+  padding: 18px 20px 16px;
+  border-radius: 10px;
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.18s var(--ease-out),
+    box-shadow 0.18s var(--ease-out);
+}
+
+html[data-style="binance"] .overview-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+html[data-style="binance"] .card-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+html[data-style="binance"] .cat-tag,
+html[data-style="binance"] .rec-badge {
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  padding: 2.5px 7px;
+  letter-spacing: 0.01em;
+}
+
+html[data-style="binance"] .cat-tag {
+  border: 1px solid var(--line);
+}
+
+html[data-style="binance"] .star-btn {
+  border-radius: 6px;
+}
+
+html[data-style="binance"] .star-btn.is-starred {
+  color: #C99400;
+}
+
+html[data-style="binance"][data-theme="dark"] .star-btn.is-starred {
+  color: #F0B90B;
+}
+
+html[data-style="binance"] .card-title {
+  font-weight: 700;
+  font-size: 17.5px;
+  letter-spacing: -0.012em;
+  line-height: 1.36;
+}
+
+html[data-style="binance"] .card-take {
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--bg-subtle);
+}
+
+html[data-style="binance"] .card-foot {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+}
+
+/* Bonus Banner */
+html[data-style="binance"] .bonus-banner {
+  border-radius: 8px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--bn-gold);
+}
+
+html[data-style="binance"] .bonus-tag {
+  border-radius: 4px;
+  background: var(--bn-gold);
+  color: var(--bn-gold-ink);
+  font-weight: 700;
+}
+
+/* Terminal Divider */
+html[data-style="binance"] .editorial-rule {
+  margin: 42px 0 36px;
+}
+
+html[data-style="binance"] .editorial-rule::before,
+html[data-style="binance"] .editorial-rule::after {
+  background: var(--line);
+}
+
+html[data-style="binance"] .rule-ornament {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--accent);
+  opacity: 0.85;
+}
+
+/* Deep Dive Articles: 10px Terminal Panels */
+html[data-style="binance"] .deep-stream {
+  gap: 20px;
+}
+
+html[data-style="binance"] .deep-article {
+  padding: 24px 26px 22px;
+  border-radius: 10px;
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-card);
+}
+
+html[data-style="binance"] .deep-article.is-highlighted {
+  box-shadow: 0 0 0 2px var(--bn-gold),
+    0 14px 36px -12px rgba(240, 185, 11, 0.30);
+}
+
+html[data-style="binance"] .deep-index {
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-ring);
+  color: var(--accent);
+}
+
+html[data-style="binance"] .deep-title {
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+html[data-style="binance"] .deep-block {
+  padding: 14px 16px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--bg-subtle);
+}
+
+html[data-style="binance"] .deep-block.kind-detail {
+  border: none;
+  background: transparent;
+  padding: 4px 2px;
+}
+
+html[data-style="binance"] .deep-block.kind-play {
+  border: 1px solid rgba(14, 203, 129, 0.24);
+  border-left: 3px solid var(--play-accent);
+  border-radius: 2px 6px 6px 2px;
+}
+
+html[data-style="binance"] .deep-block.kind-caveat {
+  border: 1px solid rgba(246, 70, 93, 0.26);
+  border-left: 3px solid var(--caveat-accent);
+  border-radius: 2px 6px 6px 2px;
+}
+
+html[data-style="binance"] code {
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+
+/* External Links: Crisp 6px Terminal Action Buttons */
+html[data-style="binance"] .ext-link {
+  border-radius: 6px;
+  border-color: var(--line-strong);
+  background: var(--bg-muted);
+  color: var(--ink);
+  font-size: 12.8px;
+  transition: transform 0.14s var(--ease-out),
+    border-color 0.16s var(--ease-out),
+    color 0.16s var(--ease-out),
+    background-color 0.16s var(--ease-out);
+}
+
+html[data-style="binance"] .ext-link:hover {
+  border-color: var(--bn-gold);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* Sticky TOC */
+html[data-style="binance"] .toc-card {
+  padding: 16px 14px;
+  border-radius: 8px;
+}
+
+html[data-style="binance"] .toc-link {
+  border-radius: 6px;
+}
+
+html[data-style="binance"] .toc-link.is-active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  box-shadow: inset 2px 0 0 var(--bn-gold);
+}
+
+/* Action Checklist */
+html[data-style="binance"] .action-card {
+  border-radius: 10px;
+  border-top: 3px solid var(--bn-gold);
+}
+
+html[data-style="binance"] .action-heading {
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+html[data-style="binance"] .action-item {
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--bg-subtle);
+}
+
+html[data-style="binance"] .action-item:hover {
+  border-color: var(--bn-gold-border);
+}
+
+html[data-style="binance"] .action-item input[type="checkbox"] {
+  accent-color: var(--bn-gold);
+}
+
+/* Archive Drawer */
+html[data-style="binance"] .archive-drawer {
+  border-left: 1px solid var(--line);
+}
+
+html[data-style="binance"] .drawer-title {
+  font-weight: 700;
+}
+
+html[data-style="binance"] .archive-item {
+  border-radius: 6px;
+}
+
+html[data-style="binance"] .archive-item:hover {
+  border-color: var(--bn-gold-border);
+}
+
+html[data-style="binance"] .archive-item.is-current {
+  border-color: var(--bn-gold);
+  background: var(--accent-soft);
+}
+
+/* Empty State, Solid Gold Primary CTA & FAB */
+html[data-style="binance"] .empty-state {
+  border-radius: 10px;
+}
+
+html[data-style="binance"] .pill-btn,
+html[data-style="binance"] .fab-return {
+  border-radius: 6px;
+  background: var(--bn-gold);
+  color: var(--bn-gold-ink);
+  font-weight: 700;
+}
+
+html[data-style="binance"] .pill-btn:hover,
+html[data-style="binance"] .fab-return:hover {
+  background: var(--bn-gold-bright);
+}
+
+html[data-style="binance"] .fab-return {
+  border-radius: 8px;
+}
+
+html[data-style="binance"] .site-footer {
+  border-top-color: var(--line);
+}
+
+/* Mobile 390px responsiveness */
+@media (max-width: 720px) {
+  html[data-style="binance"] .overview-grid {
+    gap: 12px;
+  }
+
+  html[data-style="binance"] .overview-card {
+    padding: 16px 16px 14px;
+    border-radius: 8px;
+  }
+
+  html[data-style="binance"] .deep-article {
+    padding: 18px 16px 16px;
+    border-radius: 8px;
+  }
+
+  html[data-style="binance"] .action-card {
+    padding: 18px 16px;
+    border-radius: 8px;
+  }
+
+  html[data-style="binance"] .filter-pill {
+    height: 40px;
+    min-height: 40px;
+    padding: 0 12px;
+  }
+}

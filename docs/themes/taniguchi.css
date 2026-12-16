@@ -1,0 +1,669 @@
+/* ==========================================================================
+   Theme: Wafu Modern & Museum Space — Yoshiro & Yoshio Taniguchi (taniguchi)
+   Inspired by The Okura Tokyo & Horyuji Treasures Gallery.
+   Light: Gallery limestone/shoji #F7F6F2 canvas, crisp #FFFFFF exhibition
+          cards with museum mat-board double hairlines, antique Okura bronze
+          #735329 & sumi ink #22211F, serene breathing typography.
+   Dark:  Evening museum vitrine #10100F stone-black canvas, matte #181816
+          exhibition plinths, champagne-bronze #CEA96F architectural rules.
+   ========================================================================== */
+
+html[data-style="taniguchi"] {
+  --bg: #F7F6F2;
+  --bg-elevated: #FFFFFF;
+  --bg-muted: #EFEDE6;
+  --bg-subtle: #F6F5F0;
+  --ink: #22211F;
+  --ink-2: #4A4844;
+  --ink-3: #5C5952;
+  --line: rgba(34, 33, 31, 0.095);
+  --line-strong: rgba(34, 33, 31, 0.20);
+  --mat-inner: rgba(115, 83, 41, 0.14);
+
+  /* Okura Lantern Antique Bronze (WCAG AA >= 5.7:1 on light surfaces) */
+  --accent: #735329;
+  --accent-soft: rgba(115, 83, 41, 0.085);
+  --accent-ring: rgba(115, 83, 41, 0.34);
+
+  /* Museum plinth elevation + razor-fine mat-board double hairline */
+  --shadow-card: 0 0 0 1px rgba(34, 33, 31, 0.13),
+    inset 0 0 0 4px var(--bg-elevated),
+    inset 0 0 0 5px var(--mat-inner),
+    0 6px 22px -14px rgba(34, 33, 31, 0.10);
+  --shadow-card-hover: 0 0 0 1px rgba(115, 83, 41, 0.45),
+    inset 0 0 0 4px var(--bg-elevated),
+    inset 0 0 0 5px rgba(115, 83, 41, 0.28),
+    0 12px 30px -14px rgba(34, 33, 31, 0.14);
+  --shadow-float: 0 14px 36px -10px rgba(34, 33, 31, 0.20),
+    0 0 0 1px rgba(34, 33, 31, 0.14);
+
+  /* Restrained traditional gallery pigment badges (WCAG AA+ >= 6.1:1) */
+  --badge-hot-bg: #F7EAE6;
+  --badge-hot-fg: #8E2E22;
+  --badge-try-bg: #EBF1EC;
+  --badge-try-fg: #2A563C;
+  --badge-trend-bg: #F5EFE3;
+  --badge-trend-fg: #735123;
+  --badge-warn-bg: #F6EDE1;
+  --badge-warn-fg: #824B16;
+  --badge-fun-bg: #ECEFF2;
+  --badge-fun-fg: #374D61;
+
+  --play-bg: rgba(42, 86, 60, 0.068);
+  --play-bar: #2A563C;
+  --caveat-bg: rgba(130, 75, 22, 0.068);
+  --caveat-bar: #824B16;
+
+  --font-serif: "Newsreader", "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans SC", "PingFang SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+}
+
+html[data-style="taniguchi"][data-theme="dark"] {
+  --bg: #10100F;
+  --bg-elevated: #181816;
+  --bg-muted: #232320;
+  --bg-subtle: #1E1E1B;
+  --ink: #EFECE6;
+  --ink-2: #C2BEB5;
+  --ink-3: #9E9A90;
+  --line: rgba(206, 169, 111, 0.13);
+  --line-strong: rgba(206, 169, 111, 0.26);
+  --mat-inner: rgba(206, 169, 111, 0.12);
+
+  /* Evening Museum Champagne Bronze (WCAG AA+ >= 6.3:1) */
+  --accent: #CEA96F;
+  --accent-soft: rgba(206, 169, 111, 0.13);
+  --accent-ring: rgba(206, 169, 111, 0.40);
+
+  --shadow-card: 0 0 0 1px rgba(206, 169, 111, 0.18),
+    inset 0 0 0 4px var(--bg-elevated),
+    inset 0 0 0 5px var(--mat-inner),
+    0 10px 28px -14px rgba(0, 0, 0, 0.55);
+  --shadow-card-hover: 0 0 0 1px rgba(206, 169, 111, 0.48),
+    inset 0 0 0 4px var(--bg-elevated),
+    inset 0 0 0 5px rgba(206, 169, 111, 0.26),
+    0 16px 38px -12px rgba(0, 0, 0, 0.72);
+  --shadow-float: 0 16px 40px -6px rgba(0, 0, 0, 0.78),
+    0 0 0 1px rgba(206, 169, 111, 0.24);
+
+  --badge-hot-bg: rgba(218, 122, 108, 0.15);
+  --badge-hot-fg: #F0A496;
+  --badge-try-bg: rgba(130, 178, 146, 0.15);
+  --badge-try-fg: #9BC9A9;
+  --badge-trend-bg: rgba(206, 169, 111, 0.16);
+  --badge-trend-fg: #DFBF8B;
+  --badge-warn-bg: rgba(224, 168, 96, 0.15);
+  --badge-warn-fg: #ECC186;
+  --badge-fun-bg: rgba(148, 174, 198, 0.15);
+  --badge-fun-fg: #B2CCE2;
+
+  --play-bg: rgba(130, 178, 146, 0.10);
+  --play-bar: #96C4A4;
+  --caveat-bg: rgba(206, 169, 111, 0.10);
+  --caveat-bar: #E5B97F;
+}
+
+/* Whisper-quiet museum limestone finish */
+html[data-style="taniguchi"] .paper-grain,
+html[data-style="taniguchi"][data-theme="dark"] .paper-grain {
+  opacity: 0.012;
+}
+
+html[data-style="taniguchi"] body {
+  line-height: 1.80;
+}
+
+/* Selection */
+html[data-style="taniguchi"] ::selection {
+  background: rgba(115, 83, 41, 0.18);
+  color: var(--ink);
+}
+
+html[data-style="taniguchi"][data-theme="dark"] ::selection {
+  background: rgba(206, 169, 111, 0.28);
+  color: #FFFFFF;
+}
+
+/* Razor-fine bronze reading hairline */
+html[data-style="taniguchi"] .reading-progress {
+  height: 2px;
+  background: var(--accent);
+}
+
+/* Serene architectural topbar with shoji hairline border */
+html[data-style="taniguchi"] .topbar {
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+/* Okura geometric shoji-square bronze frame mark */
+html[data-style="taniguchi"] .brand-mark {
+  width: 12px;
+  height: 12px;
+  border-radius: 1px;
+  transform: none;
+  background: transparent;
+  border: 1.5px solid var(--accent);
+  box-shadow: inset 0 0 0 2px var(--bg), inset 0 0 0 3px var(--accent);
+}
+
+html[data-style="taniguchi"] .brand-name {
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+
+html[data-style="taniguchi"] .brand-sub {
+  letter-spacing: 0.08em;
+  border-left-color: var(--line-strong);
+}
+
+/* Architectural crisp 3px controls */
+html[data-style="taniguchi"] .search-input {
+  border-radius: 3px;
+  border-color: var(--line-strong);
+  background: var(--bg-elevated);
+}
+
+html[data-style="taniguchi"] .search-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+html[data-style="taniguchi"] .search-kbd {
+  border-radius: 2px;
+  border: 1px solid var(--line);
+}
+
+html[data-style="taniguchi"] .icon-btn {
+  border-radius: 3px;
+  border-color: var(--line-strong);
+  background: var(--bg-elevated);
+}
+
+html[data-style="taniguchi"] .icon-btn:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+/* Masthead: Okura double architectural horizontal rule & museum stillness */
+html[data-style="taniguchi"] .masthead {
+  position: relative;
+  padding-top: 8px;
+  padding-bottom: 38px;
+  border-bottom: 1px solid var(--line-strong);
+  margin-bottom: 48px;
+}
+
+html[data-style="taniguchi"] .masthead::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 4px;
+  height: 1px;
+  background: var(--accent-ring);
+}
+
+html[data-style="taniguchi"] .masthead-meta {
+  letter-spacing: 0.05em;
+  margin-bottom: 18px;
+}
+
+html[data-style="taniguchi"] .masthead-title {
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  line-height: 1.28;
+  margin-bottom: 26px;
+}
+
+html[data-style="taniguchi"] .masthead-lead {
+  padding: 24px 28px;
+  border-radius: 2px;
+  border-left: none;
+  border-top: 2px solid var(--accent);
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-card);
+}
+
+html[data-style="taniguchi"] .lead-label {
+  letter-spacing: 0.16em;
+  margin-bottom: 10px;
+}
+
+html[data-style="taniguchi"] .lead-text {
+  line-height: 1.78;
+  letter-spacing: 0.015em;
+}
+
+/* Section Headers: Museum Gallery Placard index with vertical architectural rule */
+html[data-style="taniguchi"] .section-header {
+  margin-bottom: 26px;
+}
+
+html[data-style="taniguchi"] .section-title-group {
+  align-items: center;
+  gap: 18px;
+}
+
+html[data-style="taniguchi"] .section-num {
+  font-style: normal;
+  font-weight: 400;
+  font-size: 32px;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  padding: 2px 18px 2px 0;
+  border-right: 1px solid var(--accent-ring);
+  line-height: 1;
+}
+
+html[data-style="taniguchi"] .section-num.small {
+  font-size: 26px;
+  padding-right: 14px;
+}
+
+html[data-style="taniguchi"] .section-heading {
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+html[data-style="taniguchi"] .section-desc {
+  letter-spacing: 0.015em;
+}
+
+/* Filter Bar: understated museum index tabs */
+html[data-style="taniguchi"] .filter-pill {
+  min-height: 40px;
+  border-radius: 2px;
+  border-color: var(--line-strong);
+  background: var(--bg-elevated);
+  color: var(--ink-2);
+  letter-spacing: 0.02em;
+}
+
+html[data-style="taniguchi"] .filter-pill:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+html[data-style="taniguchi"] .filter-pill.is-active {
+  background: var(--ink);
+  color: var(--bg-elevated);
+  border-color: var(--ink);
+}
+
+html[data-style="taniguchi"][data-theme="dark"] .filter-pill.is-active {
+  background: #CEA96F;
+  color: #10100F;
+  border-color: #CEA96F;
+  font-weight: 600;
+}
+
+html[data-style="taniguchi"] .filter-pill.is-active .filter-count {
+  opacity: 0.85;
+}
+
+/* Exhibition Plinth Overview Cards: airy proportions & mat-board framing */
+html[data-style="taniguchi"] .overview-grid {
+  gap: 22px;
+}
+
+html[data-style="taniguchi"] .overview-card {
+  padding: 24px 26px 22px;
+  border-radius: 2px;
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-card);
+}
+
+html[data-style="taniguchi"] .overview-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+html[data-style="taniguchi"] .card-num {
+  letter-spacing: 0.08em;
+}
+
+html[data-style="taniguchi"] .cat-tag,
+html[data-style="taniguchi"] .rec-badge {
+  border-radius: 2px;
+  letter-spacing: 0.02em;
+}
+
+html[data-style="taniguchi"] .star-btn {
+  border-radius: 3px;
+}
+
+html[data-style="taniguchi"] .star-btn.is-starred {
+  color: #9A7228;
+}
+
+html[data-style="taniguchi"][data-theme="dark"] .star-btn.is-starred {
+  color: #DFBF8B;
+}
+
+html[data-style="taniguchi"] .card-title {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.46;
+  margin-bottom: 14px;
+}
+
+html[data-style="taniguchi"] .card-rows {
+  gap: 9px;
+}
+
+html[data-style="taniguchi"] .card-row {
+  line-height: 1.72;
+}
+
+html[data-style="taniguchi"] .card-take {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 2px;
+  background: var(--bg-subtle);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+/* Bonus Banner */
+html[data-style="taniguchi"] .bonus-banner {
+  border-radius: 2px;
+  background: var(--bg-elevated);
+  box-shadow: 0 0 0 1px var(--line-strong);
+  padding: 18px 22px;
+}
+
+html[data-style="taniguchi"] .bonus-tag {
+  border-radius: 2px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-ring);
+}
+
+/* Museum Double-Hairline Divider */
+html[data-style="taniguchi"] .editorial-rule {
+  margin: 56px 0 48px;
+}
+
+html[data-style="taniguchi"] .editorial-rule::before,
+html[data-style="taniguchi"] .editorial-rule::after {
+  height: 3px;
+  background: transparent;
+  border-top: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line);
+}
+
+html[data-style="taniguchi"] .rule-ornament {
+  font-size: 16px;
+  color: var(--accent);
+  opacity: 0.78;
+}
+
+/* Deep Dive Exhibition Vitrine Articles */
+html[data-style="taniguchi"] .deep-stream {
+  gap: 32px;
+}
+
+html[data-style="taniguchi"] .deep-article {
+  padding: 32px 36px 28px;
+  border-radius: 2px;
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-card);
+}
+
+html[data-style="taniguchi"] .deep-article.is-highlighted {
+  box-shadow: 0 0 0 2px var(--accent),
+    inset 0 0 0 5px var(--bg-elevated),
+    inset 0 0 0 6px var(--accent-ring),
+    0 16px 40px -14px var(--accent-ring);
+}
+
+/* Exhibition placard index with fine top & bottom bronze rules */
+html[data-style="taniguchi"] .deep-index {
+  font-style: normal;
+  font-weight: 500;
+  font-size: 15px;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  padding: 1px 8px;
+  border-top: 1px solid var(--accent-ring);
+  border-bottom: 1px solid var(--accent-ring);
+}
+
+html[data-style="taniguchi"] .deep-title {
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  line-height: 1.4;
+}
+
+html[data-style="taniguchi"] .deep-points li {
+  line-height: 1.82;
+}
+
+html[data-style="taniguchi"] .deep-block {
+  border-radius: 2px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--line);
+}
+
+html[data-style="taniguchi"] .deep-block.kind-detail {
+  border: none;
+  background: transparent;
+}
+
+html[data-style="taniguchi"] .deep-block.kind-play {
+  border: 1px solid var(--line);
+  border-left: 2.5px solid var(--play-bar);
+  border-radius: 2px;
+}
+
+html[data-style="taniguchi"] .deep-block.kind-caveat {
+  border: 1px solid var(--line);
+  border-left: 2.5px solid var(--caveat-bar);
+  border-radius: 2px;
+}
+
+html[data-style="taniguchi"] code {
+  border-radius: 2px;
+  border: 1px solid var(--line);
+}
+
+html[data-style="taniguchi"] .ext-link {
+  border-radius: 2px;
+  border-color: var(--line-strong);
+  background: var(--bg);
+  letter-spacing: 0.015em;
+}
+
+html[data-style="taniguchi"] .ext-link:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* Sticky TOC */
+html[data-style="taniguchi"] .toc-card {
+  padding: 20px 18px;
+  border-radius: 2px;
+  box-shadow: var(--shadow-card);
+}
+
+html[data-style="taniguchi"] .toc-label {
+  letter-spacing: 0.14em;
+}
+
+html[data-style="taniguchi"] .toc-link {
+  border-radius: 2px;
+}
+
+html[data-style="taniguchi"] .toc-link.is-active {
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+
+/* Action Checklist */
+html[data-style="taniguchi"] .action-card {
+  padding: 30px 32px;
+  border-radius: 2px;
+  border-top: 2px solid var(--accent);
+  box-shadow: var(--shadow-card);
+}
+
+html[data-style="taniguchi"] .action-heading {
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+html[data-style="taniguchi"] .action-item {
+  border-radius: 2px;
+  border: 1px solid var(--line);
+}
+
+/* Archive Drawer */
+html[data-style="taniguchi"] .archive-drawer {
+  border-left: 1px solid var(--line-strong);
+}
+
+html[data-style="taniguchi"] .drawer-title {
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+html[data-style="taniguchi"] .archive-item {
+  border-radius: 2px;
+}
+
+/* Style Gallery & Toast harmonization */
+html[data-style="taniguchi"] .style-gallery {
+  border-radius: 4px;
+  border-color: var(--line-strong);
+  background: var(--bg-elevated);
+}
+
+html[data-style="taniguchi"] .style-gallery-head {
+  border-bottom-color: var(--line-strong);
+}
+
+html[data-style="taniguchi"] .style-gallery-eyebrow {
+  letter-spacing: 0.14em;
+}
+
+html[data-style="taniguchi"] .style-gallery-title {
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+html[data-style="taniguchi"] .style-group-title {
+  color: var(--accent);
+  letter-spacing: 0.12em;
+  border-bottom-color: var(--line);
+}
+
+html[data-style="taniguchi"] .style-auto-toggle {
+  border-radius: 2px;
+  border-color: var(--line-strong);
+  background: var(--bg-subtle);
+}
+
+html[data-style="taniguchi"] .style-card {
+  border-radius: 2px;
+  border-color: var(--line);
+  background: var(--bg-subtle);
+}
+
+html[data-style="taniguchi"] .style-card:hover {
+  border-color: var(--accent-ring);
+  background: var(--bg-elevated);
+}
+
+html[data-style="taniguchi"] .style-card.is-active {
+  border-color: var(--accent);
+  background: var(--bg-elevated);
+  box-shadow: 0 0 0 1px var(--accent), inset 0 0 0 3px var(--bg-elevated), inset 0 0 0 4px var(--accent-ring);
+}
+
+html[data-style="taniguchi"] .style-card-check {
+  border-radius: 2px;
+  background: var(--ink);
+  color: var(--bg-elevated);
+}
+
+html[data-style="taniguchi"][data-theme="dark"] .style-card-check {
+  background: #CEA96F;
+  color: #10100F;
+}
+
+html[data-style="taniguchi"] .style-theme-pill {
+  border-radius: 2px;
+}
+
+html[data-style="taniguchi"] .style-toast {
+  border-radius: 2px;
+  border-color: var(--accent-ring);
+  background: var(--bg-elevated);
+  color: var(--ink);
+}
+
+/* Primary Buttons & FAB */
+html[data-style="taniguchi"] .empty-state {
+  border-radius: 2px;
+}
+
+html[data-style="taniguchi"] .pill-btn,
+html[data-style="taniguchi"] .fab-return {
+  border-radius: 2px;
+  background: var(--ink);
+  color: var(--bg-elevated);
+  letter-spacing: 0.04em;
+}
+
+html[data-style="taniguchi"][data-theme="dark"] .pill-btn,
+html[data-style="taniguchi"][data-theme="dark"] .fab-return {
+  background: #CEA96F;
+  color: #10100F;
+}
+
+html[data-style="taniguchi"] .site-footer {
+  border-top-color: var(--line-strong);
+}
+
+/* Mobile 390px responsiveness — tighten plinth padding, keep 40x40 hit targets & zero overflow */
+@media (max-width: 720px) {
+  html[data-style="taniguchi"] .masthead-lead {
+    padding: 18px 18px;
+  }
+
+  html[data-style="taniguchi"] .section-num {
+    font-size: 26px;
+    padding-right: 12px;
+  }
+
+  html[data-style="taniguchi"] .overview-grid {
+    gap: 16px;
+  }
+
+  html[data-style="taniguchi"] .overview-card {
+    padding: 20px 18px 18px;
+  }
+
+  html[data-style="taniguchi"] .deep-article {
+    padding: 22px 18px 20px;
+  }
+
+  html[data-style="taniguchi"] .action-card {
+    padding: 22px 18px;
+  }
+
+  html[data-style="taniguchi"] .filter-pill {
+    height: 40px;
+    min-height: 40px;
+    padding: 0 12px;
+  }
+
+  html[data-style="taniguchi"] .style-gallery {
+    border-radius: 6px 6px 0 0;
+  }
+}

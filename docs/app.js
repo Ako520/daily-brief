@@ -3,18 +3,196 @@
 
   const STORAGE_KEYS = {
     theme: "daily-brief-theme",
+    style: "daily-brief-style",
+    autoTheme: "daily-brief-style-auto-theme",
     stars: "daily-brief-stars-v1",
     actions: "daily-brief-actions-v1",
   };
+
+  const STYLES = [
+    {
+      id: "editorial",
+      name: "杂志内参",
+      tag: "Editorial Paper",
+      desc: "暖纸白与朱砂印记，经典科技内参",
+      defaultTheme: "light",
+      swatches: ["#F7F4EE", "#1B1917", "#B83A24"],
+      group: "classic",
+    },
+    {
+      id: "apple",
+      name: "苹果极简",
+      tag: "Apple HIG",
+      desc: "通透液态玻璃与 Cupertino 秩序",
+      defaultTheme: "light",
+      swatches: ["#F5F5F7", "#1D1D1F", "#0071E3"],
+      group: "classic",
+    },
+    {
+      id: "google",
+      name: "谷歌 Material",
+      tag: "Material You 3",
+      desc: "清爽色阶表面与现代几何胶囊",
+      defaultTheme: "light",
+      swatches: ["#F0F4F9", "#1F1F1F", "#1A73E8"],
+      group: "classic",
+    },
+    {
+      id: "binance",
+      name: "币安终端",
+      tag: "Binance Pro",
+      desc: "标志性黑金盘面与高密度专业感",
+      defaultTheme: "dark",
+      swatches: ["#0B0E11", "#1E2329", "#F0B90B"],
+      group: "classic",
+    },
+    {
+      id: "linear",
+      name: "Linear 极客",
+      tag: "Linear Precision",
+      desc: "深邃黑曜石、发丝微光与冷靛蓝",
+      defaultTheme: "dark",
+      swatches: ["#08090A", "#15161A", "#5E6AD2"],
+      group: "classic",
+    },
+    {
+      id: "notion",
+      name: "Notion 文档",
+      tag: "Notion Workspace",
+      desc: "零干扰知识库纸面与柔和彩标",
+      defaultTheme: "light",
+      swatches: ["#FFFFFF", "#F7F6F3", "#2F3437"],
+      group: "classic",
+    },
+    {
+      id: "swiss",
+      name: "瑞士网格",
+      tag: "Swiss / Braun",
+      desc: "工业平面几何纪律与信号橙",
+      defaultTheme: "light",
+      swatches: ["#F4F4F0", "#111111", "#FF4D00"],
+      group: "classic",
+    },
+    {
+      id: "bloomberg",
+      name: "财经终端",
+      tag: "FT / Bloomberg",
+      desc: "三文鱼新闻纸 / 琥珀暗黑双栖",
+      defaultTheme: "dark",
+      swatches: ["#FFF1E5", "#0A0B0D", "#FF8800"],
+      group: "classic",
+    },
+    {
+      id: "brutalist",
+      name: "新粗野波普",
+      tag: "Neo-Brutalism",
+      desc: "硬朗黑描边、硬投影与明快撞色",
+      defaultTheme: "light",
+      swatches: ["#FFFDF5", "#111111", "#FFDD00"],
+      group: "classic",
+    },
+    {
+      id: "kuma",
+      name: "负建筑 · 隈研吾",
+      tag: "Kuma × Nakamura",
+      desc: "轻量退让、自然杉木和纸肌理与细微地域变化",
+      defaultTheme: "light",
+      swatches: ["#F6F2EA", "#8B6240", "#4A6650"],
+      group: "design-masters",
+    },
+    {
+      id: "taniguchi",
+      name: "和风摩登 · 谷口",
+      tag: "Taniguchi / Okura",
+      desc: "美术馆展陈留白、障子格律与静谧典雅秩序",
+      defaultTheme: "light",
+      swatches: ["#F7F6F2", "#252422", "#8E6B3E"],
+      group: "design-masters",
+    },
+    {
+      id: "hotelk5",
+      name: "暧昧温润 · K5",
+      tag: "CKR · HOTEL K5",
+      desc: "北欧极简秩序与日本暧昧边界，松弛有呼吸感",
+      defaultTheme: "light",
+      swatches: ["#F3EFE7", "#334E68", "#9B6B4C"],
+      group: "design-masters",
+    },
+    {
+      id: "suppose",
+      name: "选书策展 · 十帖",
+      tag: "Suppose × artless",
+      desc: "松本十帖独立书店策展感与极简杂志排版",
+      defaultTheme: "light",
+      swatches: ["#F4F0E8", "#234236", "#9C412A"],
+      group: "design-masters",
+    },
+    {
+      id: "supernormal",
+      name: "超级正常 · 莫里森",
+      tag: "Jasper Morrison",
+      desc: "极度克制去装饰、自然耐看，让界面退居幕后",
+      defaultTheme: "light",
+      swatches: ["#F5F5F4", "#1F1F1E", "#4B5C6B"],
+      group: "design-masters",
+    },
+    {
+      id: "ninehours",
+      name: "导视美学 · 9h",
+      tag: "Hiromura × Shibata",
+      desc: "9h 清晰导视标牌系统与柔和克制的功能美学",
+      defaultTheme: "light",
+      swatches: ["#F2F3F5", "#111315", "#2E5A88"],
+      group: "design-masters",
+    },
+  ];
+
+  const STYLE_GROUPS = [
+    {
+      id: "design-masters",
+      title: "建筑与空间美学大师 · 6",
+      sub: "ARCHITECTURE · HOSPITALITY · INDUSTRIAL",
+    },
+    {
+      id: "classic",
+      title: "经典与科技产品风格 · 9",
+      sub: "EDITORIAL · TECH · TERMINAL",
+    },
+  ];
+
+  const STYLE_MAP = new Map(STYLES.map((s) => [s.id, s]));
+
+  function loadBool(key, fallback) {
+    try {
+      const val = localStorage.getItem(key);
+      if (val === "true") return true;
+      if (val === "false") return false;
+      return fallback;
+    } catch {
+      return fallback;
+    }
+  }
+
+  function saveString(key, value) {
+    try {
+      localStorage.setItem(key, value);
+    } catch {
+      // Ignore storage quota errors
+    }
+  }
 
   const state = {
     issues: [],
     currentIndex: 0,
     activeCategory: "全部",
     searchQuery: "",
+    activeStyle: "editorial",
+    autoMatchTheme: loadBool(STORAGE_KEYS.autoTheme, true),
     stars: loadSet(STORAGE_KEYS.stars),
     doneActions: loadSet(STORAGE_KEYS.actions),
     tocObserver: null,
+    toastTimer: null,
+    galleryCloseTimer: null,
   };
 
   const els = {
@@ -35,6 +213,17 @@
     footerNote: document.getElementById("footer-note"),
     currentDatePill: document.getElementById("current-date-pill"),
     searchInput: document.getElementById("search-input"),
+    styleBtn: document.getElementById("style-btn"),
+    styleTriggerDot: document.getElementById("style-trigger-dot"),
+    currentStyleLabel: document.getElementById("current-style-label"),
+    styleGallery: document.getElementById("style-gallery"),
+    styleGalleryBackdrop: document.getElementById("style-gallery-backdrop"),
+    styleGalleryClose: document.getElementById("style-gallery-close"),
+    styleGalleryGrid: document.getElementById("style-gallery-grid"),
+    styleAutoTheme: document.getElementById("style-auto-theme"),
+    styleToast: document.getElementById("style-toast"),
+    styleToastSwatches: document.getElementById("style-toast-swatches"),
+    styleToastText: document.getElementById("style-toast-text"),
     themeToggle: document.getElementById("theme-toggle"),
     metaThemeColor: document.getElementById("meta-theme-color"),
     archiveBtn: document.getElementById("archive-btn"),
@@ -114,12 +303,25 @@
     return '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6.5 3.5H3.8A1.3 1.3 0 0 0 2.5 4.8v7.4a1.3 1.3 0 0 0 1.3 1.3h7.4a1.3 1.3 0 0 0 1.3-1.3V9.5M9.5 2.5h4v4M13.5 2.5L7.5 8.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   }
 
+  function checkSvg() {
+    return '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.7 11.5L12.8 4.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  }
+
+  function syncThemeColor() {
+    if (!els.metaThemeColor) return;
+    const computedBg = getComputedStyle(document.documentElement)
+      .getPropertyValue("--bg")
+      .trim();
+    if (computedBg) {
+      els.metaThemeColor.setAttribute("content", computedBg);
+    }
+  }
+
   function applyTheme(theme) {
     document.documentElement.setAttribute("data-theme", theme);
-    localStorage.setItem(STORAGE_KEYS.theme, theme);
-    if (els.metaThemeColor) {
-      els.metaThemeColor.setAttribute("content", theme === "dark" ? "#121110" : "#F7F4EE");
-    }
+    saveString(STORAGE_KEYS.theme, theme);
+    syncThemeColor();
+    requestAnimationFrame(syncThemeColor);
   }
 
   function toggleTheme() {
@@ -127,7 +329,211 @@
     applyTheme(cur === "dark" ? "light" : "dark");
   }
 
+  function updateStyleTriggerUi(styleObj) {
+    if (!styleObj) return;
+    if (els.currentStyleLabel) {
+      els.currentStyleLabel.textContent = styleObj.name;
+    }
+    if (els.styleTriggerDot) {
+      els.styleTriggerDot.style.setProperty("--style-dot", styleObj.swatches[2] || styleObj.swatches[0]);
+    }
+    if (els.styleBtn) {
+      els.styleBtn.setAttribute("title", `当前风格：${styleObj.name} (${styleObj.tag}) · 快捷键 [ / ]`);
+    }
+  }
+
+  function updateUrlStyleParam(styleId) {
+    if (!window.history || !window.history.replaceState) return;
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.set("style", styleId);
+      window.history.replaceState({}, "", url.toString());
+    } catch {
+      // Ignore on restricted protocols such as file://
+    }
+  }
+
+  function showStyleToast(styleObj) {
+    if (!els.styleToast || !styleObj) return;
+    const idx = STYLES.findIndex((s) => s.id === styleObj.id);
+    if (els.styleToastSwatches) {
+      els.styleToastSwatches.innerHTML = styleObj.swatches
+        .map((hex) => `<span class="style-toast-dot" style="background:${escapeHtml(hex)}"></span>`)
+        .join("");
+    }
+    if (els.styleToastText) {
+      els.styleToastText.textContent = `${idx + 1}/${STYLES.length} · ${styleObj.name}`;
+    }
+    els.styleToast.classList.add("is-visible");
+    if (state.toastTimer) {
+      clearTimeout(state.toastTimer);
+    }
+    state.toastTimer = setTimeout(() => {
+      els.styleToast.classList.remove("is-visible");
+      state.toastTimer = null;
+    }, 1800);
+  }
+
+  function syncStyleGalleryActive() {
+    if (!els.styleGalleryGrid) return;
+    els.styleGalleryGrid.querySelectorAll(".style-card").forEach((card) => {
+      const active = card.getAttribute("data-style-id") === state.activeStyle;
+      card.classList.toggle("is-active", active);
+      card.setAttribute("aria-selected", String(active));
+    });
+  }
+
+  function applyStyle(styleId, options) {
+    const opts = options || {};
+    const styleObj = STYLE_MAP.get(styleId) || STYLES[0];
+    state.activeStyle = styleObj.id;
+    document.documentElement.setAttribute("data-style", styleObj.id);
+    saveString(STORAGE_KEYS.style, styleObj.id);
+
+    if (opts.syncTheme && styleObj.defaultTheme) {
+      document.documentElement.setAttribute("data-theme", styleObj.defaultTheme);
+      saveString(STORAGE_KEYS.theme, styleObj.defaultTheme);
+    }
+
+    if (opts.updateUrl) {
+      updateUrlStyleParam(styleObj.id);
+    }
+
+    updateStyleTriggerUi(styleObj);
+    syncStyleGalleryActive();
+    syncThemeColor();
+    requestAnimationFrame(syncThemeColor);
+
+    if (opts.toast) {
+      showStyleToast(styleObj);
+    }
+  }
+
+  function cycleStyle(step) {
+    const curIdx = STYLES.findIndex((s) => s.id === state.activeStyle);
+    const nextIdx = (curIdx + step + STYLES.length) % STYLES.length;
+    applyStyle(STYLES[nextIdx].id, {
+      syncTheme: state.autoMatchTheme,
+      updateUrl: true,
+      toast: true,
+    });
+  }
+
+  function renderStyleCard(style) {
+    const active = style.id === state.activeStyle;
+    const modeLabel = style.defaultTheme === "dark" ? "暗色推荐" : "浅色推荐";
+    const swatchesHtml = style.swatches
+      .map((hex) => `<span class="style-swatch" style="background:${escapeHtml(hex)}"></span>`)
+      .join("");
+    return `
+      <button
+        class="style-card ${active ? "is-active" : ""}"
+        type="button"
+        role="option"
+        aria-selected="${active}"
+        data-style-id="${escapeHtml(style.id)}"
+      >
+        <div class="style-card-top">
+          <span class="style-swatches" aria-hidden="true">${swatchesHtml}</span>
+          <span class="style-card-right">
+            <span class="style-theme-pill">${modeLabel}</span>
+            <span class="style-card-check" aria-hidden="true">${checkSvg()}</span>
+          </span>
+        </div>
+        <div class="style-card-heading">
+          <span class="style-card-name">${escapeHtml(style.name)}</span>
+          <span class="style-card-tag">${escapeHtml(style.tag)}</span>
+        </div>
+        <p class="style-card-desc">${escapeHtml(style.desc)}</p>
+      </button>
+    `;
+  }
+
+  function renderStyleGallery() {
+    if (!els.styleGalleryGrid) return;
+    els.styleGalleryGrid.innerHTML = STYLE_GROUPS.map((grp) => {
+      const items = STYLES.filter((s) => s.group === grp.id);
+      if (!items.length) return "";
+      const headingId = `style-group-${grp.id}`;
+      return `
+        <section class="style-group" data-group="${escapeHtml(grp.id)}" role="group" aria-labelledby="${headingId}">
+          <div class="style-group-head">
+            <h3 class="style-group-title" id="${headingId}">${escapeHtml(grp.title)}</h3>
+            <span class="style-group-sub">${escapeHtml(grp.sub)}</span>
+          </div>
+          <div class="style-group-grid">
+            ${items.map(renderStyleCard).join("")}
+          </div>
+        </section>
+      `;
+    }).join("");
+
+    els.styleGalleryGrid.querySelectorAll(".style-card").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-style-id");
+        applyStyle(id, {
+          syncTheme: state.autoMatchTheme,
+          updateUrl: true,
+          toast: false,
+        });
+      });
+    });
+  }
+
+  function isStyleGalleryOpen() {
+    return Boolean(els.styleGallery && els.styleGallery.classList.contains("is-open"));
+  }
+
+  function openStyleGallery() {
+    if (!els.styleGallery || !els.styleGalleryBackdrop) return;
+    if (els.archiveDrawer.classList.contains("is-open")) {
+      closeArchive();
+    }
+    if (state.galleryCloseTimer) {
+      clearTimeout(state.galleryCloseTimer);
+      state.galleryCloseTimer = null;
+    }
+    els.styleGalleryBackdrop.hidden = false;
+    els.styleGallery.hidden = false;
+    syncStyleGalleryActive();
+    requestAnimationFrame(() => {
+      els.styleGalleryBackdrop.classList.add("is-open");
+      els.styleGallery.classList.add("is-open");
+      els.styleGallery.setAttribute("aria-hidden", "false");
+      if (els.styleBtn) els.styleBtn.setAttribute("aria-expanded", "true");
+    });
+  }
+
+  function closeStyleGallery(restoreFocus) {
+    if (!els.styleGallery || !els.styleGalleryBackdrop) return;
+    els.styleGalleryBackdrop.classList.remove("is-open");
+    els.styleGallery.classList.remove("is-open");
+    els.styleGallery.setAttribute("aria-hidden", "true");
+    if (els.styleBtn) els.styleBtn.setAttribute("aria-expanded", "false");
+    state.galleryCloseTimer = setTimeout(() => {
+      if (!els.styleGallery.classList.contains("is-open")) {
+        els.styleGalleryBackdrop.hidden = true;
+        els.styleGallery.hidden = true;
+      }
+      state.galleryCloseTimer = null;
+    }, 240);
+    if (restoreFocus && els.styleBtn) {
+      els.styleBtn.focus();
+    }
+  }
+
+  function toggleStyleGallery() {
+    if (isStyleGalleryOpen()) {
+      closeStyleGallery(false);
+    } else {
+      openStyleGallery();
+    }
+  }
+
   function openArchive() {
+    if (isStyleGalleryOpen()) {
+      closeStyleGallery(false);
+    }
     els.drawerBackdrop.hidden = false;
     requestAnimationFrame(() => {
       els.drawerBackdrop.classList.add("is-open");
@@ -567,6 +973,23 @@
     els.drawerClose.addEventListener("click", closeArchive);
     els.drawerBackdrop.addEventListener("click", closeArchive);
 
+    if (els.styleBtn) {
+      els.styleBtn.addEventListener("click", toggleStyleGallery);
+    }
+    if (els.styleGalleryClose) {
+      els.styleGalleryClose.addEventListener("click", () => closeStyleGallery(true));
+    }
+    if (els.styleGalleryBackdrop) {
+      els.styleGalleryBackdrop.addEventListener("click", () => closeStyleGallery(false));
+    }
+    if (els.styleAutoTheme) {
+      els.styleAutoTheme.checked = state.autoMatchTheme;
+      els.styleAutoTheme.addEventListener("change", () => {
+        state.autoMatchTheme = els.styleAutoTheme.checked;
+        saveString(STORAGE_KEYS.autoTheme, String(state.autoMatchTheme));
+      });
+    }
+
     els.searchInput.addEventListener("input", () => {
       state.searchQuery = els.searchInput.value;
       renderContentOnly();
@@ -584,15 +1007,24 @@
     });
 
     window.addEventListener("scroll", updateScrollUi, { passive: true });
+    window.addEventListener("load", syncThemeColor);
 
     document.addEventListener("keydown", (e) => {
-      const tag = (document.activeElement?.tagName || "").toLowerCase();
-      const inInput = tag === "input" || tag === "textarea";
+      const activeEl = document.activeElement;
+      const tag = (activeEl?.tagName || "").toLowerCase();
+      const inInput =
+        tag === "input" ||
+        tag === "textarea" ||
+        tag === "select" ||
+        Boolean(activeEl && activeEl.isContentEditable);
+
       if (e.key === "/" && !inInput) {
         e.preventDefault();
         els.searchInput.focus();
       } else if (e.key === "Escape") {
-        if (els.archiveDrawer.classList.contains("is-open")) {
+        if (isStyleGalleryOpen()) {
+          closeStyleGallery(true);
+        } else if (els.archiveDrawer.classList.contains("is-open")) {
           closeArchive();
         } else if (inInput) {
           els.searchInput.value = "";
@@ -600,24 +1032,48 @@
           els.searchInput.blur();
           renderContentOnly();
         }
-      } else if ((e.key === "t" || e.key === "T") && !inInput && !e.metaKey && !e.ctrlKey && !e.altKey) {
-        toggleTheme();
+      } else if (!inInput && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        if (e.key === "t" || e.key === "T") {
+          toggleTheme();
+        } else if (e.key === "[") {
+          e.preventDefault();
+          cycleStyle(-1);
+        } else if (e.key === "]") {
+          e.preventDefault();
+          cycleStyle(1);
+        }
       }
     });
   }
 
   async function init() {
-    bindGlobalEvents();
-    const curTheme = document.documentElement.getAttribute("data-theme") || "light";
-    if (els.metaThemeColor) {
-      els.metaThemeColor.setAttribute("content", curTheme === "dark" ? "#121110" : "#F7F4EE");
+    const params = new URLSearchParams(window.location.search);
+    const reqStyle = params.get("style");
+    const attrStyle = document.documentElement.getAttribute("data-style");
+    const initialStyle =
+      (reqStyle && STYLE_MAP.has(reqStyle))
+        ? reqStyle
+        : (STYLE_MAP.has(attrStyle) ? attrStyle : "editorial");
+
+    state.activeStyle = initialStyle;
+    const prePaintTheme = document.documentElement.getAttribute("data-theme");
+    if (prePaintTheme === "dark" || prePaintTheme === "light") {
+      saveString(STORAGE_KEYS.theme, prePaintTheme);
     }
+    renderStyleGallery();
+    applyStyle(initialStyle, {
+      syncTheme: false,
+      updateUrl: false,
+      toast: false,
+    });
+
+    bindGlobalEvents();
 
     const data = await loadData();
     state.issues = Array.isArray(data.issues) ? data.issues : [];
 
     // Support ?date=YYYY-MM-DD deep linking
-    const reqDate = new URLSearchParams(window.location.search).get("date");
+    const reqDate = params.get("date");
     if (reqDate) {
       const idx = state.issues.findIndex((i) => i.date === reqDate);
       if (idx !== -1) state.currentIndex = idx;

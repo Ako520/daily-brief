@@ -1,0 +1,986 @@
+/* ==========================================================================
+   Theme: Financial / Intel Dual-Identity (bloomberg)
+   Light — Financial Times Salmon Pink Broadsheet (#FFF1E5 + Claret + Teal)
+   Dark  — Bloomberg Terminal Amber (#07080A + Amber #FF8C00 + Cyan #38BDF8)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   LIGHT MODE: Financial Times Salmon Pink Broadsheet
+   -------------------------------------------------------------------------- */
+html[data-style="bloomberg"] {
+  --bg: #FFF1E5;
+  --bg-elevated: #FFF8F2;
+  --bg-muted: #F2DFCE;
+  --bg-subtle: #F7E8DB;
+  --ink: #1D1D1B;
+  --ink-2: #3D3833;
+  --ink-3: #665E56;
+  --line: rgba(29, 29, 27, 0.14);
+  --line-strong: rgba(29, 29, 27, 0.3);
+  --accent: #990F3D;
+  --accent-soft: rgba(153, 15, 61, 0.085);
+  --accent-ring: rgba(153, 15, 61, 0.36);
+
+  --ft-teal: #0D7680;
+  --ft-teal-ink: #0A626B;
+  --ft-teal-soft: rgba(13, 118, 128, 0.09);
+
+  --shadow-card: 0 1px 2px rgba(29, 29, 27, 0.05),
+    0 4px 14px -6px rgba(92, 58, 34, 0.09);
+  --shadow-card-hover: 0 2px 6px rgba(29, 29, 27, 0.08),
+    0 10px 24px -10px rgba(92, 58, 34, 0.16);
+  --shadow-float: 0 10px 26px -8px rgba(29, 29, 27, 0.24),
+    0 0 0 1px rgba(29, 29, 27, 0.22);
+
+  --badge-hot-bg: #F6D8E1;
+  --badge-hot-fg: #820B32;
+  --badge-try-bg: #D8ECEE;
+  --badge-try-fg: #095C64;
+  --badge-trend-bg: #F5E3C8;
+  --badge-trend-fg: #7B4A08;
+  --badge-warn-bg: #F9DDD2;
+  --badge-warn-fg: #9A2F0C;
+  --badge-fun-bg: #E7E1DB;
+  --badge-fun-fg: #3B3734;
+
+  --play-bg: rgba(13, 118, 128, 0.075);
+  --play-bar: #0A626B;
+  --caveat-bg: rgba(153, 15, 61, 0.065);
+  --caveat-bar: #990F3D;
+
+  --font-serif: "Newsreader", "Noto Serif SC", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans SC", "PingFang SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Keep authentic broadsheet newsprint grain visible in light mode */
+html[data-style="bloomberg"] .paper-grain {
+  opacity: 0.044;
+}
+
+html[data-style="bloomberg"] .reading-progress {
+  height: 3px;
+  background: var(--accent);
+}
+
+/* Topbar — FT Broadsheet Header */
+html[data-style="bloomberg"] .topbar {
+  background: color-mix(in srgb, #FFF1E5 92%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(29, 29, 27, 0.28);
+  box-shadow: 0 3px 0 -1px #FFF1E5, 0 4px 0 -1px rgba(29, 29, 27, 0.14);
+}
+
+html[data-style="bloomberg"] .brand-mark {
+  width: 10px;
+  height: 10px;
+  border-radius: 1px;
+  background: var(--accent);
+  transform: none;
+}
+
+html[data-style="bloomberg"] .brand-name {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+html[data-style="bloomberg"] .brand-sub {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--ft-teal-ink);
+  border-left-color: rgba(29, 29, 27, 0.24);
+}
+
+html[data-style="bloomberg"] .search-input {
+  border-radius: 4px;
+  border-color: rgba(29, 29, 27, 0.24);
+  background: var(--bg-elevated);
+}
+
+html[data-style="bloomberg"] .search-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+html[data-style="bloomberg"] .search-kbd {
+  border-radius: 3px;
+  border: 1px solid rgba(29, 29, 27, 0.16);
+}
+
+html[data-style="bloomberg"] .icon-btn {
+  border-radius: 4px;
+  border-color: rgba(29, 29, 27, 0.24);
+  background: var(--bg-elevated);
+  color: var(--ink);
+}
+
+html[data-style="bloomberg"] .icon-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: #FFFDFB;
+}
+
+/* Masthead — Classic Broadsheet Double-Rule Border */
+html[data-style="bloomberg"] .masthead {
+  padding-top: 16px;
+  padding-bottom: 28px;
+  border-top: 1px solid rgba(29, 29, 27, 0.26);
+  border-bottom: 4px double var(--ink);
+  margin-bottom: 38px;
+}
+
+html[data-style="bloomberg"] .masthead-meta {
+  padding-bottom: 10px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+html[data-style="bloomberg"] .meta-issue {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+html[data-style="bloomberg"] .meta-sep {
+  color: var(--ft-teal);
+  opacity: 0.7;
+}
+
+html[data-style="bloomberg"] .masthead-title {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.16;
+}
+
+html[data-style="bloomberg"] .masthead-lead {
+  border-radius: 4px;
+  background: var(--bg-elevated);
+  border: 1px solid rgba(29, 29, 27, 0.18);
+  border-left: 4px solid var(--accent);
+  box-shadow: var(--shadow-card);
+}
+
+html[data-style="bloomberg"] .lead-label {
+  color: var(--ft-teal-ink);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+html[data-style="bloomberg"] .lead-text {
+  font-family: var(--font-serif);
+  color: var(--ink);
+}
+
+/* Section Headers */
+html[data-style="bloomberg"] .section-header {
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(29, 29, 27, 0.22);
+}
+
+html[data-style="bloomberg"] .section-num {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--accent);
+}
+
+html[data-style="bloomberg"] .section-heading {
+  font-family: var(--font-serif);
+  letter-spacing: -0.015em;
+}
+
+/* Filter Pills — Crisp Editorial Tabs */
+html[data-style="bloomberg"] .filter-pill {
+  min-height: 40px;
+  border-radius: 4px;
+  border-color: rgba(29, 29, 27, 0.24);
+  background: var(--bg-elevated);
+  color: var(--ink-2);
+  font-weight: 600;
+}
+
+html[data-style="bloomberg"] .filter-pill:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+html[data-style="bloomberg"] .filter-pill.is-active {
+  background: var(--accent);
+  color: #FFF8F2;
+  border-color: var(--accent);
+}
+
+html[data-style="bloomberg"] .filter-pill.is-active .filter-count {
+  opacity: 0.9;
+}
+
+/* Overview Cards — Print Column Panels */
+html[data-style="bloomberg"] .overview-card {
+  border-radius: 6px;
+  background: var(--bg-elevated);
+  border: 1px solid rgba(29, 29, 27, 0.16);
+  border-top: 2px solid var(--ft-teal);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out), border-color 0.2s var(--ease-out);
+}
+
+html[data-style="bloomberg"] .overview-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(153, 15, 61, 0.38);
+  border-top-color: var(--accent);
+  box-shadow: var(--shadow-card-hover);
+}
+
+html[data-style="bloomberg"] .card-num {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+html[data-style="bloomberg"] .cat-tag,
+html[data-style="bloomberg"] .rec-badge {
+  border-radius: 3px;
+  letter-spacing: 0.01em;
+}
+
+html[data-style="bloomberg"] .cat-tag {
+  background: var(--bg-muted);
+  color: var(--ink);
+  border: 1px solid rgba(29, 29, 27, 0.12);
+}
+
+html[data-style="bloomberg"] .star-btn {
+  border-radius: 4px;
+}
+
+html[data-style="bloomberg"] .star-btn.is-starred {
+  color: var(--accent);
+}
+
+html[data-style="bloomberg"] .card-title {
+  font-family: var(--font-serif);
+  line-height: 1.34;
+}
+
+html[data-style="bloomberg"] .card-take {
+  border-radius: 4px;
+  background: var(--bg-subtle);
+  border-left: 2.5px solid var(--ft-teal);
+}
+
+html[data-style="bloomberg"] .card-take-k {
+  color: var(--ft-teal-ink);
+}
+
+html[data-style="bloomberg"] .card-foot {
+  border-top-color: var(--line);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+html[data-style="bloomberg"] .card-jump {
+  color: var(--accent);
+}
+
+/* Bonus Banner & Editorial Rule */
+html[data-style="bloomberg"] .bonus-banner {
+  border-radius: 4px;
+  background: var(--bg-muted);
+  border: 1px solid rgba(29, 29, 27, 0.18);
+  border-left: 3px solid var(--ft-teal);
+}
+
+html[data-style="bloomberg"] .bonus-tag {
+  border-radius: 3px;
+  background: var(--ft-teal-ink);
+  color: #FFF8F2;
+  letter-spacing: 0.04em;
+}
+
+html[data-style="bloomberg"] .editorial-rule::before,
+html[data-style="bloomberg"] .editorial-rule::after {
+  height: 3px;
+  background: transparent;
+  border-top: 1px solid rgba(29, 29, 27, 0.32);
+  border-bottom: 1px solid rgba(29, 29, 27, 0.14);
+}
+
+html[data-style="bloomberg"] .rule-ornament {
+  color: var(--accent);
+  opacity: 0.9;
+}
+
+/* Deep Dive Articles */
+html[data-style="bloomberg"] .deep-article {
+  border-radius: 6px;
+  background: var(--bg-elevated);
+  border: 1px solid rgba(29, 29, 27, 0.16);
+  border-top: 2px solid rgba(29, 29, 27, 0.72);
+  box-shadow: var(--shadow-card);
+}
+
+html[data-style="bloomberg"] .deep-article.is-highlighted {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent), 0 12px 30px -10px var(--accent-ring);
+}
+
+html[data-style="bloomberg"] .deep-head {
+  border-bottom: 1px solid rgba(29, 29, 27, 0.22);
+}
+
+html[data-style="bloomberg"] .deep-block {
+  border-radius: 4px;
+}
+
+html[data-style="bloomberg"] .deep-block.kind-play {
+  border-radius: 2px 4px 4px 2px;
+  border: 1px solid rgba(13, 118, 128, 0.18);
+  border-left: 3.5px solid var(--play-bar);
+}
+
+html[data-style="bloomberg"] .deep-block.kind-caveat {
+  border-radius: 2px 4px 4px 2px;
+  border: 1px solid rgba(153, 15, 61, 0.18);
+  border-left: 3.5px solid var(--caveat-bar);
+}
+
+html[data-style="bloomberg"] code {
+  border-radius: 3px;
+  background: var(--bg-muted);
+  border: 1px solid rgba(29, 29, 27, 0.14);
+}
+
+html[data-style="bloomberg"] .ext-link {
+  border-radius: 4px;
+  border-color: rgba(29, 29, 27, 0.24);
+  background: var(--bg);
+}
+
+html[data-style="bloomberg"] .ext-link:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--bg-elevated);
+}
+
+/* Sticky TOC */
+html[data-style="bloomberg"] .toc-card {
+  border-radius: 6px;
+  background: var(--bg-elevated);
+  border: 1px solid rgba(29, 29, 27, 0.18);
+  border-top: 2px solid var(--accent);
+  box-shadow: var(--shadow-card);
+}
+
+html[data-style="bloomberg"] .toc-link {
+  border-radius: 4px;
+}
+
+html[data-style="bloomberg"] .toc-link.is-active {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* Action Checklist */
+html[data-style="bloomberg"] .action-card {
+  border-radius: 6px;
+  background: var(--bg-elevated);
+  border: 1px solid rgba(29, 29, 27, 0.18);
+  border-top: 3px solid var(--accent);
+  box-shadow: var(--shadow-card);
+}
+
+html[data-style="bloomberg"] .action-item {
+  border-radius: 4px;
+  border: 1px solid rgba(29, 29, 27, 0.1);
+}
+
+/* Archive Drawer, Empty State, Footer & FAB */
+html[data-style="bloomberg"] .archive-drawer {
+  border-left: 1px solid rgba(29, 29, 27, 0.22);
+}
+
+html[data-style="bloomberg"] .archive-item {
+  border-radius: 4px;
+  border-color: rgba(29, 29, 27, 0.16);
+}
+
+html[data-style="bloomberg"] .empty-state {
+  border-radius: 6px;
+  border: 1px solid rgba(29, 29, 27, 0.18);
+}
+
+html[data-style="bloomberg"] .pill-btn,
+html[data-style="bloomberg"] .fab-return {
+  border-radius: 4px;
+  background: var(--ink);
+  color: #FFF8F2;
+  border: 1px solid var(--ink);
+}
+
+html[data-style="bloomberg"] .fab-return {
+  box-shadow: var(--shadow-float);
+}
+
+html[data-style="bloomberg"] .site-footer {
+  border-top: 3px double rgba(29, 29, 27, 0.34);
+}
+
+/* Style Gallery & Toast — FT Broadsheet Chrome */
+html[data-style="bloomberg"] .style-gallery {
+  border-radius: 6px;
+  border-color: rgba(29, 29, 27, 0.28);
+  border-top: 3px solid var(--accent);
+}
+
+html[data-style="bloomberg"] .style-card {
+  border-radius: 4px;
+  border-color: rgba(29, 29, 27, 0.16);
+}
+
+html[data-style="bloomberg"] .style-auto-toggle,
+html[data-style="bloomberg"] .style-theme-pill,
+html[data-style="bloomberg"] .style-toast {
+  border-radius: 4px;
+}
+
+/* --------------------------------------------------------------------------
+   DARK MODE: Bloomberg Terminal Amber (#07080A + #FF8C00 + #38BDF8)
+   -------------------------------------------------------------------------- */
+html[data-style="bloomberg"][data-theme="dark"] {
+  --bg: #07080A;
+  --bg-elevated: #101216;
+  --bg-muted: #181C23;
+  --bg-subtle: #14171D;
+  --ink: #F2F4F8;
+  --ink-2: #B9C2CF;
+  --ink-3: #838E9F;
+  --line: #232830;
+  --line-strong: #323A46;
+  --accent: #FF8C00;
+  --accent-soft: rgba(255, 140, 0, 0.14);
+  --accent-ring: rgba(255, 140, 0, 0.45);
+
+  --term-cyan: #38BDF8;
+  --term-cyan-soft: rgba(56, 189, 248, 0.12);
+  --term-green: #22C55E;
+
+  --shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  --shadow-card-hover: 0 0 0 1px rgba(255, 140, 0, 0.4),
+    0 12px 28px -12px rgba(0, 0, 0, 0.85);
+  --shadow-float: 0 10px 30px -6px rgba(0, 0, 0, 0.85),
+    0 0 0 1px rgba(255, 140, 0, 0.45);
+
+  --badge-hot-bg: rgba(255, 140, 0, 0.17);
+  --badge-hot-fg: #FFA93A;
+  --badge-try-bg: rgba(56, 189, 248, 0.16);
+  --badge-try-fg: #67D5FF;
+  --badge-trend-bg: rgba(34, 197, 94, 0.16);
+  --badge-trend-fg: #4ADE80;
+  --badge-warn-bg: rgba(248, 113, 113, 0.17);
+  --badge-warn-fg: #FCA5A5;
+  --badge-fun-bg: rgba(148, 163, 184, 0.16);
+  --badge-fun-fg: #CBD5E1;
+
+  --play-bg: rgba(56, 189, 248, 0.08);
+  --play-bar: #38BDF8;
+  --caveat-bg: rgba(255, 140, 0, 0.09);
+  --caveat-bar: #FF8C00;
+}
+
+/* Hide paper grain for crisp digital terminal */
+html[data-style="bloomberg"][data-theme="dark"] .paper-grain {
+  opacity: 0;
+}
+
+html[data-style="bloomberg"][data-theme="dark"] .reading-progress {
+  height: 2.5px;
+  background: linear-gradient(90deg, #FF8C00 0%, #FFB042 75%, #38BDF8 100%);
+}
+
+/* Terminal Topbar */
+html[data-style="bloomberg"][data-theme="dark"] .topbar {
+  background: rgba(7, 8, 10, 0.94);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid #232830;
+  box-shadow: none;
+}
+
+html[data-style="bloomberg"][data-theme="dark"] .brand-mark {
+  width: 9px;
+  height: 9px;
+  border-radius: 1px;
+  background: var(--accent);
+  box-shadow: 0 0 10px rgba(255, 140, 0, 0.6);
+}
+
+html[data-style="bloomberg"][data-theme="dark"] .brand-name {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--ink);
+}
+
+html[data-style="bloomberg"][data-theme="dark"] .brand-sub {
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-size: 11.5px;
+  color: var(--term-cyan);
+  border-left-color: #232830;
+}
+
+html[data-style="bloomberg"][data-theme="dark"] .search-input {
+  border-radius: 4px;
+  border-color: #232830;
+  background: #101216;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+}
+
+html[data-style="bloomberg"][data-theme="dark"] .search-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(255, 140, 0, 0.22);
+}
+
+html[data-style="bloomberg"][data-theme="dark"] .search-kbd {
+  background: #181C23;
+  border-color: #323A46;
+  color: var(--accent);
+}
+
+html[data-style="bloomberg"][data-theme="dark"] .icon-btn {
+  border-radius: 4px;
+  border-color: #232830;
+  background: #101216;
+  color: var(--ink-2);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+}
+
+html[data-style="bloomberg"][data-theme="dark"] .icon-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: #161A20;
+}
+
+/* Terminal Masthead */
+html[data-style="bloomberg"][data-theme="dark"] .masthead {
+  padding-top: 0;
+  padding-bottom: 24px;
+  border-top: none;
+  border-bottom: 2px solid var(--accent);
+}
+
+html[data-style="bloomberg"][data-theme="dark"] .masthead-meta {
+  background: #101216;
+  border: 1px solid #232830;
+  border-radius: 4px;
+  padding: 8px 13px;
+  margin-bottom: 18px;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--ink-3);
+}
+
+html[data-style="bloomberg"][data-theme="dark"] .meta-issue {
+  color: var(--accent);
+}
+
+html[data-style="bloomberg"][data-theme="dark"] .meta-sep {
+  color: var(--term-cyan);
+  opacity: 0.85;
+}
+
+html[data-style="bloomberg"][data-theme="dark"] .masthead-title {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+html[data-style="bloomberg"][data-theme="dark"] .masthead-lead {
+  border-radius: 4px;
+  background: #101216;
+  border: 1px solid #232830;
+  border-left: 3px solid var(--accent);
+  box-shadow: var(--shadow-card);
+}
+
+html[data-style="bloomberg"][data-theme="dark"] .lead-label {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  letter-spacing: 0.12em;
+}
+
+html[data-style="bloomberg"][data-theme="dark"] .lead-text {
+  font-family: var(--font-sans);
+  font-size: clamp(15.5px, 1.8vw, 17.5px);
+  color: var(--ink);
+}
+
+/* Terminal Section Headers */
+html[data-style="bloomberg"][data-theme="dark"] .section-header {
+  border-bottom: 1px solid #232830;
+  padding-bottom: 12px;
+}
+
+html[data-style="bloomberg"][data-theme="dark"] .section-num {
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  color: #07080A;
+  background: var(--accent);
+  padding: 7px 9px;
+  border-radius: 3px;
+  margin-top: 3px;
+}
+
+html[data-style="bloomberg"][data-theme="dark"] .section-num.small {
+  font-size: 13.5px;
+  padding: 6px 8px;
+}
+
+html[data-style="bloomberg"][data-theme="dark"] .section-heading,
+html[data-style="bloomberg"][data-theme="dark"] .action-heading,
+html[data-style="bloomberg"][data-theme="dark"] .drawer-title {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+/* Terminal Function-Key Filter Pills */
+html[data-style="bloomberg"][data-theme="dark"] .filter-pill {
+  border-radius: 4px;
+  border-color: #232830;
+  background: #101216;
+  color: var(--ink-2);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+html[data-style="bloomberg"][data-theme="dark"] .filter-pill:hover {
+  border-color: var(--term-cyan);
+  color: var(--ink);
+  background: #161A21;
+}
+
+html[data-style="bloomberg"][data-theme="dark"] .filter-pill.is-active {
+  background: var(--accent);
+  color: #07080A;
+  border-color: var(--accent);
+  font-weight: 700;
+}
+
+/* Terminal Data Cards */
+html[data-style="bloomberg"][data-theme="dark"] .overview-card {
+  border-radius: 4px;
+  background: #101216;
+  border: 1px solid #232830;
+  box-shadow: var(--shadow-card);
+}
+
+html[data-style="bloomberg"][data-theme="dark"] .overview-card:hover {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-card-hover);
+}
+
+html[data-style="bloomberg"][data-theme="dark"] .card-num {
+  font-family: var(--font-mono);
+  color: var(--accent);
+  background: rgba(255, 140, 0, 0.12);
+  border: 1px solid rgba(255, 140, 0, 0.28);
+  padding: 1px 6px;
+  border-radius: 3px;
+}
+
+html[data-style="bloomberg"][data-theme="dark"] .cat-tag,
+html[data-style="bloomberg"][data-theme="dark"] .rec-badge {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  border-radius: 3px;
+}
+
+html[data-style="bloomberg"][data-theme="dark"] .cat-tag {
+  background: #181C23;
+  color: var(--ink-2);
+  border-color: #2A313C;
+}
+
+html[data-style="bloomberg"][data-theme="dark"] .star-btn.is-starred {
+  color: var(--accent);
+}
+
+html[data-style="bloomberg"][data-theme="dark"] .card-title,
+html[data-style="bloomberg"][data-theme="dark"] .deep-title {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+html[data-style="bloomberg"][data-theme="dark"] .card-take {
+  border-radius: 4px;
+  background: #14171D;
+  border: 1px solid #232830;
+  border-left: 2.5px solid var(--term-cyan);
+}
+
+html[data-style="bloomberg"][data-theme="dark"] .card-take-k {
+  color: var(--term-cyan);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+}
+
+html[data-style="bloomberg"][data-theme="dark"] .card-foot {
+  border-top-color: #232830;
+  color: var(--ink-3);
+}
+
+html[data-style="bloomberg"][data-theme="dark"] .card-jump {
+  color: var(--accent);
+}
+
+/* Bonus Banner & Divider */
+html[data-style="bloomberg"][data-theme="dark"] .bonus-banner {
+  border-radius: 4px;
+  background: #101216;
+  border: 1px solid #232830;
+  border-left: 3px solid var(--term-cyan);
+}
+
+html[data-style="bloomberg"][data-theme="dark"] .bonus-tag {
+  background: rgba(56, 189, 248, 0.16);
+  color: var(--term-cyan);
+  border: 1px solid rgba(56, 189, 248, 0.34);
+}
+
+html[data-style="bloomberg"][data-theme="dark"] .editorial-rule::before,
+html[data-style="bloomberg"][data-theme="dark"] .editorial-rule::after {
+  height: 1px;
+  border: none;
+  background: #232830;
+}
+
+html[data-style="bloomberg"][data-theme="dark"] .rule-ornament {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--term-cyan);
+}
+
+/* Terminal Deep Dive Panels */
+html[data-style="bloomberg"][data-theme="dark"] .deep-article {
+  border-radius: 4px;
+  background: #101216;
+  border: 1px solid #232830;
+  box-shadow: var(--shadow-card);
+}
+
+html[data-style="bloomberg"][data-theme="dark"] .deep-article.is-highlighted {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent), 0 0 28px rgba(255, 140, 0, 0.22);
+}
+
+html[data-style="bloomberg"][data-theme="dark"] .deep-head {
+  border-bottom-color: #232830;
+}
+
+html[data-style="bloomberg"][data-theme="dark"] .deep-index {
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-size: 14px;
+  color: #07080A;
+  background: var(--accent);
+  padding: 2px 7px;
+  border-radius: 3px;
+}
+
+html[data-style="bloomberg"][data-theme="dark"] .deep-block {
+  border-radius: 4px;
+  background: #14171D;
+}
+
+html[data-style="bloomberg"][data-theme="dark"] .deep-block.kind-detail {
+  background: transparent;
+}
+
+html[data-style="bloomberg"][data-theme="dark"] .deep-block.kind-play {
+  background: var(--play-bg);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  border-left: 3px solid var(--term-cyan);
+}
+
+html[data-style="bloomberg"][data-theme="dark"] .deep-block.kind-caveat {
+  background: var(--caveat-bg);
+  border: 1px solid rgba(255, 140, 0, 0.24);
+  border-left: 3px solid var(--accent);
+}
+
+html[data-style="bloomberg"][data-theme="dark"] .deep-block-label {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  letter-spacing: 0.04em;
+}
+
+html[data-style="bloomberg"][data-theme="dark"] code {
+  background: #181C23;
+  color: var(--term-cyan);
+  border: 1px solid rgba(56, 189, 248, 0.24);
+}
+
+html[data-style="bloomberg"][data-theme="dark"] .ext-link {
+  border-radius: 4px;
+  border-color: #2A313C;
+  background: #14171D;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+}
+
+html[data-style="bloomberg"][data-theme="dark"] .ext-link:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: #181C23;
+}
+
+/* Terminal TOC & Checklist */
+html[data-style="bloomberg"][data-theme="dark"] .toc-card {
+  border-radius: 4px;
+  background: #101216;
+  border: 1px solid #232830;
+  border-top: 2px solid var(--accent);
+}
+
+html[data-style="bloomberg"][data-theme="dark"] .toc-label {
+  color: var(--term-cyan);
+}
+
+html[data-style="bloomberg"][data-theme="dark"] .toc-link.is-active {
+  background: rgba(255, 140, 0, 0.14);
+  color: var(--accent);
+}
+
+html[data-style="bloomberg"][data-theme="dark"] .action-card {
+  border-radius: 4px;
+  background: #101216;
+  border: 1px solid #232830;
+  border-top: 2px solid var(--accent);
+}
+
+html[data-style="bloomberg"][data-theme="dark"] .action-item {
+  border-radius: 4px;
+  background: #14171D;
+  border: 1px solid #232830;
+}
+
+html[data-style="bloomberg"][data-theme="dark"] .action-item:hover {
+  background: #181C23;
+  border-color: #323A46;
+}
+
+html[data-style="bloomberg"][data-theme="dark"] .archive-drawer {
+  background: #101216;
+  border-left: 1px solid #232830;
+}
+
+html[data-style="bloomberg"][data-theme="dark"] .archive-item {
+  border-radius: 4px;
+  background: #14171D;
+  border-color: #232830;
+}
+
+html[data-style="bloomberg"][data-theme="dark"] .archive-item.is-current {
+  border-color: var(--accent);
+  background: rgba(255, 140, 0, 0.12);
+}
+
+html[data-style="bloomberg"][data-theme="dark"] .empty-state {
+  border-radius: 4px;
+  background: #101216;
+  border: 1px solid #232830;
+}
+
+html[data-style="bloomberg"][data-theme="dark"] .pill-btn,
+html[data-style="bloomberg"][data-theme="dark"] .fab-return {
+  border-radius: 4px;
+  background: var(--accent);
+  color: #07080A;
+  border: 1px solid var(--accent);
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+
+html[data-style="bloomberg"][data-theme="dark"] .site-footer {
+  border-top: 1px solid #232830;
+}
+
+/* Style Gallery & Toast — Bloomberg Terminal Chrome */
+html[data-style="bloomberg"][data-theme="dark"] .style-gallery {
+  border-radius: 4px;
+  background: #101216;
+  border-color: #232830;
+  border-top: 2px solid var(--accent);
+}
+
+html[data-style="bloomberg"][data-theme="dark"] .style-gallery-title {
+  font-family: var(--font-sans);
+  letter-spacing: -0.015em;
+}
+
+html[data-style="bloomberg"][data-theme="dark"] .style-card {
+  border-radius: 4px;
+  background: #14171D;
+  border-color: #232830;
+}
+
+html[data-style="bloomberg"][data-theme="dark"] .style-card.is-active {
+  border-color: var(--accent);
+  background: #181C23;
+}
+
+html[data-style="bloomberg"][data-theme="dark"] .style-card-check {
+  background: var(--accent);
+  color: #07080A;
+}
+
+html[data-style="bloomberg"][data-theme="dark"] .style-toast {
+  border-radius: 4px;
+  background: #101216;
+  border-color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+}
+
+/* Mobile Responsive Refinements (preserve <=390px safety & 40x40 hit areas) */
+@media (max-width: 720px) {
+  html[data-style="bloomberg"] .style-gallery {
+    border-radius: 8px 8px 0 0;
+  }
+
+  html[data-style="bloomberg"] .brand-name {
+    letter-spacing: 0.05em;
+  }
+
+  html[data-style="bloomberg"] .filter-pill {
+    min-height: 40px;
+    height: auto;
+    padding: 0 12px;
+  }
+
+  html[data-style="bloomberg"] .deep-article {
+    border-radius: 6px;
+  }
+
+  html[data-style="bloomberg"][data-theme="dark"] .deep-article {
+    border-radius: 4px;
+  }
+
+  html[data-style="bloomberg"][data-theme="dark"] .masthead-meta {
+    padding: 7px 10px;
+    gap: 6px 10px;
+    font-size: 11.5px;
+  }
+}

@@ -9,12 +9,78 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="themes/apple.css" />
+  <link rel="stylesheet" href="themes/google.css" />
+  <link rel="stylesheet" href="themes/binance.css" />
+  <link rel="stylesheet" href="themes/linear.css" />
+  <link rel="stylesheet" href="themes/notion.css" />
+  <link rel="stylesheet" href="themes/swiss.css" />
+  <link rel="stylesheet" href="themes/bloomberg.css" />
+  <link rel="stylesheet" href="themes/brutalist.css" />
+  <link rel="stylesheet" href="themes/kuma.css" />
+  <link rel="stylesheet" href="themes/taniguchi.css" />
+  <link rel="stylesheet" href="themes/hotelk5.css" />
+  <link rel="stylesheet" href="themes/suppose.css" />
+  <link rel="stylesheet" href="themes/supernormal.css" />
+  <link rel="stylesheet" href="themes/ninehours.css" />
   <script>
-    // Prevent light/dark flash before paint
+    // Prevent style and light/dark flash before first paint
     (function () {
-      var saved = localStorage.getItem("daily-brief-theme");
+      var validStyles = {
+        editorial: 1,
+        apple: 1,
+        google: 1,
+        binance: 1,
+        linear: 1,
+        notion: 1,
+        swiss: 1,
+        bloomberg: 1,
+        brutalist: 1,
+        kuma: 1,
+        taniguchi: 1,
+        hotelk5: 1,
+        suppose: 1,
+        supernormal: 1,
+        ninehours: 1
+      };
+      var darkDefaultStyles = {
+        binance: 1,
+        linear: 1,
+        bloomberg: 1
+      };
+      var savedStyle = null;
+      var savedTheme = null;
+      var autoThemePref = null;
+      try {
+        savedStyle = localStorage.getItem("daily-brief-style");
+        savedTheme = localStorage.getItem("daily-brief-theme");
+        autoThemePref = localStorage.getItem("daily-brief-style-auto-theme");
+      } catch (e) {}
+
+      var urlStyle = null;
+      try {
+        urlStyle = new URLSearchParams(window.location.search).get("style");
+      } catch (e) {}
+
+      var styleId =
+        (urlStyle && validStyles[urlStyle])
+          ? urlStyle
+          : ((savedStyle && validStyles[savedStyle]) ? savedStyle : "editorial");
+
+      document.documentElement.setAttribute("data-style", styleId);
+
+      var autoMatch = autoThemePref !== "false";
       var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-      var theme = saved || (prefersDark ? "dark" : "light");
+      var theme;
+      if (urlStyle && validStyles[urlStyle] && autoMatch && urlStyle !== savedStyle) {
+        theme = darkDefaultStyles[styleId] ? "dark" : "light";
+      } else if (savedTheme === "dark" || savedTheme === "light") {
+        theme = savedTheme;
+      } else if (autoMatch && styleId !== "editorial") {
+        theme = darkDefaultStyles[styleId] ? "dark" : "light";
+      } else {
+        theme = prefersDark ? "dark" : "light";
+      }
       document.documentElement.setAttribute("data-theme", theme);
     })();
   </script>
@@ -57,6 +123,29 @@
           <span class="archive-btn-label" id="current-date-pill">往期</span>
         </button>
 
+        <button
+          class="icon-btn style-trigger"
+          id="style-btn"
+          type="button"
+          aria-label="切换阅读风格"
+          aria-haspopup="dialog"
+          aria-expanded="false"
+          aria-controls="style-gallery"
+          title="切换阅读风格 (快捷键 [ / ])"
+        >
+          <span class="style-trigger-visual" aria-hidden="true">
+            <svg class="style-palette-icon" viewBox="0 0 20 20" fill="none">
+              <path d="M10 3a7 7 0 1 0 0 14h.9a2.1 2.1 0 0 0 1.48-3.59 1.35 1.35 0 0 1 .95-2.31H15a2 2 0 0 0 2-2A6.1 6.1 0 0 0 10 3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+              <circle cx="7.1" cy="8.6" r="1" fill="currentColor" />
+              <circle cx="10.1" cy="6.6" r="1" fill="currentColor" />
+              <circle cx="13.2" cy="8.2" r="1" fill="currentColor" />
+              <circle cx="6.8" cy="11.9" r="1" fill="currentColor" />
+            </svg>
+            <span class="style-trigger-dot" id="style-trigger-dot"></span>
+          </span>
+          <span class="style-btn-label" id="current-style-label">杂志内参</span>
+        </button>
+
         <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="切换明暗主题" title="切换明暗主题 (快捷键 T)">
           <span class="theme-icon-stage" aria-hidden="true">
             <svg class="theme-icon icon-sun" viewBox="0 0 20 20" fill="none">
@@ -88,6 +177,49 @@
     </div>
     <div class="drawer-body" id="archive-list"></div>
   </aside>
+
+  <!-- Style Gallery Modal -->
+  <div class="style-gallery-backdrop" id="style-gallery-backdrop" hidden></div>
+  <section
+    class="style-gallery"
+    id="style-gallery"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="style-gallery-title"
+    aria-hidden="true"
+    hidden
+  >
+    <div class="style-gallery-head">
+      <div class="style-gallery-title-group">
+        <div class="style-gallery-eyebrow">STYLE GALLERY · 15 THEMES</div>
+        <h2 class="style-gallery-title" id="style-gallery-title">选择阅读视觉风格</h2>
+      </div>
+      <div class="style-gallery-head-actions">
+        <label class="style-auto-toggle" for="style-auto-theme">
+          <input type="checkbox" id="style-auto-theme" checked />
+          <span class="style-switch-track" aria-hidden="true">
+            <span class="style-switch-thumb"></span>
+          </span>
+          <span class="style-auto-label">切换风格时自动匹配推荐明暗</span>
+        </label>
+        <button class="icon-btn style-gallery-close" id="style-gallery-close" type="button" aria-label="关闭风格画廊">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M5.5 5.5L14.5 14.5M14.5 5.5L5.5 14.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="style-gallery-grid" id="style-gallery-grid" role="listbox" aria-label="视觉风格列表"></div>
+    <div class="style-gallery-foot">
+      <span>快捷键 <kbd>[</kbd> <kbd>]</kbd> 极速轮换风格 · <kbd>T</kbd> 随时手动切换明暗</span>
+    </div>
+  </section>
+
+  <!-- Style Cycle Toast -->
+  <div class="style-toast" id="style-toast" role="status" aria-live="polite" aria-atomic="true">
+    <span class="style-toast-swatches" id="style-toast-swatches" aria-hidden="true"></span>
+    <span class="style-toast-text" id="style-toast-text"></span>
+  </div>
 
   <!-- Main Content -->
   <main class="page" id="top">
