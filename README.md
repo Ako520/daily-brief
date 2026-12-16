@@ -2,7 +2,8 @@
 
 一个零第三方依赖的个人情报工作流与多风格静态网页阅读器：每天早上 9:00（北京时间）自动拉取 15 个高信噪比聚合源、跨天去重、按个人口味画像深度撰写「上浅下深」双层简报，并自动编译部署到 GitHub Pages。
 
-- **在线阅读（GitHub Pages）**：[https://ako520.github.io/daily-brief/](https://ako520.github.io/daily-brief/)
+- **在线阅读（推荐 · Cloudflare 专属域名）**：[https://brief.flowfx.net](https://brief.flowfx.net)
+- **备用地址（GitHub Pages）**：[https://ako520.github.io/daily-brief/](https://ako520.github.io/daily-brief/)
 
 ## 15 套精选视觉风格画廊（均支持明 / 暗双模式）
 
