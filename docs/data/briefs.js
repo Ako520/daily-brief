@@ -1,7 +1,534 @@
 window.__DAILY_BRIEF_DATA__ = {
-  "generatedAt": "2026-12-30T01:04:44.036058+00:00",
-  "totalIssues": 12,
+  "generatedAt": "2026-12-31T01:04:29.773852+00:00",
+  "totalIssues": 13,
   "issues": [
+    {
+      "date": "2026-12-31",
+      "issueNumber": 13,
+      "title": "每日 AI · 科技 · GitHub 简报（2026-12-31 · 第 13 期）",
+      "lead": "2026 年收官之日，AI 正在以最硬核的方式重写“安全底线”与“工程基础设施”——安全与大厂暗战侧，**NSA 与 CISA/NIST** 罕见点名 **`P-256`、`Ed25519`、DSA** 等互联网基石算法面临 AI 辅助经典数学攻击，催促加速迁往后量子密码（PQC）；**SpaceX** 被曝暗中“蒸馏” Anthropic 模型训练 Grok 逾一年，而 **Anthropic** 刚拦截了一波类似 Google 失窃案的圣诞入侵；与此同时，硅谷跨年经济账算清 **2026 年 Token 消耗涨 50 倍、收入仅涨 6 倍** 的“智能通缩”现实，叠加 Nvidia 收紧担保，高杠杆 **Neocloud** 即将迎来 2027 大考。开源与硬核工程侧同样火力全开：Rust 写进 UEFI 预驱动层的“老黄刀法回退器” **`nv-uefi-unlocker`** 直接给 RTX 16/20/30/40 解锁被屏蔽核心与 AI 算力；**`cursor/plugins`** 借 `continual-learning` 自动把聊天记录沉淀进跨工具 `AGENTS.md`；**面壁 OpenBMB** 双发无分词器 2B 开源语音 **`VoxCPM2`** 与全双工桌面搭档 **`CPM-o Desktop`**；**`Firecrawl`** 进化出 11MB 内存单文件本地引擎与一手结构化知识库 **`Alexandria`**；**`Hermes Agent`** 让自托管 Agent 在电脑与手机 Telegram 间边用边进化；**`Droidmony`** 则让安卓手机免 Root 免虚拟机直跑华为鸿蒙 7 与桌面版，给“免虚拟机跑万物”三部曲画上硬核句号。",
+      "bonus": "**Coinbase 圣诞节惨遭 8,750 万美元自有资金失窃**——黑客潜伏链上测试逾半年，利用 Solana 充值校验未检查“单笔交易内代币账户所有权变更”的逻辑漏洞在 54 个账号连刷 298 笔假充值，好在独立余额监控 8 分钟内报警止血且未波及客户资金（[Techmeme](https://www.techmeme.com/261230/p33#a261230p33)）；**浏览器战争久违反转**：Mozilla CEO 透露 Firefox 靠欧盟 DMA 浏览器选择屏净增 **800 万+** 用户（同时被 Win11 强推 Edge 弹窗抢走 100 万），瞄准 2027 年营收破 8 亿美元（[Techmeme](https://www.techmeme.com/261230/p27#a261230p27)）；**中国芯片股港股收官狂飙**：存储芯片商 XTX 首日暴涨 114%、AI 芯片设计商 CVA Innovation 涨 110%，收官香港 2010 年以来最大 IPO 年（[Techmeme](https://www.techmeme.com/261230/p30#a261230p30)）；**海外监管密集落地**：美国联邦法官驳回 Google/Meta/TikTok 叫停加州 16 岁以下防沉迷法（1 月 1 日生效，[Techmeme](https://www.techmeme.com/261230/p34#a261230p34)），Snap 以最高 **5 亿美元**与 39 州和解青少年安全诉讼并加入每日 90 分钟上限（[Techmeme](https://www.techmeme.com/261230/p24#a261230p24)），特朗普签署《Death Bets Act》禁止预测市场开设战争、暗杀与个人死亡盘口（[Techmeme](https://www.techmeme.com/261230/p28#a261230p28)）；**大厂砍功能预警**：Google 发邮件通知将于 1 月 31 日直接从 Pixel 10/11 移除发布时大吹特吹的 Camera Coach AI 拍照指导功能（[The Verge](https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature)）；**值得收藏的开源与效率新品**：Go 语言演进为“Agent-native 上下文数据库”的老牌爆款 **[infiniflow/ragflow](https://github.com/infiniflow/ragflow)**（★97.2k，+635）、让 AI Agent 按口远程重启单个卡死 USB 设备的硬核硬件 **[AI USB Hub](https://www.producthunt.com/products/ai-usb-hub)**、为每个 Coding Agent / Git Worktree 配独立云开发机的 **[Tesser](https://www.producthunt.com/products/tesser-2)**、一条链接共享实时 Coding Agent 会话的 **[Remote for Aware Sessions](https://www.producthunt.com/products/aware-10)**、少数派推荐的全局 Vim/Emacs 光标移动工具 **[TypingVE](https://sspai.com/post/121562)**、让 The Verge 编辑对彩色墨水屏改观的 **[SwitchBot AI Art Frame 2](https://www.theverge.com/tech/1056125/switchbot-e-ink-ai-art-frame-2-hands-on)**，以及东京新宿站用带卡通眼睛的“自动驾驶垃圾桶”在无 GPS 地下人流里低风险采集避障数据的奇思实验（[BestBlogs](https://www.bestblogs.dev/status/2138425401223610859?utm_source=rss&utm_medium=feed&utm_campaign=resources&entry=rss_article_item)）。",
+      "readingMinutes": 21,
+      "itemCount": 10,
+      "items": [
+        {
+          "number": 1,
+          "title": "NSA 等美国五大机构拉响密码学最高警报：点名 `P-256`、`Ed25519`、DSA 等面临 AI 辅助数学攻击，催促加速切向后量子密码（PQC）",
+          "categoryTag": "安全预警 · 互联网加密基石",
+          "categoryGroup": "科技与趋势",
+          "badge": "🔥 必看",
+          "badgeTone": "hot",
+          "what": "NSA 联合 CISA、NIST、ODNI 与 ONCD 正式公布受前沿 AI 实验室“经典数学弱点发现”波及的加密算法清单——将 **DSA、老旧 Diffie-Hellman 组、椭圆曲线双线性配对密码**列为需“立即缓解”的最高危项，并明确点名支撑 HTTPS/TLS 与 SSH 的 **`P-256`** 与 **`Ed25519`**（除 P-384/P-521 外的素数域椭圆曲线）需加快淘汰并切往 **ML-KEM / ML-DSA** 等后量子密码标准。",
+          "solves": "打破了“加密体系只怕未来量子计算机”的思维惯性——官方明确强调这次逼近的是**无需量子计算机、低算力即可落地的 AI 辅助经典数学突破**，NIST 同步收紧新系统对 `P-256`/`Ed25519` 的准入窗口至 **2027 年底**。",
+          "take": "**2026 年压轴级底层安全大地震**；短期内无需连夜全网停服换密钥，但 2027 年起新建核心服务、CA 证书体系与长期归档加密设计，务必把 **P-384 过渡 + PQC 混合模式**提上排期。",
+          "id": "2026-12-31-item-1",
+          "deepTitle": "NSA 等美国五大机构拉响密码学最高警报：点名 `P-256`、`Ed25519`、DSA 等面临 AI 辅助数学攻击，催促加速切向后量子密码（PQC）",
+          "sections": [
+            {
+              "label": "到底怎么样（核心细节）",
+              "kind": "detail",
+              "points": [
+                "**从“模糊警告”到“精准点名”**：继 12 月 2 日发布首份隐晦预警（披露 OpenAI、Anthropic 等前沿实验室用未公开模型在传统公钥密码体系中发现了新的数学弱点）后，**NSA** 于 12 月 30 日联合 **CISA、NIST、ODNI、ONCD** 正式点名受影响算法家族，彻底引爆密码学与安全运维圈。",
+                "**分级风险清单直指互联网核心底座**：",
+                "**最高危 · 立即缓解（Immediate Mitigation）**：老旧数字签名标准 **DSA**、已废弃的 **Diffie-Hellman 参数组**（如部分传统 IKE 组），以及广泛应用于区块链验证节点与前沿密码协议的**椭圆曲线双线性配对密码（Pairing-Based Cryptography）**——官方直指其已暴露在低算力 AI 辅助攻击风险之下；",
+                "**高紧迫 · 加速淘汰迁移**：除 `P-384` 与 `P-521` 外的素数域椭圆曲线全部被点名，首当其冲的就是支撑全网 HTTPS/TLS、数字证书与网银的 **`P-256`（ECDH/ECDSA）**，以及几乎所有开发者每天都在用的 SSH 密钥与代码签名主力 **`Ed25519`**。",
+                "**不是量子计算机，而是 AI 驱动的经典数学捷径**：官员明确强调，此次威胁**无需等待实用化量子计算机问世**，而是借助 AI 发现的新型经典低资源数学突破，直接撼动了部分传统复杂度假设。NIST 随之大幅压缩过渡时间表——明确释放硬性信号，拟在 **2027 年 12 月 31 日后停止批准新系统采用 `P-256` 和 `Ed25519`**；更大位宽的 **`P-384` / `P-521`** 暂未列入立即高危名单，被作为通往 NIST 后量子密码标准（**ML-KEM** 密钥封装、**ML-DSA** 数字签名）的短期过渡桥梁。"
+              ]
+            },
+            {
+              "label": "潜在玩法 & 能解决什么问题",
+              "kind": "play",
+              "points": [
+                "**立即盘点个人与团队基础设施的“加密债”清单**：",
+                "**旧协议优先清零**：立刻排查自家服务器、VPN（IPsec/IKE）、老旧 Git/SSH 配置以及 Web3/分布式节点里是否还在跑 **DSA、老旧 DH 组或配对密码**，这类高危项必须第一时间下线替换；",
+                "**SSH 与 TLS 做好 2027 迁移路线图**：日常 OpenSSH（9.9+/10.x）已默认支持混合后量子密钥交换（如 `mlkem768x25519-sha256`），Nginx/Cloudflare/Caddy 等边缘网关也可开启 TLS 1.3 PQC 混合密钥交换；规划新签名密钥和 CA 证书时，提前评估 **`P-384` 过渡**与 **ML-DSA** 兼容性。",
+                "**警惕“先窃取、后解密（Harvest Now, Decrypt Later）”时间窗大幅前移**：过去大家以为核心密文至少还能扛 5–10 年等量子计算机成熟，如今 AI 辅助数学突破把这条倒计时直接拉近到肉眼可见的 1–2 年尺度。"
+              ]
+            },
+            {
+              "label": "务实看法 & 避坑点",
+              "kind": "caveat",
+              "points": [
+                "**冷静区分“立即要修”与“按节奏迁移”，别被恐慌情绪带偏**：现阶段全网 HTTPS 证书与 GitHub `Ed25519` SSH 密钥并没有在今天早上瞬间被公开脚本秒破（官方并未公开具体数学攻击细节，且把 `P-256`/`Ed25519` 放在 2027 年底的新用截止窗口而非“今日断网”）。最理性的动作是：**今天先消灭 DSA/旧 DH，本月内把生产边缘网关与 SSH 客户端升级到支持 PQC 混合密钥交换的新版本，把 2027 年的证书/签名升级正式写入架构路线图**。"
+              ]
+            }
+          ],
+          "links": [
+            {
+              "label": "The NSA names cryptographic algorithms vulnerable to AI-assisted discoveries, including P-256 and Ed25519",
+              "url": "https://www.techmeme.com/261230/p32#a261230p32"
+            },
+            {
+              "label": "US agencies call DSA, deprecated DH groups, and pairing-based cryptography the most vulnerable",
+              "url": "https://www.techmeme.com/261230/p35#a261230p35"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "title": "SpaceX 被曝暗中用 Anthropic 模型“蒸馏”训练 Grok 逾一年；圣诞攻防续集：Anthropic 拦截同类入侵，Google 权重去向仍成谜",
+          "categoryTag": "AI 大厂 · 攻防与模型暗战",
+          "categoryGroup": "模型与工程",
+          "badge": "🔥 必看",
+          "badgeTone": "hot",
+          "what": "《纽约时报》披露 SpaceX 工程师在过去一年多里暗中抓取 Anthropic Claude 的代码推理轨迹用于“蒸馏”训练 xAI 的 Grok，被封号后一度改用个人号和第三方加密开发工具绕道，直至近期 SpaceX 与特斯拉员工访问被全面切断（马斯克发帖反击称样本量相比 130 万亿 Token 微不足道，并称是自己主动断联且特斯拉已签长期协议）；另一边，路透社披露 **Anthropic** 圣诞期间同样遭遇类似 Google 失窃案的入侵企图但已成功拦截、零失窃，而业内专家 **Helen Toner** 公开喊话 Google 至今未明确否认 Gemini 4 权重被盗。",
+          "solves": "把前沿实验室之间“明面拼算力、暗面防蒸馏与防窃密”的赤裸博弈摆上台面——一边是友商间围绕代码推理数据的猫鼠游戏，一边是同一批黑客手法直扑头部实验室。",
+          "take": "结合前两天 Anthropic 突然给 macOS 客户端加 `umber-finch` 硬件指纹风控，**现在一切都对上号了**——顶级模型的“高质量推理轨迹”已成为比芯片更敏感的战略矿产，2027 年各家 API 反抓取与企业风控只会更严苛。",
+          "id": "2026-12-31-item-2",
+          "deepTitle": "SpaceX 被曝暗中用 Anthropic 模型“蒸馏”训练 Grok 逾一年；圣诞攻防续集：Anthropic 拦截同类入侵，Google 权重去向仍成谜",
+          "sections": [
+            {
+              "label": "到底怎么样（核心细节）",
+              "kind": "detail",
+              "points": [
+                "**SpaceX × Anthropic 持续逾一年的“蒸馏猫鼠游戏”**：《纽约时报》重磅调查称，马斯克旗下的 SpaceX 工程师在过去一年多时间里，暗中借助 Anthropic Claude 的分步编程响应与输出轨迹进行**模型蒸馏（Distillation）**，用以提升 xAI 旗下 **Grok** 的代码与复杂任务能力，涉及数百名参与数据训练项目的员工，明显违背 Anthropic 的服务条款。",
+                "**层层绕道与全面断交**：报道描绘了一场持续升级的攻防——Anthropic 察觉异常并收紧 SpaceX 访问后，工程师转而通过个人账号乃至第三方加密开发者工具（如 Blackbox AI）继续拉取数据；直到 Anthropic 发现 SpaceX 内部类似“Grok Bot”的路由工具正系统性提取 Claude 处理复杂计算任务的结构化路径，上个月双方关系彻底摊牌，SpaceX 与特斯拉内部员工访问 Anthropic 工具的通道被紧急关闭。",
+                "**马斯克强硬回击**：马斯克随即在 X 上猛烈炮轰《纽约时报》，但并未直接否认曾出现过 Anthropic 数据，而是淡化其作用——称 Grok 基于约 **130 万亿 Token** 训练，“微不足道的一点 Anthropic 代码样本毫无意义”；并反称是**自己主动掐断访问**（因涉及“污染数据”及数据所有权纠纷），数日内即已解决，且特斯拉已与 Anthropic 签署了长期使用协议。",
+                "**圣诞黑客战线的鲜明对比**：就在前一天 Google 证实圣诞期间 `Gemini 4 Carbon / Hydrogen` 代码遭窃并惊动 FBI 后，路透社今日披露 **Anthropic 同期也探测并成功拦截了与 Google 遭遇手法高度相似的入侵企图**，没有任何源码、客户数据或模型权重外泄。与此同时，前 OpenAI 董事、安全政策学者 **Helen Toner**（经 Simon Willison 转发热议）公开点破 Google 公告的致命模糊点：**“如果 Google 的模型权重没有被盗，应该立刻斩钉截铁地澄清；目前这份含糊其辞的声明听起来反而像是权重真的被偷了。”**"
+              ]
+            },
+            {
+              "label": "潜在玩法 & 能解决什么问题",
+              "kind": "play",
+              "points": [
+                "**看懂大厂 API 风控突然飙升的底层动因**：为什么这两天 Anthropic 先是给 macOS 客户端塞进采集 37 项设备指纹 + 绑定 Secure Enclave 的 `umber-finch`，又强硬修改 Opus 5.6 API 留存策略？原因一目了然——无论是国家级/团伙级黑客盗代码，还是同行借助第三方中转/个人号套壳大规模蒸馏，都让实验室进入了全面战时戒备状态。",
+                "**开发与合规自查**：企业或个人团队在做多模型对比评测、自动化代理或路由层时，务必注意区分**“正常业务调用/评估”与“把闭源模型输出喂给竞品微调/蒸馏”**，后者一旦触发厂商风控极易导致整个组织账号连坐封禁。"
+              ]
+            },
+            {
+              "label": "务实看法 & 避坑点",
+              "kind": "caveat",
+              "points": [
+                "马斯克“130 万亿 Token 里那点数据不值一提”的说法听听就好——做过大模型后训练（Post-training / RL）的工程师都清楚，**预训练拼的是万亿级体量，但决定 Coding Agent 好不好用的往往就是几万到几十万条顶尖高质量思维链与工具调用轨迹**，这正是各家互相死防蒸馏的真正命门。至于 Google 失窃案，在官方正式白纸黑字否认“权重外泄”之前，这颗定时炸弹的悬念还没落地。"
+              ]
+            }
+          ],
+          "links": [
+            {
+              "label": "SpaceX covertly used Anthropic's models to train Grok for over a year",
+              "url": "https://www.techmeme.com/261230/p26#a261230p26"
+            },
+            {
+              "label": "Anthropic detected and foiled attempts to break into its systems similar to Google's",
+              "url": "https://www.techmeme.com/261230/p29#a261230p29"
+            },
+            {
+              "label": "Simon Willison · Quoting Helen Toner",
+              "url": "https://simonwillison.net/2026/Dec/30/helen-toner/"
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "title": "“老黄刀法回退器” `nv-uefi-unlocker` 爆火 GitHub（★5,890，+1,170）：Rust 写进 UEFI 预驱动层，为 RTX 16/20/30/40 无刷写解锁 AI 算力与屏蔽核心",
+          "categoryTag": "GitHub 爆款 · 硬件底层黑客",
+          "categoryGroup": "GitHub 开源",
+          "badge": "🧪 值得上手",
+          "badgeTone": "try",
+          "what": "开发者 `physicsdolphin` 用 Rust 编写的 UEFI 预驱动解锁工具 **[physicsdolphin/nv-uefi-unlocker](https://github.com/physicsdolphin/nv-uefi-unlocker)**，通过 U 盘在操作系统和 NVIDIA 驱动加载前注入 `falcgen` 微码载荷，直接解除 GeForce 显卡在 AI/Tensor 算力上的软限速、优化 ReBAR，甚至能把仅靠微码屏蔽（而非激光物理熔断）的 **GPC/TPC 计算单元重新“开核”**（12 月 29 日刚开启 16/20/40 全系开核大赛）。",
+          "solves": "直击 NVIDIA 消费级显卡“同芯片靠刀法锁算力/锁核心”的痛点，且**不刷写 VBIOS 闪存、关机冷启动即完全复原**，相比传统硬刷 BIOS 变砖风险大幅降低，部分本地 AI 推理（如 ComfyUI/TensorRT）实测提速显著。",
+          "take": "**年度最硬核的底层极客玩具**，手头有吃灰的 RTX 20/30/40 Windows/Linux 本地算力机极适合拿来折腾；但必须关闭主板 Secure Boot（会撞联机游戏内核反作弊与 BitLocker），且能否开出隐藏核心全看芯片体质“抽奖”。",
+          "id": "2026-12-31-item-3",
+          "deepTitle": "“老黄刀法回退器” `nv-uefi-unlocker` 爆火 GitHub（★5,890，+1,170）：Rust 写进 UEFI 预驱动层，为 RTX 16/20/30/40 无刷写解锁 AI 算力与屏蔽核心",
+          "sections": [
+            {
+              "label": "到底怎么样（核心细节）",
+              "kind": "detail",
+              "points": [
+                "**在驱动醒来前“劫持”并解放显卡**：今天冲上 GitHub Trending 前列的 **[physicsdolphin/nv-uefi-unlocker](https://github.com/physicsdolphin/nv-uefi-unlocker)**（作者戏称“老黄刀法回退器”）是一款纯 **Rust** 编写的 UEFI DXE 阶段预驱动解锁工具，兼容 **Windows、Linux 与 Hackintosh** 等一切支持 EFI 引导的系统，覆盖 **GTX 16、RTX 20（Turing）、RTX 30（Ampere）与 RTX 40（Ada）**全系多数型号。",
+                "**硬核底层利用链**：工具制作在 FAT32 U 盘中，在主板启动进入操作系统和 NVIDIA 官方驱动加载之前，按 `SEC2 scrubber -> FWSEC/WPR2 绕过 -> signed Booter -> falcgen 任意特权微码（PLM）载荷` 链条在内存中即时给 GPU 微码打补丁。",
+                "**实打实能解锁什么**：",
+                "**解除 AI / Tensor 吞吐软限速**：早先爆火的核心卖点便是打破 NVIDIA 对消费级 GeForce 卡人为施加的半速 Tensor/AI 算力限制，在 Stable Diffusion、ComfyUI、TensorRT 等本地推理场景中部分型号可获得 **50%–75%+** 的算力释放；",
+                "**“开核”唤醒隐藏 GPC / TPC**：对于 NVIDIA 仅靠微码/配置屏蔽而非物理激光熔断的芯片（如部分被砍规格的次旗舰或移动端型号），工具可重新激活沉睡的 SM/CUDA 核心（如把部分 RTX 4080 拉近 4080 Super 规格），作者更在 **12 月 29 日**高调启动“16/20/40 全系开核大赛”；",
+                "**ReBAR 强化**：在老主板或受限环境下强制打开/调优 Resizable BAR。",
+                "**非持久化设计（不刷 VBIOS）**：所有修改仅驻留当次上电状态，**完全不写入显卡闪存芯片**，关机冷启动后自动彻底恢复原厂出厂状态。"
+              ]
+            },
+            {
+              "label": "潜在玩法 & 能解决什么问题",
+              "kind": "play",
+              "points": [
+                "**榨干老旧或副机 NVIDIA 显卡的本地 AI 潜力**：如果你手头有配备 RTX 30/40 系列显卡的 Windows 或 Linux 开发工作站（尤其是专门用于跑本地 ComfyUI 出图、语音合成或量化小模型推理的纯算力副机），花 10 分钟做个 U 盘就能免费验一验手里的卡是不是被“刀法”藏了算力或核心。",
+                "**零刷机风险做硬件极限探索**：过去玩家想解限速或跨刷高阶型号 VBIOS 动辄面临黑屏变砖、买编程器救砖的惨剧，UEFI 内存注入把试错成本降到了前所未有的低位。"
+              ]
+            },
+            {
+              "label": "务实看法 & 避坑点",
+              "kind": "caveat",
+              "points": [
+                "爽归爽，**四条避坑红线动手前必须看清**：① **必须关闭 BIOS 的 Secure Boot**，这会导致依赖内核反作弊的联机网游（如 Valorant/部分反作弊驱动）拒登，且 Windows 开启了 **BitLocker 磁盘加密**的机器务必提前备份恢复密钥，否则关 Secure Boot 会直接锁盘；② **全靠芯片体质“抽奖”**——如果工厂已用激光物理烧断了故障核心（laser-fused），软件不可能无中生有，且开出原本因瑕疵被屏蔽的核心后必须跑烤机稳定性测试防花屏死机；③ 每次冷开机都需要经由 U 盘引导一次，适合长开不关机的本地 AI 算力机，不太适合频繁开关机打网游的主力机；④ 暂不支持更新的架构或更老的 Pascal 显卡，先去仓库 `docs/compatibility.md` 对型号再动手。"
+              ]
+            }
+          ],
+          "links": [
+            {
+              "label": "physicsdolphin/nv-uefi-unlocker",
+              "url": "https://github.com/physicsdolphin/nv-uefi-unlocker"
+            }
+          ]
+        },
+        {
+          "number": 4,
+          "title": "Cursor 开源官方插件规范与仓库 `cursor/plugins`（★32,689，+2,574）：`.cursor-plugin` 统一打包 Skills/Hooks/MCP，`continual-learning` 自动把聊天沉淀进 `AGENTS.md`",
+          "categoryTag": "AI 工程 · Coding Agent 插件生态",
+          "categoryGroup": "AI 工具与 Agent",
+          "badge": "🔥 必看",
+          "badgeTone": "hot",
+          "what": "Cursor 官方开源的插件标准与市场仓库 **[cursor/plugins](https://github.com/cursor/plugins)**，用标准化的 `.cursor-plugin/plugin.json` 清单把 Skills、Rules、Hooks、Subagents 与 MCP 服务器打包成独立目录；其中爆火的官方插件 **`continual-learning`** 会在会话结束后增量扫描 `.jsonl` 聊天记录，自动提炼高频偏好与项目决策并回写进跨工具通用的 **`AGENTS.md` / `CLAUDE.md`**。",
+          "solves": "根治 Coding Agent “每次开新会话都失忆、反复纠正同一套编码规范”的老毛病，同时推动插件清单格式在 Cursor、Claude Code、Codex、Gemini 等多工具间进一步趋同。",
+          "take": "**哪怕你日常主力用的是 Antigravity 或 Claude Code，`continual-learning` 这套“Hook + 增量扫描 Transcript + 自动维护 `AGENTS.md`”的工程范式也完全值得立刻抄作业**。",
+          "id": "2026-12-31-item-4",
+          "deepTitle": "Cursor 开源官方插件规范与仓库 `cursor/plugins`（★32,689，+2,574）：`.cursor-plugin` 统一打包 Skills/Hooks/MCP，`continual-learning` 自动把聊天沉淀进 `AGENTS.md`",
+          "sections": [
+            {
+              "label": "到底怎么样（核心细节）",
+              "kind": "detail",
+              "points": [
+                "**把 Coding Agent 扩展能力做成标准“可移植插件包”**：Cursor 官方开源的 **[cursor/plugins](https://github.com/cursor/plugins)** 今日狂揽 **+2,574 Star** 登顶 GitHub Trending。仓库定义了统一的插件规范——每个插件都是一个独立目录，核心是 **`.cursor-plugin/plugin.json`** 清单文件，将 **Skills、Rules、Hooks、Subagents 与 MCP Servers** 一站式打包分发，方便开发者、框架方与 SaaS 工具商向插件市场发布标准化扩展。",
+                "**明星官方插件 `continual-learning` 让人眼前一亮**：由 Eric Zakariasson 打造的 **`continual-learning`** 插件精准戳中了所有重度 AI 编程用户的痛点——它利用会话停止钩子（Hook）与后台 Agent，**增量扫描过往对话记录（`.jsonl` transcript）**，自动抽取出高信噪比、跨会话仍有价值的事实、个人反复强调的偏好与仓库架构决策，然后自动整理并写入 **`AGENTS.md`**（原生被 Cursor、Copilot、Codex、Gemini 等通用读取）以及 **`CLAUDE.md`**。",
+                "**配套官方插件矩阵**：仓库里还首发了面向技能梳理与复盘的 `teaching` 以及一批常见开发工具与 SaaS 集成模板，清晰展示了“一个高完成度的现代 Agent 插件该长什么样”。"
+              ]
+            },
+            {
+              "label": "潜在玩法 & 能解决什么问题",
+              "kind": "play",
+              "points": [
+                "**彻底终结“手写又懒得维护的 `AGENTS.md`”困境**：很多团队兴致勃勃写了一版 `AGENTS.md`，过两周代码改了、坑踩了一堆，文件却再也没更新。`continual-learning` 把“事后人工补文档”变成了“对话结束自动提炼高价值避坑条目”，让 Agent 在你越用越久的过程中真正变顺手。",
+                "**跨生态直接复用设计思路**：即使你的主力环境是 **Antigravity** 或 **Claude Code**，这套插件的目录编排（Skills + Stop Hook + Transcript 增量提取）也完全开放可读，花 5 分钟翻一遍 `continual-learning` 的源码与 Prompt，就能轻松移植成自己本地工作区的自动记忆维护脚本。"
+              ]
+            },
+            {
+              "label": "务实看法 & 避坑点",
+              "kind": "caveat",
+              "points": [
+                "自动往 `AGENTS.md` 写记忆最怕犯两个错：**一是噪音膨胀**（把一次性临时排错当成永久铁律写进去，导致后续上下文越来越臭长、模型变笨），**二是越权写错规则**。建议开启类似持续学习插件时，给 `AGENTS.md` 加上 Git Diff 定期人工审阅（或设严格条数上限），只保留真正复用率高的硬规则，定期给记忆做减法。"
+              ]
+            }
+          ],
+          "links": [
+            {
+              "label": "cursor/plugins",
+              "url": "https://github.com/cursor/plugins"
+            }
+          ]
+        },
+        {
+          "number": 5,
+          "title": "面壁 OpenBMB 开源语音双响炮：无分词器 2B 开源 TTS `VoxCPM2`（★46,717）+ 全双工桌面搭档 `CPM-o Desktop`，支持文字捏声、48kHz 输出与随时打断对话",
+          "categoryTag": "AI 模型与产品 · 开源端侧语音",
+          "categoryGroup": "GitHub 开源",
+          "badge": "🧪 值得上手",
+          "badgeTone": "try",
+          "what": "OpenBMB 开源的 **[VoxCPM2](https://github.com/OpenBMB/VoxCPM)**（Apache-2.0 协议）是一款 2B 参数、**无离散分词器（Tokenizer-Free）**的端到端扩散自回归语音合成模型，基于 200 万+ 小时语料支持 **30 种语言及中文方言**、无需参考音频直接“文字捏声（Voice Design）”、高保真音色克隆与原生 **48kHz** 录音棚级音质；同日登上 Product Hunt 的 **[CPM-o Desktop](https://www.producthunt.com/products/minicpm-4-0)**（基于 MiniCPM-o 5.5）则让你边共享屏幕、边随时插嘴打断与全双工 AI 对话，还能共享记忆直接调度后台的 Claude Code / Codex 干活。",
+          "solves": "昨天 Telegram 的 `TinyASR` 补齐了“本地听”，今天 `VoxCPM2` + `CPM-o Desktop` 直接把“本地说”和“边干活边自然插话协同”的开源拼图彻底补全。",
+          "take": "**Apache-2.0 商用友好 + 原生 vLLM / OpenAI 兼容流式接口**让 `VoxCPM2` 成为目前开源语音合成的顶级优选；做本地语音 Agent、播客配音或想体验“动口指挥 Coding Agent”的强烈推荐上手。",
+          "id": "2026-12-31-item-5",
+          "deepTitle": "面壁 OpenBMB 开源语音双响炮：无分词器 2B 开源 TTS `VoxCPM2`（★46,717）+ 全双工桌面搭档 `CPM-o Desktop`，支持文字捏声、48kHz 输出与随时打断对话",
+          "sections": [
+            {
+              "label": "到底怎么样（核心细节）",
+              "kind": "detail",
+              "points": [
+                "**`VoxCPM2`：抛弃离散分词器的 2B 语音合成怪兽**：面壁智能 / OpenBMB 开源的 **[OpenBMB/VoxCPM](https://github.com/OpenBMB/VoxCPM)**（★46,717，**Apache-2.0 协议**）推出重磅大版本 **VoxCPM2**。它直接绕开传统 TTS 先把语音压成离散 Audio Token 带来的信息折损，依托 MiniCPM-4 底座采用**端到端扩散自回归（Diffusion Autoregressive）架构**直接生成连续语音表征，训练数据超过 **200 万小时**。",
+                "**四大核心能力全线拉满**：",
+                "**30 国语言 + 中文方言免标签直出**：原生支持中、英、日、法、德、西、阿等 30 种语言及多种中文方言，无需手动贴语种标签；",
+                "**Voice Design 文字捏声**：无需任何参考录音，只需用自然语言描述“年龄、性别、语调、情绪与语速”，即可凭空捏出全新定制声线；",
+                "**可控/极致音色克隆**：给一段短音频即可高还原度克隆声线，并支持在克隆基础上二次微调情绪风格或做无缝续读；",
+                "**原生 48kHz 录音棚级音质 + 生产级加速**：通过 AudioVAE V2 非对称架构直出 48kHz 高解析音频（无需外挂超分），原生支持流式生成、**vLLM / vLLM-Omni 加速**并直接暴露 **OpenAI 兼容 API**。",
+                "**`CPM-o Desktop`：边看屏幕、边随时打断的桌面全双工搭档**：同日亮相 Product Hunt 的 **[CPM-o Desktop](https://www.producthunt.com/products/minicpm-4-0)** 是面向 **MiniCPM-o 5.5** 全双工全模态模型的开源桌面应用——支持实时音视频交互与屏幕共享，**支持人类对话式的随时插嘴打断**，更酷的是它支持通过共享记忆直接编排后台的 **Claude Code 或 Codex**，实现真正的“你在电脑前干活，边聊边让后台 Agent 写代码”。"
+              ]
+            },
+            {
+              "label": "潜在玩法 & 能解决什么问题",
+              "kind": "play",
+              "points": [
+                "**凑齐“100% 本地闭环隐私语音 Agent”的最后一块拼图**：把昨天推荐的 Telegram `TinyASR`（35MB 本地离线听写）与今天的 `VoxCPM2`（2B 本地 48kHz 语音合成）串在一起，再接上任意本地或云端大脑，就能打造出一套零云端语音费用、音质媲美顶级商业 API 的私人语音播报/简报收听/对话助手。",
+                "**自动化视频配音与播客制作**：做技术教程、产品发布视频或给每日简报配双人播客音频时，直接用 `VoxCPM2` 的 Voice Design 捏两个稳定主播声线，走 vLLM OpenAI 兼容接口批量生成 48kHz 成品音轨，零版权纠纷且完全可商用。"
+              ]
+            },
+            {
+              "label": "务实看法 & 避坑点",
+              "kind": "caveat",
+              "points": [
+                "`VoxCPM2` 的 Apache-2.0 协议和 2B 适中体量非常良心，但要注意：**扩散自回归 + 48kHz 合成相比纯轻量化小 TTS 对显存与算力仍有一定门槛**，想跑出低延迟实时流式交互建议配备中高端独立显卡（或在大内存 Apple Silicon Mac 上关注社区 MLX/ONNX 量化移植进度）；至于 `CPM-o Desktop`，这类全双工屏幕共享工具对网络/本地端到端延迟极敏感，首次尝鲜建议先拿非敏感代码仓库测试语音调度 Claude Code 的准确度，别一上来就放开全盘权限。"
+              ]
+            }
+          ],
+          "links": [
+            {
+              "label": "OpenBMB/VoxCPM",
+              "url": "https://github.com/OpenBMB/VoxCPM"
+            },
+            {
+              "label": "Product Hunt · CPM-o Desktop",
+              "url": "https://www.producthunt.com/products/minicpm-4-0"
+            }
+          ]
+        },
+        {
+          "number": 6,
+          "title": "Firecrawl 进化为 Agent 知识基建（★226k，+515）：推出仅占 11MB 内存的 Rust 本地单文件引擎 `Firecrawl Local` 与一手结构化知识库 `Alexandria`",
+          "categoryTag": "AI 工程 · Agent 知识与搜索基建",
+          "categoryGroup": "AI 工具与 Agent",
+          "badge": "🧪 值得上手",
+          "badgeTone": "try",
+          "what": "知名网页抓取工具 **[firecrawl/firecrawl](https://github.com/firecrawl/firecrawl)** 正式升级为“Agent 知识基础设施”双核架构：① **`Firecrawl Local`** 用 Rust 重写为单文件本地二进制（空闲仅占 **~11 MB 内存**，免 Docker/Redis/Postgres 重栈），直接借本机 Chrome 渲染动态网页并暴露标准 v2 API 与 MCP；② **`Alexandria`** 则聚合了公司财报申报、法庭卷宗、学术论文、GitHub Issue/PR 等结构化一手数据源，Agent 用同一把 Key 通过 MCP 直接直连查证。",
+          "solves": "过去自托管爬虫部署重如大象，而让 Agent 满网抓二手博客既费 Token 又充斥幻觉；Firecrawl 一边把本地抓取压成 11MB 轻量二进制，一边把高价值垂直资料做成直达信源。",
+          "take": "**`Firecrawl Local` 单文件本地跑 + MCP 直插现有开发工具几乎零负担**，个人搭建深度调研 Agent 强烈建议换成它替代笨重爬虫脚本；至于云端 `Alexandria`，看清按量付费账单再接生产。",
+          "id": "2026-12-31-item-6",
+          "deepTitle": "Firecrawl 进化为 Agent 知识基建（★226k，+515）：推出仅占 11MB 内存的 Rust 本地单文件引擎 `Firecrawl Local` 与一手结构化知识库 `Alexandria`",
+          "sections": [
+            {
+              "label": "到底怎么样（核心细节）",
+              "kind": "detail",
+              "points": [
+                "**从“网页爬虫 API”跃迁为“Agent 知识底座”**：GitHub 22.6 万星的顶流基础设施 **[firecrawl/firecrawl](https://github.com/firecrawl/firecrawl)** 今日迎来重大定位升级，围绕 AI Agent 获取外部世界信息的两大痛点，推出 **`Firecrawl Local`** 与 **`Alexandria`** 双引擎。",
+                "**`Firecrawl Local`：11MB 内存单文件干掉重型 Docker 栈**：过去自托管 Firecrawl 要起一整套 Docker Compose（API worker + 队列 + Redis + PostgreSQL），个人开发者嫌太重。全新推出的 `Firecrawl Local` 用 **Rust** 编写为**单个轻量二进制文件**，空载仅占 **~11 MB 内存**，直接在你本机就能高速完成网页抓取、整站爬取、站点地图扫描、PDF/文档解析，需要渲染复杂 JS 页面时直接复用本机 Chrome/Chromium；对外暴露标准 Firecrawl v2 本地接口，并原生作为 **MCP 服务器**接入 Claude Code、Cursor 等本地工具。",
+                "**`Alexandria`：给 Agent 一座“一手结构化图书馆”**：与其让 Agent 去公网满地乱抓二手洗稿文章、花几万 Token 解析烂 HTML，不如直接查原始权威信源。`Alexandria` 将**上市公司财报申报文件、法庭诉讼记录、学术论文（arXiv/PubMed）、金融指数、GitHub 开源项目 Issue/PR/README 与法律政府数据库**整合成统一数据目录——Agent 只需同一把 API Key、经由统一 MCP 工具调用，就能干净省 Token 地直取一手事实。"
+              ]
+            },
+            {
+              "label": "潜在玩法 & 能解决什么问题",
+              "kind": "play",
+              "points": [
+                "**把 `Firecrawl Local` 装进本机当作所有 Coding Agent 的默认“联网读文档”工具**：开发时经常需要让 Agent 读最新框架文档、抓取需要登录态/JS 渲染的网页或解析长 PDF 规格书，以前靠 `curl` 拿不到动态页面、开完整浏览器 MCP 又太重；用 11MB 的 `Firecrawl Local` 转成干净 Markdown 喂给模型，速度飞快且省掉大量 HTML 垃圾 Token。",
+                "**搭金融/法律/科技深度研究工作流**：做竞品尽调、公司财报核对或开源生态调研时，把 `Alexandria` 通过 `firecrawl-mcp-server` 挂给研究型 Agent，可以大幅减少二手财经自媒体带来的二手误差与幻觉。"
+              ]
+            },
+            {
+              "label": "务实看法 & 避坑点",
+              "kind": "caveat",
+              "points": [
+                "**免费本地与付费云端要分清楚**：`Firecrawl Local` 的 Rust 单文件自托管版极其香，个人 Mac/Linux 开发机几乎零成本就能立刻用上；但 **`Alexandria` 里的诸多高价值第三方垂直数据提供商运行在 Firecrawl Cloud 上，需要走统一 API Key 计费**。高频批量调用前务必测好单次查询消耗额度，同时遵守目标网站的 `robots.txt` 与反爬合规底线，别拿本地 Chrome 无节制狂扫敏感站点导致 IP 或账号受限。"
+              ]
+            }
+          ],
+          "links": [
+            {
+              "label": "firecrawl/firecrawl",
+              "url": "https://github.com/firecrawl/firecrawl"
+            }
+          ]
+        },
+        {
+          "number": 7,
+          "title": "Nous Research 自进化个人 Agent `Hermes Agent` 霸榜（★278k，+776）：电脑跑后台、手机 Telegram 接着聊，还能把复杂任务自动炼成可复用 Skill",
+          "categoryTag": "GitHub 爆款 · 自托管个人 Agent",
+          "categoryGroup": "GitHub 开源",
+          "badge": "🧪 值得上手",
+          "badgeTone": "try",
+          "what": "Nous Research 开源的 MIT 协议个人智能体 **[NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent)**，主打“越用越懂你”——内置受控体积的持久化记忆（`MEMORY.md` + `USER.md`，防止上下文爆炸）、完整终端 TUI、定时 Cron 任务，并在完成复杂多步任务后自主提炼可复用 Skill；通过 `hermes gateway` 原生打通 **Telegram、Discord、Slack、WhatsApp、Signal**，实现笔记本/服务器部署、手机端随时接续对话，且一条 `hermes model` 自由切换任意模型无绑定。",
+          "solves": "解决大多数 AI 工具“重开就忘、只能在单一客户端里用、每次重复教同一套流程”的割裂体验，同时避免被单一闭源大厂锁定。",
+          "take": "**目前自托管个人常驻 Agent 里架构最清爽、工程完成度极高的一套**，如果你正打算在 Mac mini 或 VPS 上养一个能经手机发指令、定期推送报告的 7×24 私人助理，它是最值得对照参考的标杆。",
+          "id": "2026-12-31-item-7",
+          "deepTitle": "Nous Research 自进化个人 Agent `Hermes Agent` 霸榜（★278k，+776）：电脑跑后台、手机 Telegram 接着聊，还能把复杂任务自动炼成可复用 Skill",
+          "sections": [
+            {
+              "label": "到底怎么样（核心细节）",
+              "kind": "detail",
+              "points": [
+                "**专为“长期陪伴与自我成长”设计的开源个人智能体**：知名开源 AI 研究团队 Nous Research 打造的 **[NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent)**（★278,230，MIT 协议）今日继续热冲 GitHub Trending。它瞄准的不是一次性问答机器人，而是一套运行在你自己电脑或 VPS 上、会随着使用时间不断积累经验和技能的常驻 Agent。",
+                "**四大核心架构亮点**：",
+                "**受控持久化记忆（防上下文爆炸）**：内置 **`MEMORY.md`**（记录项目与长期事实）与 **`USER.md`**（沉淀个人习惯与偏好），通过严格的边界容量限制防止记忆无限制膨胀或重要规则被悄无声息挤出窗口；",
+                "**自进化技能合成（Self-Improving Skills）**：当你带它跑通一次复杂的多步操作后，Hermes 能自动总结成功套路并将其固化为可复用的本地 Skill / 脚本；官方甚至配套了 `hermes-agent-self-evolution` 工具集，支持用回归测试验证提示词与工具描述的自我迭代效果；",
+                "**全平台消息网关无缝接力**：内置完整终端 TUI（支持多行编辑与斜杠补全）与原生 **Cron 定时调度**；更杀手级的是只需执行 `hermes gateway setup`，即可原生接入 **Telegram、Discord、Slack、WhatsApp、Signal**——白天在 Mac 终端交代复杂研究或代码任务，出门后在手机 Telegram 里随时追问进度、收定时简报；",
+                "**彻底无厂商锁定**：一行 `hermes model` 随时切换 Nous Portal、OpenRouter、OpenAI、本地 Ollama/vLLM 或任意自定义端点，免改一行代码。"
+              ]
+            },
+            {
+              "label": "潜在玩法 & 能解决什么问题",
+              "kind": "play",
+              "points": [
+                "**在 Mac mini 或个人云服务器上养一个 7×24 “手机遥控个人助理”**：比如下班前在终端让它跑耗时脚本或定时跟踪某个行业动态，配置好 Telegram Gateway 和 Cron 后，每天早上在手机上直接收结果、顺手回复一句就能触发下一轮深入检索或修改文件。",
+                "**学习开源 Agent 的“可控记忆 + 技能自进化”工程实现**：哪怕你已经有了自己顺手的 Agent 栈，也可以重点拆读它如何做 `MEMORY.md` 的有界裁剪与跨会话历史检索，直接优化你自己的 Agent 长期记忆架构。"
+              ]
+            },
+            {
+              "label": "务实看法 & 避坑点",
+              "kind": "caveat",
+              "points": [
+                "安装门槛很低（macOS / Linux / WSL2 一条官方 `install.sh` 脚本 + `hermes setup` 即可跑通），但**给常驻 Agent 挂上手机聊天网关后，安全边界一定要先划死**：① 务必在网关配置里设置严格的发送者白名单（只响应你本人账号 ID），防止群聊或陌生人通过 Prompt 注入直接操控你本机终端；② “自动生成 Skill 并执行”虽然酷炫，但建议把高危系统命令或外部写入权限留在人工确认白名单内，别让 Agent 自我进化出一套跑飞的删除脚本。"
+              ]
+            }
+          ],
+          "links": [
+            {
+              "label": "NousResearch/hermes-agent",
+              "url": "https://github.com/NousResearch/hermes-agent"
+            }
+          ]
+        },
+        {
+          "number": 8,
+          "title": "“免虚拟机跑万物”三部曲收官：`Droidmony`（★2,692）让安卓手机免 Root 直跑华为鸿蒙 7 与桌面版；另有 6 美元 `ESP32-C6` 窗贴天线直收星链卫星信号",
+          "categoryTag": "GitHub 新锐 · 硬核极客实验",
+          "categoryGroup": "GitHub 开源",
+          "badge": "🧪 值得上手",
+          "badgeTone": "try",
+          "what": "两条令人拍案叫绝的跨年硬核极客项目——① **[NarYuki/Droidmony](https://github.com/NarYuki/Droidmony)**（Kotlin）把华为 **HarmonyOS 7**（Pura 70 Pro+ 手机版与 MateBook Pro 桌面版）做成一个普通安卓 App，**免虚拟机、免 Root** 在 ARM64 安卓 12+ 手机上原生跑通（通过用户态运行时替代内核，Mesa/Turnip 驱动支持 120Hz 渲染及本机 `.hap` 签名）；② 硬件极客 Keven Crick 开源 **ESP32 Space Observatory**，用 **~6 美元的 ESP32-C6 开发板**配窗贴小天线，被动接收并解码星链手机直连（Direct-to-Cell）的公开卫星广播信号。",
+          "solves": "连同前两天的 `PocketNT`（安卓跑 Windows）和 `Tinydroid`（Win/Linux/浏览器 6MB 跑安卓），三天凑齐 OS 免虚拟机兼容层三部曲；而 `ESP32-C6` 实验则印证了“廉价开源硬件 + AI 辅助研究”把原本需要昂贵专业设备的卫星信号观测降维到了极客书桌级。",
+          "take": "两项都属于**“实用性有限、但技术含金量与尝鲜爽感拉满”**的硬核玩具——`Droidmony` 暂不支持通话/蓝牙/华为应用市场且偏挑骁龙 Adreno GPU，而 `ESP32-C6` 仅能被动收广播信号、**不能免费蹭星链上网**。",
+          "id": "2026-12-31-item-8",
+          "deepTitle": "“免虚拟机跑万物”三部曲收官：`Droidmony`（★2,692）让安卓手机免 Root 直跑华为鸿蒙 7 与桌面版；另有 6 美元 `ESP32-C6` 窗贴天线直收星链卫星信号",
+          "sections": [
+            {
+              "label": "到底怎么样（核心细节）",
+              "kind": "detail",
+              "points": [
+                "**`Droidmony`：在安卓手机上免 Root 免虚拟机直跑鸿蒙 7（含桌面版）**：继前天 `PocketNT`（安卓免 VM 跑 Windows）、昨天 `Tinydroid`（Win/Linux/浏览器免 VM 跑安卓）后，今天 GitHub Rising 再添压轴新作 **[NarYuki/Droidmony](https://github.com/NarYuki/Droidmony)**（Kotlin，★2,692）。它以一个普通安卓 App 的形态安装在 ARM64 安卓 12+ 手机上，**无需 Root、无需开启虚拟机**，由内置用户态运行时接管系统调用替代内核，让华为 **HarmonyOS 7**（既支持 Pura 70 Pro+ 手机版，也支持 **MateBook Pro 桌面版鸿蒙**）的程序直接在手机 CPU 上原生运行。",
+                "**完成度惊人的硬件直通**：依托 Mesa/Turnip 开源驱动调用手机本机 GPU，已经能流畅渲染鸿蒙毛玻璃动效、WebGL 以及 **120Hz 高刷界面**；打通了宿主手机的扬声器、麦克风、摄像头与 Wi-Fi，双系统容器完全隔离，还支持直接在本机签名并手动安装 `.hap` 鸿蒙安装包。",
+                "**6 美元开发板直听太空广播（ESP32 Space Observatory）**：同日硬件极客 Keven Crick 开源了一项极具浪漫主义色彩的实验——仅用一块约 **6 美元的 ESP32-C6 微控制器**外加一片贴在窗户上的简易小天线，配合开源软件栈，在室内就成功被动接收并解码了 **Starlink 手机直连（Direct-to-Cell）**卫星的公开未加密广播信号。作者感慨：廉价通用芯片加上 AI 辅助射频/协议分析，已经让普通个人爱好者在书桌上完成过去 20 年难以想象的太空通信实验。"
+              ]
+            },
+            {
+              "label": "潜在玩法 & 能解决什么问题",
+              "kind": "play",
+              "points": [
+                "**鸿蒙开发者与好奇极客的“零购机体验沙盒”**：手里只有骁龙旗舰安卓机、但想顺手体验纯血鸿蒙 7 界面逻辑、甚至在平板/大屏安卓上感受一把 MateBook Pro 桌面版鸿蒙或测试开源 `.hap` 应用的开发者，终于不用专门买一台新设备了。",
+                "**无线电/嵌入式玩家的新年低成本实验**：花几十块人民币买块 ESP32-C6 开发板，照着开源代码复现卫星过顶信号抓取与频谱分析，非常适合作为寒假/春节的硬核极客亲子或个人练手项目。"
+              ]
+            },
+            {
+              "label": "务实看法 & 避坑点",
+              "kind": "caveat",
+              "points": [
+                "两项都属于极客玩具，下手前看清硬边界：① **`Droidmony` 仍属早期开发版**——需预留 **13 GB 以上可用存储空间**（桌面版更大），目前对**高通骁龙（Adreno GPU）**支持最稳，联发科/麒麟的 Mali 与 Immortalis GPU 仍在尝鲜测试期（如小米 15T Pro 天玑 9400+ 已能亮屏进设置）；此外**蜂窝通话、短信、蓝牙、NFC、定位、指纹以及华为官方应用市场直接下载均不可用**（缺设备证书），只适合体验与手动装 `.hap` 折腾；② **`ESP32-C6` 实验严格是“只读被动接收公开广播信号”**，既无法也不可能用来免费蹭星链上网，同时折腾任何射频实验切记严守当地无线电管理法规、只收不发。"
+              ]
+            }
+          ],
+          "links": [
+            {
+              "label": "NarYuki/Droidmony",
+              "url": "https://github.com/NarYuki/Droidmony"
+            },
+            {
+              "label": "Esp32-C6 接收星链信号：开源硬件实验",
+              "url": "https://www.bestblogs.dev/status/2138432450909143504?utm_source=rss&utm_medium=feed&utm_campaign=resources&entry=rss_article_item"
+            }
+          ]
+        },
+        {
+          "number": 9,
+          "title": "AI 算力经济账跨年大盘点：2026 Token 消耗暴涨 50 倍但模型收入只涨 6 倍，“智能通缩”叠加 Nvidia 收紧担保把 Neocloud 推向 2027 大考",
+          "categoryTag": "行业趋势 · 2026-2027 AI 经济账",
+          "categoryGroup": "科技与趋势",
+          "badge": "⚡ 趋势风向",
+          "badgeTone": "trend",
+          "what": "两组高度互补的跨年深度拆解——硅谷投资人 Freda 复盘 2026 年 AI 核心账本：**全行业 Token 消耗暴涨 ~50 倍，模型公司收入仅增 ~6 倍，资本开支翻倍**；由于“智能通缩”（模型越聪明、单步越准、完成同一任务所需 Token 反而锐减 70–80%），按 Token 卖水越来越卷，开源模型更是吃掉 OpenRouter 近 80% 流量却只收走 ~30% 收入。另一边 *The Verge* 深扒 **CoreWeave、Crusoe、Lambda、Nebius** 等靠 GPU 抵押贷扩张的 **Neocloud**（新算力云），随着 Nvidia 财务管控收紧、把剩余算力回购担保与严苛基建交付期强绑定，二线高杠杆算力云 2027 年恐迎残酷洗牌。",
+          "solves": "戳破“Token 暴涨 = 算力与模型公司线性暴富”的粗暴叙事，帮你看清 2027 年模型商业化（从卖 Token 转向卖结果/长时运行 Agent）与算力租赁定价的底层逻辑。",
+          "take": "对开发者和创业者反而是好消息——**2027 年纯 API 推理价格与算力过剩期的二线租赁成本大概率继续走低**，真正值钱的壁垒不再是“调用大模型”，而是交付端到端结果的垂直工作流；同时租用二线中小 GPU 云服务商时别盲目签超长预付长约。",
+          "id": "2026-12-31-item-9",
+          "deepTitle": "AI 算力经济账跨年大盘点：2026 Token 消耗暴涨 50 倍但模型收入只涨 6 倍，“智能通缩”叠加 Nvidia 收紧担保把 Neocloud 推向 2027 大考",
+          "sections": [
+            {
+              "label": "到底怎么样（核心细节）",
+              "kind": "detail",
+              "points": [
+                "**三个扎心数字撕开 2026 AI 经济真相**：在张小珺与硅谷科技投资人 Freda 的 2026–2027 跨年长谈中，一组鲜明比例道尽了全年行业暗流——过去一年，**行业 Token 消耗暴涨约 50 倍，模型公司收入仅增长约 6 倍，而行业资本开支约翻倍**。为什么“智能—Token—收入—算力”传导完全不是线性的？核心正是**“智能通缩（Intelligence Deflation）”**：多步复杂任务中，模型单步准确率小幅提高就会带来整体成功率暴涨，结果模型越聪明、走弯路越少、完成同一件活消耗的 Token 反而暴跌，**在传统按 Token 计费模式下，单任务收入竟可能倒跌七八成**！叠加 Prompt 缓存命中率提升以及开源模型横扫 **OpenRouter 近 80% Token 流量却只分走约 30% 收入**，倒逼头部模型公司 2027 年必须从“卖 Token”转向“卖完整结果”与全天候自主运行的 Agent。",
+                "**Nvidia 催生的 Neocloud（新算力云）迎来高杠杆大考**：*The Verge* 同日刊发深度分析，把镜头对准了过去两年借 Nvidia 芯片投资与背书疯狂扩张的专精 GPU 算力云——包括 **CoreWeave、Crusoe、Lambda、Nebius、Nscale、IREN** 等。与亚马逊/微软/谷歌拿自有庞大现金流建机房不同，Neocloud 本质上更像**高杠杆商业地产开发商**：拿多年期“照付不议”合同和手里的 Nvidia GPU 做抵押，大举发行资产支持证券（ABS）与高息定期贷款（例如 Lambda 刚敲定 9.26 亿美元 Term Loan B）。",
+                "**Nvidia 悄然收紧“兜底大伞”**：报道指出，进入 2026 年底，Nvidia（在 CFO Colette Kress 等高管主导更审慎的财务纪律下）开始明显收紧对 Neocloud 的无条件财务支持——诸如“回购闲置算力”之类的保底承诺，正被严格绑定在苛刻的电力与机房建设交付死线上。一旦电力审批延期、利率居高不下或二线云商大客户放缓续约，缺乏多元业务输血的中小高杠杆 Neocloud 极易在 2027 年面临严峻现金流挤压。"
+              ]
+            },
+            {
+              "label": "潜在玩法 & 能解决什么问题",
+              "kind": "play",
+              "points": [
+                "**指导 2027 年个人/团队的 AI 研发与算力采购策略**：",
+                "**应用层创业别再死磕“Token 差价套壳”**：Token 价格和单任务耗量都在通缩，单纯做聊天壳或低门槛封装毫无护城河；真正抗通缩的方向是切入端到端业务闭环，按“解决一个工单/交付一份合格代码/完成一次审计”的**结果价值**收费；",
+                "**租用 GPU 算力云讲究“大厂稳态 + 二线按需”**：面对 2027 年 Neocloud 可能出现的价格战与洗牌，中小团队完全可以利用竞争红利在二线云上按小时跑弹性训练/批处理任务，但**切忌为了折扣盲目给抗风险能力不明的二线 Neocloud 预付 2–3 年巨额长约**，且务必做好数据与镜像的跨云冷备份。"
+              ]
+            },
+            {
+              "label": "务实看法 & 避坑点",
+              "kind": "caveat",
+              "points": [
+                "别把“Neocloud 洗牌”曲解成“AI 泡沫明天全面崩盘”——行业真实 Token 用量翻了 50 倍证明底层需求货真价实，泡沫出清的只是**“借着低效高杠杆赌无限线性算力短缺”**的那批中间层。对我们这些天天用 AI 干活的开发者来说，2027 年算力更充裕、开源模型更强、按结果交付的 7×24 Agent 工具更成熟，反而是红利最大的一年。"
+              ]
+            }
+          ],
+          "links": [
+            {
+              "label": "Nvidia funded an explosion of AI companies — now it might leave them hanging",
+              "url": "https://www.theverge.com/ai-artificial-intelligence/1063028/nvidia-neocloud-coreweave-financing"
+            },
+            {
+              "label": "162. 2026-2027 跨年对谈：和 Freda 聊智能通缩、大模型一统江湖与 2027 展望",
+              "url": "https://www.bestblogs.dev/podcast/1df9d3cf2?utm_source=rss&utm_medium=feed&utm_campaign=resources&entry=rss_article_item"
+            }
+          ]
+        },
+        {
+          "number": 10,
+          "title": "跨年 Mac 与独立开发 Agent 提效精选：OpenAI `Skydive` 语音控 Mac 3D 打印、`marketingskills`（★69.9k）补齐增长短板、无浏览器转视频 `Bloodmotion` 与 GPT-6.3 Astra 路由澄清",
+          "categoryTag": "AI 工具 · Mac 与独立开发工作流",
+          "categoryGroup": "AI 工具与 Agent",
+          "badge": "🧪 值得上手",
+          "badgeTone": "try",
+          "what": "四条极贴近独立开发者与 Mac 日常高频工作流的短打精品——① 知名开发者 Simon Willison 分享用 OpenAI 桌面操控功能 **`Skydive`** 在 Mac 上纯靠说话指挥 Bambu Studio 建模并直接发给 3D 打印机，盛赞“最接近钢铁侠 Jarvis 的体验”；② **[coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills)**（★69,933）把转化率优化（CRO）、文案、SEO 与增长工程打包成标准 Agent Skills，兼容 Claude Code/Codex/Cursor；③ 开源命令行工具 **[Bloodmotion](https://www.producthunt.com/products/bloodmotion)** 免 Chrome/Puppeteer 直接把 HTML/CSS/SVG/WebGL/GSAP 动画渲染成 MP4/WebM/GIF；④ OpenAI 的 Tibo 公开澄清 **GPT-6.3 Astra 并未降智**，仅把生成会话标题等边缘琐碎任务路由给轻量模型 **Luna**（与 Claude Code 用 Haiku 做辅助任务完全同理）。",
+          "solves": "分别打通了“语音直控 Mac 桌面专业软件”、“程序员做独立产品不会写文案做 SEO”、“代码生成视频摆脱重型无头浏览器”以及“打消模型悄悄降智的焦虑”四个高频场景。",
+          "take": "独立开发者今天就可以把 `marketingskills` 装进手头的 Coding Agent 帮自己改一遍落地页文案；而多模型大小协同路由（主干强模型 + 边缘轻量模型）已是所有主流 Agent 省钱提速的标配架构，不必逢小模型路由就草木皆兵。",
+          "id": "2026-12-31-item-10",
+          "deepTitle": "跨年 Mac 与独立开发 Agent 提效精选：OpenAI `Skydive` 语音控 Mac 3D 打印、`marketingskills`（★69.9k）补齐增长短板、无浏览器转视频 `Bloodmotion` 与 GPT-6.3 Astra 路由澄清",
+          "sections": [
+            {
+              "label": "到底怎么样（核心细节）",
+              "kind": "detail",
+              "points": [
+                "**Simon Willison 的“钢铁侠 Jarvis 时刻”（OpenAI `Skydive`）**：知名技术博主 Simon Willison 分享了一次让他直呼科幻成真的实操——他在 **Mac** 上通过 OpenAI 的桌面操控能力 **`Skydive`** 直接语音控制 **Bambu Studio**（拓竹 3D 打印切片软件），**只需张口描述一个简单 3D 物件，Agent 便实时看懂界面、建出模型并直接发送给 3D 打印机开打**，堪称今年最具画面感的“嘴控专业桌面软件”案例。",
+                "**程序员的营销增长外挂：`marketingskills`（★69,933，+313）**：由资深增长专家 Corey Haines 开源的 **[coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills)** 遵循通用 **Agent Skills 规范**，直接把转化率优化（CRO）、落地页文案、SEO 审计、埋点分析与增长工程拆成模块化技能包，即插即用于 Claude Code、OpenAI Codex、Cursor、Windsurf 等编程智能体。",
+                "**免浏览器把 HTML 变视频：`Bloodmotion`**：登上 Product Hunt 的开源命令行工具 **[Bloodmotion](https://www.producthunt.com/products/bloodmotion)** 直接将 HTML、CSS、SVG、Canvas、WebGL 与 GSAP 动画渲染输出为 MP4、WebM、MOV 或 GIF——**完全不需要安装 Chrome、无头浏览器或 Puppeteer**，和昨天的 `raea` 形成完美互补（一个走 React/TS + Bevy GPU 管线，一个专攻原生前端代码直出轻量视频）。",
+                "**Tibo 澄清 GPT-6.3 Astra“降智”疑云**：针对社区流传“GPT-6.3 Astra 悄悄切去小模型降智”的猜测，OpenAI 的 Tibo 正式回应辟谣——系统确实调用了轻量模型 **Luna**，但**仅用于生成对话标题等与主 Agent 推理无关的边缘杂活**，完全类比 Anthropic 的 Claude Code 长期调用 Haiku 处理非核心摘要任务的架构设计。"
+              ]
+            },
+            {
+              "label": "潜在玩法 & 能解决什么问题",
+              "kind": "play",
+              "points": [
+                "**给独立开发项目的上线前流程补齐“增长体检”**：很多工程师把产品功能写得极好，却败在落地页第一屏看不懂、定价页没层次、SEO 元数据乱七八糟。直接把 `marketingskills` 挂进手头的 Coding Agent，让它对照你现有前端代码做一轮 CRO + Copywriting 逐行重构，10 分钟就能把上线转化率拉升一个档次。",
+                "**CI/CD 里轻量生成动效与产品演示短片**：在服务端或 GitHub Actions 里不想塞进几百 MB 的 Chromium 只为了把一段数据可视化 HTML/SVG 动画录成视频？试着用 `Bloodmotion` 替代 Puppeteer 截屏录屏流水线，环境依赖骤减。",
+                "**在自己搭多模型 Agent 时主动采用“主强 + 辅轻”分层**：遇到标题生成、简单格式清洗、历史对话压缩等脏活累活，别全砸给昂贵的旗舰推理模型——学 Claude Code 和 GPT-6.3 Astra，拆一条轻量快模型路由，响应速度和月度账单立竿见影双双改善。"
+              ]
+            },
+            {
+              "label": "务实看法 & 避坑点",
+              "kind": "caveat",
+              "points": [
+                "四条里最能立刻落地见效的是 **`marketingskills`** 和 **`Bloodmotion`**；对 `Skydive` 这类全屏语音桌面操控，现阶段在简单建模/重复 GUI 操作上惊艳感十足，但在高精度工程制图或涉及误点付款/删除的软件里仍须全程盯屏随时接管；至于“大模型疑似降智”的日常吐槽，很多时候源于路由策略变化、上下文过长或缓存失效而非主权重偷换，先抓实际响应日志再下判断更稳妥。"
+              ]
+            }
+          ],
+          "links": [
+            {
+              "label": "Jarvis — Voice controlling Bambu Studio on Mac with OpenAI's Skydive",
+              "url": "https://simonwillison.net/2026/Dec/30/jarvis/"
+            },
+            {
+              "label": "coreyhaines31/marketingskills",
+              "url": "https://github.com/coreyhaines31/marketingskills"
+            },
+            {
+              "label": "Product Hunt · Bloodmotion",
+              "url": "https://www.producthunt.com/products/bloodmotion"
+            },
+            {
+              "label": "Tibo 澄清 GPT-6.3 Astra 未降智：小任务路由至 Luna 属合理分工",
+              "url": "https://www.bestblogs.dev/status/2138428461983133856?utm_source=rss&utm_medium=feed&utm_campaign=resources&entry=rss_article_item"
+            }
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "title": "给本地 Coding Agent 升两项“立刻提效”的基建",
+          "detail": "顺手装上仅 11MB 内存的 Rust 单文件工具 **[Firecrawl Local](https://github.com/firecrawl/firecrawl)**（配好 MCP 给 Agent 干净读动态网页与 PDF），并花 5 分钟翻一遍 **[cursor/plugins](https://github.com/cursor/plugins)** 里的 **`continual-learning`** 实现，看看怎么把历史对话自动增量沉淀进你自己的 `AGENTS.md`（顺带给独立项目装一套 **[marketingskills](https://github.com/coreyhaines31/marketingskills)** 给落地页做次体检）。"
+        },
+        {
+          "title": "花 5 分钟做一次年终“加密债”清查 + 体验开源语音新标杆",
+          "detail": "顺应 NSA/CISA 今日预警，先查一下手头服务器/VPN/SSH 配置里有没有历史遗留的 **DSA 或老旧 DH 组**、并把常用 SSH/边缘网关升到支持 **PQC 混合密钥交换**的版本；有本地语音工作流需求的，强烈建议拉下 Apache-2.0 开源的 **[VoxCPM2](https://github.com/OpenBMB/VoxCPM)**，配合昨天的 `TinyASR` 搭起一套全本地闭环的高音质语音管线。"
+        }
+      ],
+      "footerNote": "本期采集自 14/15 个高信噪比源（GitHub Trending & Rising、Techmeme、Product Hunt、The Verge、Ars Technica、Google AI Blog、Simon Willison、BestBlogs、少数派等；Hacker News 本次抓取超时跳过），共抓取 83 条候选（去重后 63 条未覆盖，已自动过滤历史已推、水稿及非科技政经杂讯），经联网交叉核实后精选 10 条深度解读与 14 条彩蛋快讯。"
+    },
     {
       "date": "2026-12-30",
       "issueNumber": 12,
